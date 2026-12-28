@@ -37,9 +37,9 @@ jobs:
         run: |
           if [ "$LIVE" = true ] && [ "$HAS_LOGIN" != true ]; then echo "::notice title=Posting is off::Save IG_USER_ID and IG_ACCESS_TOKEN to switch it on."
           else echo "go=yes" >> "$GITHUB_OUTPUT"; fi
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
         if: steps.go.outputs.go
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v6
         if: steps.go.outputs.go
         with:
           python-version: '3.11'

@@ -58,6 +58,6 @@ raw = B / "mix_raw.wav"
 with wave.open(str(raw), "wb") as w:
     w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR); w.writeframes(pcm.tobytes())
 m = subprocess.run(["ffmpeg", "-hide_banner", "-i", str(raw), "-af", "loudnorm=I=-14:TP=-1.5:LRA=9:print_format=json", "-f", "null", "-"], capture_output=True, text=True).stderr
-j = json.loads(re.search(r"\{[^{}]*\}\s*$", m)[0])
+j = json.loads(re.search(r'\{[^{}]*"input_i"[^{}]*\}', m)[0])
 af = f"loudnorm=I=-14:TP=-1.5:LRA=9:measured_I={j['input_i']}:measured_TP={j['input_tp']}:measured_LRA={j['input_lra']}:measured_thresh={j['input_thresh']}:offset={j['target_offset']}:linear=true"
 subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", str(raw), "-af", af, "-ar", "48000", str(B / "mix.wav")], check=True)
