@@ -1,0 +1,9 @@
+# Downloaded by setup.sh
+models/
+.venv/
+# Made by make.sh
+build/
+*.mp4
+__pycache__/
+*.log
+.DS_Store

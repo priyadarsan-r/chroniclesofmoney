@@ -1,0 +1,6 @@
+kokoro-onnx==0.7.0
+pocketsphinx
+scipy
+numpy
+pillow
+playwright==1.63.0

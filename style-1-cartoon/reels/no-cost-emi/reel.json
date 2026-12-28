@@ -1,0 +1,38 @@
+{
+  "title": "The ₹596 hiding in a no-cost EMI",
+  "brand": "",
+  "voice": "am_michael",
+  "speed": 1.12,
+  "footnote": "Example: ₹30,000 phone, 6 months, 16% a year. Source: Paise Samjho, Oct 2026",
+  "beats": [
+    { "id": "hook", "scene": "sticker", "gap": 0.35,
+      "say": "This no-cost [EMI|E M I] costs [₹596|five hundred ninety six rupees].",
+      "data": { "item": "phone", "front": ["NO-COST", "EMI"], "small": "₹0 extra!", "back": "₹596", "reveal": "five" } },
+    { "id": "blocks", "scene": "blocks", "gap": 0.4,
+      "say": "The phone is [₹30,000|thirty thousand]. You pay [₹5,000|five thousand], for six months. That's exactly [₹30,000|thirty thousand]. So where is the extra money?",
+      "data": { "price": 30000, "each": 5000, "count": 6, "label": "₹5,000", "drop": "five", "total": "exactly", "puzzle": "where" } },
+    { "id": "bank", "scene": "bank", "gap": 0.15,
+      "say": "The bank still charges interest.",
+      "data": { "sign": "BANK", "bubble": "INTEREST", "cue": "still" } },
+    { "id": "bill", "scene": "bill", "gap": 0.35,
+      "say": "At [16%|sixteen percent], that's about [₹1,352|thirteen hundred fifty two rupees]. The seller cancels it with a discount. But you pay [18%|eighteen percent] [GST|G S T] on that interest: [₹243|two hundred forty three]. Then comes the processing fee. On one big bank's card, it was [₹299|two ninety nine] plus [GST|G S T]: [₹353|three fifty three].",
+      "data": { "title": "YOUR BILL",
+        "lines": [
+          { "label": "Interest at 16%", "value": "₹1,352", "on": "thirteen", "strike": "cancels", "stamp": "SELLER PAYS", "who": "banker", "sign": "16%" },
+          { "label": "18% GST on interest", "value": "₹243", "on": "eighteen", "who": "taxman", "sign": "18%" },
+          { "label": "Processing fee + GST", "value": "₹353", "on": "processing", "who": "banker", "sign": "₹299+GST", "punch": "plus" } ] } },
+    { "id": "total", "scene": "total", "gap": 0.35,
+      "say": "Total: [₹596|five hundred ninety six rupees] extra.",
+      "data": { "value": "₹596", "sub": "EXTRA", "on": "five" } },
+    { "id": "fly", "scene": "flyaway", "gap": 0.35,
+      "say": "And if paying in full gets you a [10%|ten percent] bank offer, you could also be giving up [₹3,000|three thousand rupees].",
+      "data": { "offer": "10% OFF", "offerSub": "if you pay in full", "value": "₹3,000", "offerOn": "paying", "on": "giving" } },
+    { "id": "compare", "scene": "compare", "gap": 0.35,
+      "say": "So before you tap, compare two numbers. The full payment price, and the [EMI|E M I] total with fees.",
+      "data": { "left": { "title": "PAY IN FULL", "value": "₹27,000", "sub": "with a 10% offer", "on": "full" },
+                "right": { "title": "NO-COST EMI", "value": "₹30,596", "sub": "with GST and fees", "on": "total" } } },
+    { "id": "ask", "scene": "ask", "gap": 0.9,
+      "say": "What's the highest processing fee you have ever paid?",
+      "data": { "lines": ["Highest fee", "YOU paid?"], "sub": "Tell me in the comments" } }
+  ]
+}

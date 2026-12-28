@@ -1,0 +1,1287 @@
+{
+ "title": "The ₹596 hiding in a no-cost EMI",
+ "voice": "am_michael",
+ "speed": 1.18,
+ "header": [
+  "Money stories",
+  "No-cost EMI"
+ ],
+ "footnote": "Example: ₹30,000 phone, 6 months, 16% a year. Source: Paise Samjho, Oct 2026",
+ "beats": [
+  {
+   "id": "hook",
+   "gap": 0.22,
+   "say": "This no-cost [EMI|E M I] costs [₹596|five hundred ninety six rupees]."
+  },
+  {
+   "id": "phone",
+   "gap": 0.1,
+   "say": "The phone is [₹30,000|thirty thousand]."
+  },
+  {
+   "id": "six",
+   "gap": 0.12,
+   "say": "You pay [₹5,000|five thousand], for six months. Exactly [₹30,000|thirty thousand]."
+  },
+  {
+   "id": "where",
+   "gap": 0.2,
+   "say": "So where is the extra money?"
+  },
+  {
+   "id": "bank",
+   "gap": 0.12,
+   "say": "The bank still charges interest. About [₹1,352|thirteen hundred fifty two]."
+  },
+  {
+   "id": "seller",
+   "gap": 0.18,
+   "say": "The seller cancels it, with a discount."
+  },
+  {
+   "id": "gst",
+   "gap": 0.15,
+   "say": "But you pay [18%|eighteen percent] [GST|G S T] on that interest. [₹243|two hundred forty three]."
+  },
+  {
+   "id": "fee",
+   "gap": 0.18,
+   "say": "Then, the processing fee. On one big bank's card, [₹299|two ninety nine] plus [GST|G S T]. [₹353|three fifty three]."
+  },
+  {
+   "id": "total",
+   "gap": 0.25,
+   "say": "Total: [₹596|five hundred ninety six rupees] extra."
+  },
+  {
+   "id": "offer",
+   "gap": 0.2,
+   "say": "And if paying in full gets you a [10%|ten percent] bank offer, you could also be giving up [₹3,000|three thousand rupees]."
+  },
+  {
+   "id": "tap",
+   "gap": 0.15,
+   "say": "So before you tap, compare two numbers."
+  },
+  {
+   "id": "compare",
+   "gap": 0.25,
+   "say": "The full payment price. And the [EMI|E M I] total, with fees."
+  },
+  {
+   "id": "ask",
+   "gap": 0.8,
+   "say": "What's the highest fee you have ever paid?"
+  }
+ ],
+ "shots": [
+  {
+   "at": "hook",
+   "bg": "paper",
+   "still": true,
+   "shapes": [
+    {
+     "type": "disc",
+     "x": 540,
+     "y": 1060,
+     "r": 360
+    },
+    {
+     "type": "arc",
+     "x": 540,
+     "y": 1060,
+     "r": 455
+    }
+   ],
+   "barcode": [
+    806,
+    1440
+   ],
+   "art": [
+    {
+     "src": "tag",
+     "x": 540,
+     "y": 1020,
+     "h": 930,
+     "swing": 0.07
+    }
+   ],
+   "text": [
+    {
+     "x": 540,
+     "y": 345,
+     "align": "center",
+     "lines": [
+      [
+       96,
+       "This"
+      ],
+      [
+       172,
+       "*no-cost EMI*"
+      ]
+     ],
+     "lead": 0.9
+    }
+   ]
+  },
+  {
+   "at": "hook:costs-0.12",
+   "bg": "black",
+   "in": "left",
+   "ghost": {
+    "s": "₹596",
+    "y": 760,
+    "size": 560,
+    "a": 0.13
+   },
+   "art": [
+    {
+     "src": "tag",
+     "x": 540,
+     "y": 760,
+     "h": 980,
+     "seq": [
+      "hook:costs+0.02",
+      0.5
+     ],
+     "swing": 0.05
+    }
+   ],
+   "text": [
+    {
+     "x": 540,
+     "y": 1330,
+     "align": "center",
+     "lines": [
+      [
+       80,
+       "costs"
+      ],
+      [
+       270,
+       "*₹596*"
+      ]
+     ],
+     "lead": 0.86
+    }
+   ],
+   "hits": [
+    [
+     "hook:₹596",
+     "impactpunch-heavy-001",
+     0.9,
+     0.9
+    ]
+   ],
+   "foot": false
+  },
+  {
+   "at": "phone",
+   "bg": "paper",
+   "in": "up",
+   "shapes": [
+    {
+     "type": "box",
+     "x": 650,
+     "y": 980,
+     "w": 640,
+     "h": 800,
+     "dx": 10
+    }
+   ],
+   "art": [
+    {
+     "src": "phones",
+     "x": 500,
+     "y": 1010,
+     "h": 930,
+     "dx": -12
+    }
+   ],
+   "text": [
+    {
+     "x": 540,
+     "y": 360,
+     "align": "center",
+     "lines": [
+      [
+       84,
+       "The phone is"
+      ],
+      [
+       210,
+       "*₹30,000*"
+      ]
+     ],
+     "lead": 0.9
+    }
+   ]
+  },
+  {
+   "at": "six",
+   "bg": "accent",
+   "in": "left",
+   "art": [
+    {
+     "src": "bundle",
+     "x": 554,
+     "y": 1385,
+     "h": 330,
+     "rot": 0.02,
+     "at": "six:₹5,000-0.20",
+     "in": "drop",
+     "hit": "impactplank-medium-000",
+     "pitch": 0.8
+    },
+    {
+     "src": "bundle",
+     "x": 526,
+     "y": 1309,
+     "h": 330,
+     "rot": -0.02,
+     "at": "six:₹5,000+0.12",
+     "in": "drop",
+     "hit": "impactplank-medium-001",
+     "pitch": 0.8600000000000001
+    },
+    {
+     "src": "bundle",
+     "x": 554,
+     "y": 1233,
+     "h": 330,
+     "rot": 0.02,
+     "at": "six:₹5,000+0.42",
+     "in": "drop",
+     "hit": "impactplank-medium-002",
+     "pitch": 0.92
+    },
+    {
+     "src": "bundle",
+     "x": 526,
+     "y": 1157,
+     "h": 330,
+     "rot": -0.02,
+     "at": "six:₹5,000+0.72",
+     "in": "drop",
+     "hit": "impactplank-medium-003",
+     "pitch": 0.98
+    },
+    {
+     "src": "bundle",
+     "x": 554,
+     "y": 1081,
+     "h": 330,
+     "rot": 0.02,
+     "at": "six:₹5,000+1.00",
+     "in": "drop",
+     "hit": "impactplank-medium-004",
+     "pitch": 1.04
+    },
+    {
+     "src": "bundle",
+     "x": 526,
+     "y": 1005,
+     "h": 330,
+     "rot": -0.02,
+     "at": "six:₹5,000+1.28",
+     "in": "drop",
+     "hit": "impactplank-medium-000",
+     "pitch": 1.1
+    }
+   ],
+   "text": [
+    {
+     "x": 540,
+     "y": 355,
+     "align": "center",
+     "lines": [
+      [
+       84,
+       "You pay"
+      ],
+      [
+       190,
+       "*₹5,000*"
+      ],
+      [
+       92,
+       "for *six months.*"
+      ]
+     ],
+     "lead": 1.04
+    }
+   ],
+   "foot": false
+  },
+  {
+   "at": "six:exactly",
+   "bg": "black",
+   "in": "down",
+   "art": [
+    {
+     "src": "phone",
+     "x": 540,
+     "y": 1060,
+     "h": 880,
+     "seq": [
+      "six:exactly-0.2",
+      2.0
+     ],
+     "lin": true
+    }
+   ],
+   "text": [
+    {
+     "x": 540,
+     "y": 370,
+     "align": "center",
+     "lines": [
+      [
+       84,
+       "Exactly"
+      ],
+      [
+       220,
+       "*₹30,000.*"
+      ]
+     ],
+     "lead": 0.88
+    }
+   ],
+   "hits": [
+    [
+     "six:₹30,000",
+     "impactbell-heavy-000",
+     0.3,
+     1.4
+    ]
+   ]
+  },
+  {
+   "at": "where",
+   "bg": "paper",
+   "in": "left",
+   "ghost": {
+    "s": "₹₹₹₹",
+    "y": 1160,
+    "size": 430,
+    "a": 0.16,
+    "dx": -60
+   },
+   "shapes": [
+    {
+     "type": "disc",
+     "x": 690,
+     "y": 1000,
+     "r": 300,
+     "dx": -60
+    }
+   ],
+   "art": [
+    {
+     "src": "lens",
+     "x": 790,
+     "y": 1130,
+     "h": 1010,
+     "rot": 0.5,
+     "dx": -130,
+     "dr": -0.09
+    }
+   ],
+   "text": [
+    {
+     "x": 76,
+     "y": 370,
+     "align": "left",
+     "lines": [
+      [
+       110,
+       "So *where*"
+      ],
+      [
+       110,
+       "is the *extra*"
+      ],
+      [
+       150,
+       "*money?*"
+      ]
+     ]
+    }
+   ],
+   "foot": false
+  },
+  {
+   "at": "bank",
+   "bg": "black",
+   "in": "up",
+   "ghost": {
+    "s": "bank",
+    "y": 720,
+    "size": 520,
+    "a": 0.12
+   },
+   "art": [
+    {
+     "src": "bank",
+     "x": 540,
+     "y": 1090,
+     "h": 770,
+     "in": "up"
+    }
+   ],
+   "text": [
+    {
+     "x": 540,
+     "y": 370,
+     "align": "center",
+     "lines": [
+      [
+       96,
+       "The *bank* still"
+      ],
+      [
+       96,
+       "charges"
+      ],
+      [
+       200,
+       "*interest.*"
+      ]
+     ],
+     "lead": 0.9
+    }
+   ],
+   "hits": [
+    [
+     "bank:interest",
+     "impactmetal-heavy-001",
+     0.5,
+     0.7
+    ]
+   ]
+  },
+  {
+   "at": "bank:about-0.1",
+   "bg": "accent",
+   "in": "left",
+   "art": [
+    {
+     "type": "rain",
+     "src": "coin",
+     "count": 24,
+     "r": 84,
+     "floor": 1500,
+     "every": 0.018
+    }
+   ],
+   "text": [
+    {
+     "x": 540,
+     "y": 420,
+     "align": "center",
+     "lines": [
+      [
+       90,
+       "About"
+      ],
+      [
+       270,
+       "*₹1,352.*"
+      ]
+     ],
+     "lead": 0.88
+    }
+   ],
+   "hits": [
+    [
+     "bank:₹1,352+0.10",
+     "impactmetal-light-000",
+     0.35,
+     1.4
+    ],
+    [
+     "bank:₹1,352+0.23",
+     "impactmetal-light-001",
+     0.35,
+     1.4
+    ],
+    [
+     "bank:₹1,352+0.36",
+     "impactmetal-light-002",
+     0.35,
+     1.4
+    ],
+    [
+     "bank:₹1,352+0.49",
+     "impactmetal-light-003",
+     0.35,
+     1.4
+    ],
+    [
+     "bank:₹1,352+0.62",
+     "impactmetal-light-004",
+     0.35,
+     1.4
+    ],
+    [
+     "bank:₹1,352+0.75",
+     "impactmetal-light-000",
+     0.35,
+     1.4
+    ]
+   ],
+   "foot": false
+  },
+  {
+   "at": "seller",
+   "bg": "paper",
+   "in": "down",
+   "labels": [
+    {
+     "s": "₹1,352",
+     "x": 540,
+     "y": 840,
+     "size": 270,
+     "align": "center"
+    }
+   ],
+   "strikes": [
+    {
+     "at": "seller:cancels",
+     "x0": 60,
+     "x1": 1020,
+     "y": 748,
+     "th": 24
+    }
+   ],
+   "art": [
+    {
+     "src": "stamp",
+     "x": 770,
+     "y": 1235,
+     "h": 600,
+     "at": "seller:cancels-0.1",
+     "hit": "impactwood-heavy-001",
+     "pitch": 0.8,
+     "in": "slam"
+    }
+   ],
+   "text": [
+    {
+     "x": 540,
+     "y": 370,
+     "align": "center",
+     "lines": [
+      [
+       96,
+       "The *seller*"
+      ],
+      [
+       120,
+       "*cancels it,*"
+      ]
+     ]
+    },
+    {
+     "x": 76,
+     "y": 1000,
+     "align": "left",
+     "lines": [
+      [
+       80,
+       "with a *discount.*"
+      ]
+     ],
+     "from": "seller:with"
+    }
+   ],
+   "foot": false
+  },
+  {
+   "at": "gst",
+   "bg": "black",
+   "in": "left",
+   "art": [
+    {
+     "src": "percent",
+     "x": 540,
+     "y": 860,
+     "h": 500,
+     "at": "gst:18%-0.15",
+     "dr": -0.015,
+     "hit": "impactplate-medium-000",
+     "pitch": 0.7,
+     "in": "slam"
+    }
+   ],
+   "text": [
+    {
+     "x": 540,
+     "y": 420,
+     "align": "center",
+     "lines": [
+      [
+       100,
+       "But you pay"
+      ]
+     ]
+    },
+    {
+     "x": 540,
+     "y": 1290,
+     "align": "center",
+     "lines": [
+      [
+       190,
+       "*GST*"
+      ],
+      [
+       84,
+       "on that *interest.*"
+      ]
+     ],
+     "lead": 0.95,
+     "from": "gst:gst"
+    }
+   ]
+  },
+  {
+   "at": "gst:₹243-0.12",
+   "bg": "paper",
+   "in": "up",
+   "shapes": [
+    {
+     "type": "disc",
+     "x": 540,
+     "y": 1090,
+     "r": 360
+    }
+   ],
+   "art": [
+    {
+     "src": "stacks",
+     "x": 540,
+     "y": 1130,
+     "h": 560,
+     "in": "up"
+    }
+   ],
+   "text": [
+    {
+     "x": 540,
+     "y": 560,
+     "align": "center",
+     "lines": [
+      [
+       350,
+       "*₹243.*"
+      ]
+     ]
+    }
+   ],
+   "barcode": [
+    806,
+    1440
+   ],
+   "hits": [
+    [
+     "gst:₹243",
+     "impactmetal-medium-002",
+     0.6,
+     1.1
+    ]
+   ]
+  },
+  {
+   "at": "fee",
+   "bg": "accent",
+   "in": "left",
+   "ghost": {
+    "s": "fee",
+    "y": 1160,
+    "size": 700,
+    "a": 0.17
+   },
+   "art": [
+    {
+     "src": "card",
+     "x": 560,
+     "y": 1080,
+     "h": 700,
+     "dr": 0.05,
+     "dy": -14,
+     "in": "right"
+    }
+   ],
+   "text": [
+    {
+     "x": 540,
+     "y": 370,
+     "align": "center",
+     "lines": [
+      [
+       90,
+       "Then, the"
+      ],
+      [
+       150,
+       "*processing*"
+      ],
+      [
+       200,
+       "*fee.*"
+      ]
+     ],
+     "lead": 0.85
+    }
+   ]
+  },
+  {
+   "at": "fee:on-0.1",
+   "bg": "black",
+   "in": "up",
+   "art": [
+    {
+     "src": "card",
+     "x": 640,
+     "y": 1130,
+     "h": 1080,
+     "rot": 0.18,
+     "dx": -26
+    }
+   ],
+   "text": [
+    {
+     "x": 76,
+     "y": 370,
+     "align": "left",
+     "lines": [
+      [
+       120,
+       "On one *big*"
+      ],
+      [
+       120,
+       "*bank's* card,"
+      ]
+     ],
+     "lead": 0.95
+    }
+   ],
+   "foot": false
+  },
+  {
+   "at": "fee:₹299-0.12",
+   "bg": "accent",
+   "in": "left",
+   "foot": true,
+   "art": [
+    {
+     "src": "percent",
+     "x": 540,
+     "y": 1160,
+     "h": 430,
+     "at": "fee:plus-0.1",
+     "hit": "impactplate-medium-000",
+     "pitch": 0.7,
+     "in": "slam"
+    }
+   ],
+   "text": [
+    {
+     "x": 540,
+     "y": 560,
+     "align": "center",
+     "lead": 1.12,
+     "lines": [
+      [
+       350,
+       "*₹299*"
+      ],
+      [
+       150,
+       "plus *GST.*"
+      ]
+     ]
+    }
+   ],
+   "hits": [
+    [
+     "fee:₹299",
+     "impactmetal-medium-002",
+     0.6,
+     1.05
+    ]
+   ]
+  },
+  {
+   "at": "fee:₹353-0.12",
+   "bg": "paper",
+   "in": "left",
+   "shapes": [
+    {
+     "type": "box",
+     "x": 640,
+     "y": 1060,
+     "w": 640,
+     "h": 640
+    }
+   ],
+   "art": [
+    {
+     "src": "card",
+     "x": 510,
+     "y": 1030,
+     "h": 900,
+     "rot": -0.12,
+     "tile": [
+      720,
+      600
+     ],
+     "dx": 16
+    }
+   ],
+   "text": [
+    {
+     "x": 540,
+     "y": 560,
+     "align": "center",
+     "lines": [
+      [
+       350,
+       "*₹353.*"
+      ]
+     ]
+    }
+   ],
+   "hits": [
+    [
+     "fee:₹353",
+     "impactmetal-medium-002",
+     0.6,
+     1
+    ]
+   ]
+  },
+  {
+   "at": "total",
+   "bg": "black",
+   "in": "up",
+   "art": [
+    {
+     "src": "receipt",
+     "x": 540,
+     "y": 1435,
+     "h": 1090,
+     "dy": -40,
+     "in": "up"
+    }
+   ],
+   "text": [
+    {
+     "x": 540,
+     "y": 350,
+     "align": "center",
+     "lines": [
+      [
+       90,
+       "Total:"
+      ],
+      [
+       360,
+       "^₹596^"
+      ],
+      [
+       120,
+       "*extra.*"
+      ]
+     ],
+     "lead": 0.84
+    }
+   ],
+   "hits": [
+    [
+     "total:₹596",
+     "impactpunch-heavy-003",
+     1,
+     0.9
+    ]
+   ],
+   "foot": false
+  },
+  {
+   "at": "offer",
+   "bg": "paper",
+   "in": "left",
+   "shapes": [
+    {
+     "type": "disc",
+     "x": 560,
+     "y": 1120,
+     "r": 380
+    }
+   ],
+   "art": [
+    {
+     "src": "piggy",
+     "x": 540,
+     "y": 1150,
+     "h": 700
+    }
+   ],
+   "text": [
+    {
+     "x": 540,
+     "y": 390,
+     "align": "center",
+     "lines": [
+      [
+       110,
+       "And if"
+      ],
+      [
+       130,
+       "*paying in full*"
+      ]
+     ],
+     "lead": 1.0
+    }
+   ],
+   "foot": false
+  },
+  {
+   "at": "offer:gets-0.1",
+   "bg": "black",
+   "in": "down",
+   "foot": false,
+   "art": [
+    {
+     "src": "bank",
+     "x": 540,
+     "y": 1190,
+     "h": 640,
+     "in": "up"
+    }
+   ],
+   "text": [
+    {
+     "x": 540,
+     "y": 360,
+     "align": "center",
+     "lead": 0.9,
+     "lines": [
+      [
+       84,
+       "gets you a"
+      ],
+      [
+       290,
+       "*10%*"
+      ],
+      [
+       130,
+       "*bank offer,*"
+      ]
+     ]
+    }
+   ],
+   "hits": [
+    [
+     "offer:10%",
+     "impactpunch-heavy-001",
+     0.7,
+     1
+    ]
+   ]
+  },
+  {
+   "at": "offer:could-0.12",
+   "bg": "accent",
+   "in": "up",
+   "art": [
+    {
+     "type": "rain",
+     "src": "coin",
+     "up": 1,
+     "x": 540,
+     "y": 900,
+     "count": 26,
+     "r": 60,
+     "every": 0.07,
+     "at": "offer:giving"
+    },
+    {
+     "src": "piggy",
+     "x": 540,
+     "y": 1190,
+     "h": 700,
+     "rot": -0.05,
+     "dr": 0.03,
+     "press": "offer:₹3,000"
+    }
+   ],
+   "text": [
+    {
+     "x": 540,
+     "y": 350,
+     "align": "center",
+     "lines": [
+      [
+       84,
+       "could also be"
+      ],
+      [
+       120,
+       "*giving up*"
+      ],
+      [
+       240,
+       "*₹3,000.*"
+      ]
+     ],
+     "lead": 0.86
+    }
+   ],
+   "hits": [
+    [
+     "offer:₹3,000",
+     "impactglass-heavy-001",
+     0.4,
+     0.9
+    ]
+   ],
+   "foot": false
+  },
+  {
+   "at": "tap",
+   "bg": "black",
+   "in": "left",
+   "art": [
+    {
+     "src": "button",
+     "x": 540,
+     "y": 1080,
+     "h": 720,
+     "seq": [
+      "tap:tap-0.05",
+      0.12
+     ]
+    }
+   ],
+   "text": [
+    {
+     "x": 540,
+     "y": 400,
+     "align": "center",
+     "lines": [
+      [
+       96,
+       "So *before* you"
+      ],
+      [
+       290,
+       "*tap,*"
+      ]
+     ],
+     "lead": 0.88
+    }
+   ],
+   "hits": [
+    [
+     "tap:tap",
+     "impactplate-medium-001",
+     0.7,
+     1
+    ]
+   ],
+   "foot": false
+  },
+  {
+   "at": "tap:compare-0.1",
+   "bg": "paper",
+   "in": "up",
+   "shapes": [
+    {
+     "type": "box",
+     "x": 540,
+     "y": 1100,
+     "w": 560,
+     "h": 560
+    }
+   ],
+   "art": [
+    {
+     "src": "scale",
+     "x": 540,
+     "y": 1110,
+     "h": 640
+    }
+   ],
+   "text": [
+    {
+     "x": 540,
+     "y": 410,
+     "align": "center",
+     "lines": [
+      [
+       180,
+       "*compare*"
+      ],
+      [
+       120,
+       "two *numbers.*"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "at": "compare",
+   "bg": "black",
+   "in": "left",
+   "art": [
+    {
+     "src": "scale",
+     "x": 540,
+     "y": 1170,
+     "h": 660,
+     "seq": [
+      "compare:emi-0.1",
+      0.7
+     ]
+    }
+   ],
+   "labels": [
+    {
+     "s": "₹27,000",
+     "x": 66,
+     "y": 620,
+     "size": 112,
+     "at": "compare:price"
+    },
+    {
+     "s": "with a 10% offer",
+     "x": 70,
+     "y": 670,
+     "size": 36,
+     "w": 300,
+     "at": "compare:price+0.15"
+    },
+    {
+     "s": "₹30,596",
+     "x": 1014,
+     "y": 620,
+     "size": 112,
+     "col": "accent",
+     "align": "right",
+     "at": "compare:total"
+    },
+    {
+     "s": "with GST and fees",
+     "x": 1010,
+     "y": 670,
+     "size": 36,
+     "w": 300,
+     "align": "right",
+     "at": "compare:total+0.15"
+    }
+   ],
+   "text": [
+    {
+     "x": 70,
+     "y": 370,
+     "align": "left",
+     "lines": [
+      [
+       70,
+       "The *full*"
+      ],
+      [
+       70,
+       "*payment* price."
+      ]
+     ],
+     "lead": 1.0
+    },
+    {
+     "x": 1012,
+     "y": 370,
+     "align": "right",
+     "lines": [
+      [
+       70,
+       "And the *EMI*"
+      ],
+      [
+       70,
+       "*total,* with fees."
+      ]
+     ],
+     "lead": 1.0,
+     "from": "compare:and"
+    }
+   ],
+   "hits": [
+    [
+     "compare:emi",
+     "impactmetal-heavy-002",
+     0.5,
+     0.8
+    ]
+   ],
+   "foot": false
+  },
+  {
+   "at": "ask",
+   "bg": "paper",
+   "in": "up",
+   "shapes": [
+    {
+     "type": "disc",
+     "x": 540,
+     "y": 1050,
+     "r": 350
+    }
+   ],
+   "art": [
+    {
+     "src": "question",
+     "x": 540,
+     "y": 1050,
+     "h": 800,
+     "seq": [
+      "ask",
+      2.6
+     ],
+     "lin": true
+    }
+   ],
+   "text": [
+    {
+     "x": 540,
+     "y": 360,
+     "align": "center",
+     "lines": [
+      [
+       84,
+       "What's the *highest fee*"
+      ],
+      [
+       84,
+       "you have *ever paid?*"
+      ]
+     ],
+     "lead": 1.05
+    }
+   ],
+   "pill": {
+    "s": "Tell me in the comments",
+    "x": 540,
+    "y": 1455,
+    "at": "ask:ever"
+   }
+  }
+ ]
+}
