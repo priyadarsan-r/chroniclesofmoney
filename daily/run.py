@@ -47,6 +47,7 @@ def main():
         if o.out:
             Path(o.out).mkdir(parents=True, exist_ok=True); [shutil.copy(f, Path(o.out) / (src.stem + s)) for f, s in ((video, ".mp4"), (cover, ".jpg"), (video.parent / "caption.txt", ".txt"))]
         if o.dry: return
+        print('posting to @' + str(publish.graph('GET', publish.USER, fields='username').get('username')))
         mid = publish.already_posted(item["title"]) or publish.publish(video, cover, text)
         log.append({"title": item["title"], "file": src.name, "id": mid, "posted": dt.datetime.now(IST).isoformat(timespec="minutes")})
         LOG.write_text(json.dumps(log, ensure_ascii=False, indent=1) + "\n", "utf8"); shutil.move(src, HERE / "posted" / src.name); print("posted:", item["title"]); return
