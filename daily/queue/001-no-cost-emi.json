@@ -1,0 +1,101 @@
+{
+ "title": "The ₹596 hiding in a no-cost EMI",
+ "header": "No-cost EMI",
+ "footnote": "Example: ₹30,000 phone, 6 months, 16% a year. Source: Paise Samjho, Oct 2026",
+ "reel": "no-cost-emi-poster",
+ "facts": [
+  {
+   "figure": "₹596",
+   "source": "https://paisesamjho.com/no-cost-emi-hidden-charges/",
+   "quote": "Total you actually pay ₹30,596"
+  },
+  {
+   "figure": "₹30,000",
+   "source": "https://paisesamjho.com/no-cost-emi-hidden-charges/",
+   "quote": "Listed price ₹30,000"
+  },
+  {
+   "figure": "₹5,000",
+   "source": "https://paisesamjho.com/no-cost-emi-hidden-charges/",
+   "quote": "Six instalments of ₹5,000"
+  },
+  {
+   "figure": "₹1,352",
+   "source": "https://paisesamjho.com/no-cost-emi-hidden-charges/",
+   "quote": "No cost EMI discount (equal to interest) −₹1,352"
+  },
+  {
+   "figure": "18%",
+   "source": "https://paisesamjho.com/no-cost-emi-hidden-charges/",
+   "quote": "GST at 18% on ₹1,352 interest: ₹243"
+  },
+  {
+   "figure": "₹243",
+   "source": "https://paisesamjho.com/no-cost-emi-hidden-charges/",
+   "quote": "GST at 18% on ₹1,352 interest: ₹243"
+  },
+  {
+   "figure": "₹299",
+   "source": "https://paisesamjho.com/no-cost-emi-hidden-charges/",
+   "quote": "₹299 + GST = ₹353"
+  },
+  {
+   "figure": "₹353",
+   "source": "https://paisesamjho.com/no-cost-emi-hidden-charges/",
+   "quote": "₹299 + GST = ₹353"
+  },
+  {
+   "figure": "₹3,000",
+   "calc": "30000*0.10"
+  },
+  {
+   "figure": "10%",
+   "calc": "3000/30000*100"
+  }
+ ],
+ "scenes": [
+  {
+   "say": "This no-cost [EMI|E M I] costs [₹596|five hundred ninety six rupees]."
+  },
+  {
+   "say": "The phone is [₹30,000|thirty thousand]."
+  },
+  {
+   "say": "You pay [₹5,000|five thousand], for six months. Exactly [₹30,000|thirty thousand]."
+  },
+  {
+   "say": "So where is the extra money?"
+  },
+  {
+   "say": "The bank still charges interest. About [₹1,352|thirteen hundred fifty two].",
+   "key": true
+  },
+  {
+   "say": "The seller cancels it, with a discount."
+  },
+  {
+   "say": "But you pay [18%|eighteen percent] [GST|G S T] on that interest. [₹243|two hundred forty three].",
+   "key": true
+  },
+  {
+   "say": "Then, the processing fee. On one big bank's card, [₹299|two ninety nine] plus [GST|G S T]. [₹353|three fifty three].",
+   "key": true
+  },
+  {
+   "say": "Total: [₹596|five hundred ninety six rupees] extra."
+  },
+  {
+   "say": "And if paying in full gets you a [10%|ten percent] bank offer, you could also be giving up [₹3,000|three thousand rupees].",
+   "key": true
+  },
+  {
+   "say": "So before you tap, compare two numbers."
+  },
+  {
+   "say": "The full payment price. And the [EMI|E M I] total, with fees."
+  },
+  {
+   "say": "What's the highest fee you have ever paid?"
+  }
+ ]
+}

@@ -1,0 +1,201 @@
+{
+ "title": "Your ₹10 biscuit pack just shrank",
+ "header": "Biscuits",
+ "footnote": "Source: BNP Paribas report, 9 Dec 2026, reported by Business Today",
+ "use_by": "2027-01-20",
+ "facts": [
+  {
+   "figure": "₹10",
+   "source": "https://www.businesstoday.in/latest/corporate/story/your-rs-10-biscuit-packet-is-shrinking-again-how-fmcg-companies-are-quietly-raising-prices-573770-2026-12-16",
+   "quote": "Rs 10 pack reductions"
+  },
+  {
+   "figure": "11%",
+   "source": "https://www.businesstoday.in/latest/corporate/story/your-rs-10-biscuit-packet-is-shrinking-again-how-fmcg-companies-are-quietly-raising-prices-573770-2026-12-16",
+   "quote": "Parle-G and Parle Krackjack: 11% smaller"
+  },
+  {
+   "figure": "17%",
+   "source": "https://www.businesstoday.in/latest/corporate/story/your-rs-10-biscuit-packet-is-shrinking-again-how-fmcg-companies-are-quietly-raising-prices-573770-2026-12-16",
+   "quote": "Britannia Bourbon: 17% smaller"
+  },
+  {
+   "figure": "150",
+   "source": "https://www.businesstoday.in/latest/corporate/story/your-rs-10-biscuit-packet-is-shrinking-again-how-fmcg-companies-are-quietly-raising-prices-573770-2026-12-16",
+   "quote": "tracks around 150 FMCG products"
+  },
+  {
+   "figure": "20%",
+   "source": "https://www.businesstoday.in/latest/corporate/story/your-rs-10-biscuit-packet-is-shrinking-again-how-fmcg-companies-are-quietly-raising-prices-573770-2026-12-16",
+   "quote": "20.5% more per gram"
+  },
+  {
+   "figure": "30%",
+   "source": "https://www.businesstoday.in/latest/corporate/story/your-rs-10-biscuit-packet-is-shrinking-again-how-fmcg-companies-are-quietly-raising-prices-573770-2026-12-16",
+   "quote": "Sugar is up about 30% year-on-year"
+  },
+  {
+   "figure": "8%",
+   "source": "https://www.businesstoday.in/latest/corporate/story/your-rs-10-biscuit-packet-is-shrinking-again-how-fmcg-companies-are-quietly-raising-prices-573770-2026-12-16",
+   "quote": "Wheat is up about 8%"
+  }
+ ],
+ "scenes": [
+  {
+   "say": "Your [₹10|ten rupee] biscuit pack just got smaller.",
+   "posters": [
+    {
+     "lines": [
+      "Your",
+      "*₹10*",
+      "biscuit pack just",
+      "got *smaller.*"
+     ],
+     "art": "pack",
+     "play": true
+    }
+   ]
+  },
+  {
+   "say": "Same price. Less biscuit.",
+   "posters": [
+    {
+     "lines": [
+      "*Same price.*"
+     ],
+     "art": "pack",
+     "bg": "black"
+    },
+    {
+     "lines": [
+      "*Less biscuit.*"
+     ],
+     "art": "biscuit",
+     "bg": "accent"
+    }
+   ]
+  },
+  {
+   "say": "One research firm tracks about [150|one hundred fifty] everyday products.",
+   "posters": [
+    {
+     "lines": [
+      "One *research firm*",
+      "tracks about",
+      "*150*",
+      "everyday products."
+     ],
+     "art": "cart",
+     "bg": "paper"
+    }
+   ]
+  },
+  {
+   "say": "It says the [Parle-G|parlay jee] pack is [11%|eleven percent] smaller. Britannia Bourbon, [17%|seventeen percent].",
+   "posters": [
+    {
+     "lines": [
+      "It says the",
+      "*Parle-G* pack is",
+      "*11%*",
+      "*smaller.*"
+     ],
+     "art": "pack",
+     "bg": "black"
+    },
+    {
+     "lines": [
+      "*Britannia Bourbon,*",
+      "*17%.*"
+     ],
+     "art": "pack:1",
+     "bg": "accent"
+    }
+   ],
+   "key": true
+  },
+  {
+   "say": "At [17%|seventeen percent] smaller, every gram costs you about [20%|twenty percent] more.",
+   "posters": [
+    {
+     "lines": [
+      "At *17% smaller,*",
+      "every *gram* costs"
+     ],
+     "art": "scale",
+     "bg": "paper",
+     "play": true
+    },
+    {
+     "lines": [
+      "you about",
+      "*20%*",
+      "*more.*"
+     ],
+     "art": "sign",
+     "bg": "black"
+    }
+   ],
+   "key": true
+  },
+  {
+   "say": "Why? Sugar costs about [30%|thirty percent] more than last year. Wheat, about [8%|eight percent] more.",
+   "posters": [
+    {
+     "lines": [
+      "*Why?* Sugar costs about",
+      "*30%*",
+      "more than *last year.*"
+     ],
+     "art": "stacks",
+     "bg": "paper"
+    },
+    {
+     "lines": [
+      "*Wheat,* about",
+      "*8%*",
+      "*more.*"
+     ],
+     "art": "stacks",
+     "bg": "black"
+    }
+   ],
+   "key": true
+  },
+  {
+   "say": "So check the grams. Not just the price.",
+   "posters": [
+    {
+     "lines": [
+      "So check the",
+      "*grams.*"
+     ],
+     "art": "lens",
+     "bg": "paper"
+    },
+    {
+     "lines": [
+      "*Not just*",
+      "the *price.*"
+     ],
+     "art": "pack:1",
+     "bg": "black"
+    }
+   ]
+  },
+  {
+   "say": "Which pack shrank the most at your home?",
+   "posters": [
+    {
+     "lines": [
+      "Which *pack* shrank the",
+      "*most* at your home?"
+     ],
+     "art": "biscuit",
+     "bg": "accent"
+    }
+   ],
+   "gap": 0.9
+  }
+ ]
+}

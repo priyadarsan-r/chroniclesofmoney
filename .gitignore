@@ -1,5 +1,5 @@
 # Downloaded by setup.sh
-models/
+models
 .venv/
 # Made by make.sh
 build/
@@ -7,3 +7,7 @@ build/
 __pycache__/
 *.log
 .DS_Store
+
+# Daily run
+style-2-poster/reels/daily-*/
+out/

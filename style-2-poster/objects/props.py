@@ -155,6 +155,124 @@ def p_scale(u):
         for i in range(n):g=coin(cm,c2);g.scale=(.42,)*3;g.location=(X+random.uniform(-.03,.03),P-.06+i*.073,.12+random.uniform(-.03,.03))
     return (.0,.12,1)
 def p_question(u):text('?',3.2,.42,mat(.7,.55,0,.3,4),bev=.05,rot=(-4,-30+u*24,4));return (0,.1,1)
+# ---- the general money-story set: nothing here carries figures from one particular reel
+def striped(o,seg,n,mats,rows):
+    for m in mats[1:]:o.data.materials.append(m)
+    for i,p in enumerate(o.data.polygons):
+        if i<rows*seg:p.material_index=int((i%seg)*n/seg)%len(mats)
+    return o
+def sphere(l,s,m,k=2):
+    import bmesh
+    me=bpy.data.meshes.new('s');b=bmesh.new();bmesh.ops.create_icosphere(b,subdivisions=k,radius=1);b.to_mesh(me);b.free();me.shade_smooth();return link(bpy.data.objects.new('s',me),m,loc=l,scale=s if isinstance(s,tuple) else (s,)*3)
+def prism(P,z0,z1,m,**k):
+    n=len(P);me=bpy.data.meshes.new('p');me.from_pydata([(x,y,z0) for x,y in P]+[(x,y,z1) for x,y in P],[],[tuple(reversed(range(n))),tuple(range(n,2*n))]+[(i,(i+1)%n,n+(i+1)%n,n+i) for i in range(n)]);return link(bpy.data.objects.new('p',me),m,**k)
+def p_popcorn(u):
+    random.seed(3);w=mat(.85,.6);a=mat(.5,.55,rgb=A);t=lathe([(.82,0),(.84,.02),(1.2,2.5),(1.24,2.52),(1.2,2.56)],w,seg=160);striped(t,160,16,[w,a],2);c=mat(.86,.7,0,.35,9);d=mat(.62,.7,0,.35,9)
+    for i in range(175):
+        if i<150:r=1.12*math.sqrt(random.random());q=random.uniform(0,6.28);x,z=r*math.cos(q),r*math.sin(q);y=2.5+.85*math.sqrt(max(0,1-(r/1.2)**2))*random.uniform(.55,1)
+        else:continue
+        for j in range(5):sphere((x+random.uniform(-.1,.1),y+random.uniform(-.08,.1),z+random.uniform(-.1,.1)),random.uniform(.07,.125),d if j==4 else c)
+    for x,y,z in((1.55,.12,.7),(-1.5,.12,.9),(1.2,3.75,.2),(-.75,3.95,.1)):
+        for j in range(6):sphere((x+random.uniform(-.1,.1),y+random.uniform(-.06,.1),z+random.uniform(-.1,.1)),random.uniform(.08,.13),c)
+    return (0,.22,1)
+def p_ticket(u):
+    pap=mat(.88,.6);dk=mat(.03,.7);acc=mat(.5,.6,rgb=A)
+    def half(sx):
+        P=[(0,.75)] if sx>0 else [(0,-.75)]
+        P=[(0,-.75),(1.75*1,-.75),(1.75,-.22)]+[(1.75-.22*math.cos(a),.22*math.sin(a)) for a in[math.radians(q) for q in range(-80,81,20)]]+[(1.75,.22),(1.75,.75),(0,.75)]+[((.05 if i%2 else -.03),.75-1.5*i/14) for i in range(1,14)]
+        if sx<0:P=[(-x,y) for x,y in P][::-1]
+        o=[prism(P,-.02,.02,pap)]
+        if sx<0:o+=[text('CINEMA',.4,.004,dk,loc=(-.82,.22,.024),bev=0),text('ADMIT ONE',.2,.004,dk,w=300,loc=(-.82,-.12,.024),bev=0),box(1.1,.05,.006,acc,0,loc=(-.82,-.36,.024))]
+        else:
+            o+=[text('₹',.95,.004,acc,loc=(.72,0,.024),bev=0)]
+            random.seed(5);y=-.5
+            while y<.5:h=random.uniform(.015,.05);o.append(box(.24,h,.006,dk,0,loc=(1.32,y,.024)));y+=h+random.uniform(.02,.05)
+        return o
+    group(half(-1),loc=(-.02-.33*u,-.05*u,0),rot=(-14,-16,8+9*u));group(half(1),loc=(.02+.33*u,-.05*u-.0,0),rot=(-14,-16,8-13*u));return (0,.0,1)
+def p_cart(u):
+    m=mat(.62,.22,1);a=mat(.5,.4,rgb=A,coat=.5);k=mat(.04,.5)
+    T=[(-1.25,2.35),(1.35,2.05)];Bt=[(-.85,1.05),(1.05,1.05)]
+    def P(s,v,z):x0=T[0][0]+(Bt[0][0]-T[0][0])*v;x1=T[1][0]+(Bt[1][0]-T[1][0])*v;y0=T[0][1]+(Bt[0][1]-T[0][1])*v;y1=T[1][1]+(Bt[1][1]-T[1][1])*v;return (x0+(x1-x0)*s,y0+(y1-y0)*s,z*(1-.14*v))
+    for z in(-.72,.72):
+        for i in range(13):rod(P(i/12,0,z),P(i/12,1,z),.016 if i%12 else .035,m)
+        for j in range(6):rod(P(0,j/5,z),P(1,j/5,z),.016 if j%5 else .035,m)
+    for s in(0,1):
+        for i in range(7):z=-.72+1.44*i/6;rod(P(s,0,z),P(s,1,z),.016,m)
+        for j in range(6):rod(P(s,j/5,-.72),P(s,j/5,.72),.016 if j%5 else .035,m)
+    for i in range(9):rod(P(i/8,1,-.72),P(i/8,1,.72),.016,m)
+    for z in(-.62,.62):
+        for q,r in(((-1.25,2.35,z),(-1.62,2.75,z)),((-.85,1.05,z),(-1.0,.45,z)),((-1.0,.45,z),(1.15,.38,z)),((1.05,1.05,z),(-.6,.45,z))):rod(q,r,.04,m)
+        for x in(-.9,1.05):lathe([(.001,-.07),(.17,-.07),(.2,-.03),(.2,.03),(.17,.07),(.001,.07)],k,loc=(x,.2,z),rot=(90,0,0));rod((x,.2,z),(x,.42,z),.035,m)
+    rod((-1.62,2.75,-.66),(-1.62,2.75,.66),.075,a);return (.55,.38,1)
+def p_store(u):
+    w=mat(.8,.75,0,.2,6);g=mat(.05,.12,coat=1);a=mat(.5,.6,rgb=A);l=mat(.88,.6);f=mat(.25,.5)
+    box(4.4,3.1,2.4,w,.03,loc=(0,1.55,0));box(4.7,.16,2.7,l,.02,loc=(0,3.16,0));box(4.7,.14,2.7,f,.01,loc=(0,.02,0));box(4.1,.62,.12,mat(.05,.5),.02,loc=(0,2.72,1.24));text('STORE',.46,.03,l,loc=(0,2.71,1.32),bev=.004)
+    box(1.65,1.35,.06,g,.0,loc=(-1.1,1.05,1.21));box(1.0,1.75,.06,g,0,loc=(1.15,.95,1.21))
+    for x,y,W,H in((-1.1,1.05,1.65,1.35),(1.15,.95,1.0,1.75)):
+        for s in(-1,1):box(.07,H+.07,.1,l,.0,loc=(x+s*W/2,y,1.23));box(W+.07,.07,.1,l,0,loc=(x,y+s*H/2,1.23))
+    box(.05,.4,.08,l,.0,loc=(.78,.95,1.3))
+    for i in range(10):
+        x=-2.1+i*.4667;m=a if i%2==0 else l;me=[(1.2,2.36),(2.05,1.86),(2.05,1.74),(1.2,2.28)];o=prism([(-z,y) for z,y in me],-.2333,.2333,m);o.rotation_euler=(0,math.radians(90),0);o.location=(x+.02,0,0)
+    return (-.42,.2,1)
+def p_pack(u):
+    L=3.3*(1-.17*u);w=mat(.86,.35,0,.12,3,coat=.4);a=mat(.5,.4,rgb=A,coat=.4);d=mat(.03,.6);o=[box(L,1.15,.95,w,.2),box(L*.99,.36,.965,a,.1,loc=(0,-.33,0))]
+    for s in(-1,1):o.append(box(.22,1.0,.05,w,.01,loc=(s*(L/2+.08),0,0)))
+    for s in(-1,1):
+        for i in range(9):o.append(box(.24,.012,.06,mat(.5,.5),0,loc=(s*(L/2+.08),-.42+i*.105,0)))
+    o+=[text('BISCUITS',.4,.004,d,loc=(-L*.11,.13,.478),bev=0),text('₹10',.36,.004,mat(.92,.6),loc=(L*.31,-.33,.486),bev=0)];group(o,rot=(12,-24,7));return (0,.05,1)
+def p_biscuit(u):
+    b=mat(.62,.7,0,.07,5);d=mat(.1,.9)
+    def one(l,r):
+        o=[rrect(1.7,1.15,.16,.05,b,bev=.03)]
+        for i in range(24):
+            q=2*math.pi*i/24;x=max(-.85,min(.85,1.15*math.cos(q)));y=max(-.575,min(.575,1.0*math.sin(q)));o.append(lathe([(.07,-.075),(.07,.075)],b,seg=20,loc=(x,y,0),rot=(90,0,0)))
+        for x in(-.5,-.17,.17,.5):
+            for y in(-.3,.3):o.append(lathe([(.03,0),(.03,.004)],d,seg=16,loc=(x,y,.082),rot=(90,0,0)))
+        o.append(text('₹',.5,.02,mat(.45,.7),loc=(0,0,.08),bev=.008));return group(o,loc=l,rot=r)
+    for i in range(5):one((.02*(i%2),i*.17,0),(-90,0,6*(i%3)-6))
+    one((-.55,.62,1.05),(-20,8,-10));return (.1,.42,1)
+def p_calendar(u):
+    n=['7','28','30','1'][round(u*3)];w=mat(.9,.6);a=mat(.5,.5,rgb=A);m=mat(.6,.2,1);o=[rrect(2.4,2.5,.14,.05,w,loc=(0,0,-.02*i)) for i in range(4)]+[box(2.4,.62,.13,a,.03,loc=(0,.98,.03)),text(n,1.5 if len(n)>1 else 1.75,.01,mat(.03,.6),loc=(0,-.22,.06),bev=.002),text('DAY' if n=='1' else 'DAYS',.26,.006,mat(.94,.6),loc=(0,.93,.105),bev=0)]
+    for x in(-.75,.75):o.append(torus(.17,.045,m,loc=(x,1.3,.0),rot=(0,0,90)))
+    group(o,rot=(-8,-26,4));return (0,.05,1)
+def p_house(u):
+    w=mat(.82,.75,0,.2,6);r=mat(.5,.6,rgb=A);g=mat(.05,.12,coat=1);l=mat(.9,.6);d=mat(.12,.5);prism([(-1.5,0),(1.5,0),(1.5,1.9),(0,3.15),(-1.5,1.9)],-1.2,1.2,w);t=math.degrees(math.atan2(1.25,1.5))
+    for s in(-1,1):box(2.25,.14,2.8,r,.02,loc=(s*.86,2.52,0),rot=(0,0,-s*t))
+    box(.42,.95,.42,w,.02,loc=(.85,3.05,-.4));box(.7,1.3,.08,d,.02,loc=(0,.65,1.2));sphere((.24,.65,1.28),.04,mat(.7,.2,1));box(3.4,.12,3.0,l,.02,loc=(0,-.03,0))
+    for x,y in((-.95,1.05),(.95,1.05),(0,2.12)):
+        box(.56,.56,.05,g,0,loc=(x,y,1.2))
+        for q in(-1,1):box(.05,.64,.1,l,0,loc=(x+q*.29,y,1.22));box(.64,.05,.1,l,0,loc=(x,y+q*.29,1.22))
+        box(.03,.56,.08,l,0,loc=(x,y,1.22))
+    return (-.6,.3,1)
+def p_plane(u):
+    w=mat(.84,.25,coat=.7);a=mat(.5,.35,rgb=A,coat=.6);k=mat(.04,.3);m=mat(.55,.25,1);o=[lathe([(.001,-2.7),(.1,-2.68),(.24,-2.2),(.4,-1.3),(.42,1.5),(.38,2.0),(.24,2.4),(.1,2.58),(.001,2.62)],w)]
+    for s in(-1,1):
+        q=prism([(0,.55),(s*2.6,-.75),(s*2.6,-1.1),(0,-.5)][::s],-.035,.035,w,loc=(s*.25,.1,-.12));o.append(q);q=prism([(0,.1),(s*1.05,-.45),(s*1.05,-.7),(0,-.45)][::s],-.025,.025,w,loc=(s*.1,-1.95,.05));o.append(q);o.append(lathe([(.16,-.3),(.2,-.1),(.21,.3),(.17,.36),(.13,.3),(.001,.25)],m,loc=(s*1.0,.25,-.38)))
+        for i in range(17):o.append(box(.02,.075,.09,k,.0,loc=(s*.412,1.3-i*.17,.08)))
+    o.append(prism([(.1,-1.75),(1.25,-2.45),(1.25,-2.8),(.1,-2.55)],-.035,.035,a,rot=(0,-90,0)));o.append(box(.42,.1,.06,k,.02,loc=(0,2.2,.24),rot=(-32,0,0)));group(o,rot=(-52,14,-48));return (0,.1,1)
+def p_bottle(u):
+    p=mat(.72,.12,0,coat=1);c=mat(.5,.4,rgb=A);l=mat(.92,.5);lathe([(.5,0),(.56,.05),(.56,.5),(.52,.56),(.56,.62),(.56,1.0),(.54,1.05),(.54,2.0),(.56,2.05),(.56,2.3),(.5,2.65),(.3,3.0),(.2,3.12),(.2,3.3)],p);lathe([(.565,1.08),(.565,1.98)],l);lathe([(.25,3.26),(.25,3.56),(.22,3.6)],c,mod=lambda i,j:1-.03*(j%4<2) if i<2 else 1);box(.9,.02,.02,c,0,loc=(0,1.2,.36))
+    for i,ch in enumerate('WATER'):
+        q=(i-2)*.40;text(ch,.33,.004,mat(.03,.6),loc=(.57*math.sin(q),1.53,.57*math.cos(q)),rot=(0,math.degrees(q),0),bev=0)
+    return (.0,.12,1)
+def p_bag(u):
+    k=mat(.55,.85,0,.3,4);a=mat(.5,.6,rgb=A);W,H,D=1.9,2.5,1.0;box(W,H,D,k,.02,loc=(0,H/2,0));box(W*.98,.02,D*.96,mat(.08,.9),0,loc=(0,H+.005,0));n=30
+    for z in(-.36,.36):P=[(.42*math.cos(math.pi*i/14),H-.05+.52*math.sin(math.pi*i/14),z) for i in range(15)];[rod(P[i],P[i+1],.035,k) for i in range(14)]
+    lathe([(.62,0),(.62,.01)],a,loc=(0,1.3,.505),rot=(90,0,0));text('₹',.85,.006,mat(.94,.6),loc=(0,1.3,.52),bev=0);p=box(.62,.95,.012,mat(.93,.6),0,loc=(.6,2.45,.53),rot=(0,0,-6))
+    for i in range(5):box(.42 if i%2 else .3,.03,.004,mat(.1,.7),0,loc=(.6,2.75-i*.13,.542),rot=(0,0,-6))
+    return (-.45,.2,1)
+def p_gold(u):
+    m=mat(.7,.2,1,.03,20);t=mat(.35,.3,1)
+    def bar(l,r=0):
+        b=[(-1.2,-.42),(1.2,-.42),(1.2,.42),(-1.2,.42)];q=[(x*.9,z*.72) for x,z in b];me=bpy.data.meshes.new('g');me.from_pydata([(x,0,z) for x,z in b]+[(x,.5,z) for x,z in q],[],[(0,1,2,3),(7,6,5,4)]+[(i,4+i,4+(i+1)%4,(i+1)%4) for i in range(4)]);o=link(bpy.data.objects.new('g',me),m);v=o.modifiers.new('v','BEVEL');v.width=.05;v.segments=3;x=text('GOLD 999.9',.26,.006,t,loc=(0,.505,0),rot=(-90,0,0),bev=.002);return group([o,x],loc=l,rot=(0,r,0))
+    bar((-.0,0,-.48));bar((0,0,.48));bar((0,.52,0),4);return (-.5,.5,1)
+def p_pay(u):o=phonebody();o[-1].data.materials.clear();o[-1].data.materials.append(mat(img='pay',dims=(1.4,3.04),rough=.12,emit=.55,coat=1));group(o,rot=(-4,-26,5));return (0,.02,1)
+def p_note(u):
+    e=mat(.78,.7);random.seed(1);o=[rrect(2.9,1.34,.015,.006,e,bev=0,loc=(random.uniform(-.015,.015),random.uniform(-.015,.015),i*.0165)) for i in range(26)]+[rrect(2.9,1.34,.015,0,mat(img='cash',dims=(2.9,1.34),rough=.65),bev=0,loc=(0,0,.429))];b=mat(.5,.6,rgb=A)
+    o+=[box(.42,1.38,.015,b,.004,loc=(.62,0,.448)),box(.42,.02,.45,b,.004,loc=(.62,-.69,.22)),box(.42,.02,.45,b,.004,loc=(.62,.69,.22))];group(o,rot=(-90,0,0));return (-.35,.75,1)
+def p_plastic(u):
+    b=mat(.03,.3,0,.03,60,coat=1);m=mat(.75,.25,1);dk=mat(.05,.5);group([rrect(3.37,2.12,.14,.02,b,bev=.012),rrect(.5,.38,.07,.004,m,loc=(-1.12,.22,.035)),box(.5,.012,.004,dk,0,loc=(-1.12,.22,.048)),box(.012,.38,.004,dk,0,loc=(-1.12,.22,.048)),text('0000  0000  0000  0000',.27,.012,m,w=300,loc=(0,-.32,.035),bev=.004),text('YOUR NAME',.2,.006,m,w=700,loc=(-.88,-.78,.035),bev=.002),text('CARD',.26,.006,m,w=800,loc=(1.15,.76,.035),bev=.002),box(.62,.09,.006,mat(.5,.4,rgb=A),0,loc=(1.12,-.78,.038))],rot=(-16,-26,12));return (0,.0,1)
+def p_sign(u):text('%',2.6,.42,mat(.5,.45,0,.15,4,rgb=A),bev=.05,rot=(-6,-28,0));return (0,.12,1)
 def render(name,u,out,ref=None):
     fresh();d=Vector(globals()['p_'+name](u)).normalized();S.render.engine='CYCLES';cy=S.cycles;cy.samples=SPP;cy.use_denoising=True;cy.denoiser='OPENIMAGEDENOISE';cy.max_bounces=6;S.render.film_transparent=True;cy.film_transparent_glass=True;S.render.threads_mode='FIXED';S.render.threads=int(os.environ.get('T','4'));S.view_settings.view_transform='AgX';S.view_settings.look='AgX - High Contrast'
     w=bpy.data.worlds.new('w');S.world=w;w.use_nodes=True;w.node_tree.nodes['Background'].inputs[0].default_value=(.5,.5,.5,1);w.node_tree.nodes['Background'].inputs[1].default_value=.75
@@ -175,6 +293,6 @@ def render(name,u,out,ref=None):
         L=bpy.data.lights.new('a','AREA');L.size=size*R;L.energy=p*R*R*10;o=bpy.data.objects.new('a',L);S.collection.objects.link(o);q=M@Vector(v)*R*2.6;o.location=mid+q;o.rotation_euler=(-q).to_track_quat('-Z','Y').to_euler()
     area((-.9,1.0,.9),1.6,30);area((1.5,.35,-.5),1.4,34);area((.2,-.6,1.6),2.2,3.5)
     S.render.filepath=out;S.render.image_settings.file_format='PNG';S.render.image_settings.color_mode='RGBA';bpy.ops.render.render(write_still=True)
-REF={'tag':(1.8,3.0),'coin':(2.15,2.15),'scale':(5.7,3.9),'phone':(1.75,3.4),'question':(2.3,2.9),'button':(3.3,2.6)}
+REF={'pack':(3.7,1.9),'tag':(1.8,3.0),'coin':(2.15,2.15),'scale':(5.7,3.9),'phone':(1.75,3.4),'question':(2.3,2.9),'button':(3.3,2.6)}
 for a in sys.argv[4:]:
     n,_,k=a.partition(':');i,_,m=(k or '0/1').partition('/');i,m=int(i),int(m);render(n,i/max(1,m-1),f'{OUT}/{n}_{i:02d}.png',REF.get(n))

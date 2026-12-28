@@ -1,0 +1,179 @@
+{
+ "title": "How DMart stays cheap",
+ "header": "DMart",
+ "footnote": "Year to March 2026. Sources: Screener, DMart investor call, July 2026",
+ "facts": [
+  {
+   "figure": "₹4",
+   "calc": "2970/68821*100"
+  },
+  {
+   "figure": "₹100",
+   "calc": "100"
+  },
+  {
+   "figure": "₹3,000 crore",
+   "calc": "2970"
+  },
+  {
+   "figure": "₹69,000 crore",
+   "calc": "68821"
+  },
+  {
+   "figure": "68",
+   "source": "https://stockanalysis.com/quote/nse/DMART/transcripts/717777-investor-update/",
+   "quote": "We have 68 leased stores."
+  },
+  {
+   "figure": "7",
+   "source": "https://stockanalysis.com/quote/nse/DMART/transcripts/717777-investor-update/",
+   "quote": "Days payables remained flat at 7.2"
+  }
+ ],
+ "scenes": [
+  {
+   "say": "[DMart|dee mart] keeps about [₹4|four rupees] of every [₹100|one hundred] you spend there.",
+   "posters": [
+    {
+     "lines": [
+      "*DMart* keeps about",
+      "*₹4*"
+     ],
+     "art": "store"
+    },
+    {
+     "lines": [
+      "of every",
+      "*₹100*",
+      "you spend *there.*"
+     ],
+     "art": "cart",
+     "bg": "black"
+    }
+   ]
+  },
+  {
+   "say": "So how did it make nearly [₹3,000|three thousand] crore in a year?",
+   "posters": [
+    {
+     "lines": [
+      "So *how* did it make nearly",
+      "*₹3,000*",
+      "*crore* in a year?"
+     ],
+     "art": "note",
+     "fx": "stack",
+     "bg": "accent"
+    }
+   ]
+  },
+  {
+   "say": "Habit one. It owns most of its stores. In July, only [68|sixty eight] were leased.",
+   "posters": [
+    {
+     "lines": [
+      "Habit *one.*",
+      "It *owns* most",
+      "of its stores."
+     ],
+     "art": "store",
+     "bg": "paper"
+    },
+    {
+     "lines": [
+      "In July, only",
+      "*68*",
+      "were *leased.*"
+     ],
+     "art": "store",
+     "bg": "black"
+    }
+   ],
+   "key": true
+  },
+  {
+   "say": "Habit two. It pays suppliers fast. In about [7|seven] days.",
+   "posters": [
+    {
+     "lines": [
+      "Habit *two.*",
+      "It pays suppliers",
+      "*fast.*"
+     ],
+     "art": "note",
+     "bg": "paper"
+    },
+    {
+     "lines": [
+      "In about",
+      "*7*",
+      "*days.*"
+     ],
+     "art": "calendar:0",
+     "bg": "accent"
+    }
+   ],
+   "key": true
+  },
+  {
+   "say": "Habit three. When it saves money, it says it passes that on to shoppers.",
+   "posters": [
+    {
+     "lines": [
+      "Habit *three.*",
+      "When it *saves money,*"
+     ],
+     "art": "piggy",
+     "bg": "black"
+    },
+    {
+     "lines": [
+      "it says it *passes*",
+      "*that on* to shoppers."
+     ],
+     "art": "bag",
+     "bg": "paper"
+    }
+   ],
+   "key": true
+  },
+  {
+   "say": "Small profit, huge volume. In one year it sold almost [₹69,000|sixty nine thousand] crore of goods.",
+   "posters": [
+    {
+     "lines": [
+      "*Small profit,*",
+      "*huge volume.*"
+     ],
+     "art": "stacks",
+     "bg": "black"
+    },
+    {
+     "lines": [
+      "In one year it",
+      "sold almost",
+      "*₹69,000*",
+      "*crore* of goods."
+     ],
+     "fx": "rain",
+     "bg": "accent"
+    }
+   ],
+   "key": true
+  },
+  {
+   "say": "Which shop should we open up next?",
+   "posters": [
+    {
+     "lines": [
+      "Which *shop* should we",
+      "*open up next?*"
+     ],
+     "art": "question",
+     "bg": "paper"
+    }
+   ],
+   "gap": 0.9
+  }
+ ]
+}

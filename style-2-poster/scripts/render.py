@@ -29,6 +29,6 @@ if __name__ == "__main__":
     with ProcessPoolExecutor(o.jobs) as ex: names = list(ex.map(part, [(str(F), i, cut[i], cut[i + 1]) for i in range(o.jobs)]))
     if snd.wait(): sys.exit("sound failed")
     (B / "parts.txt").write_text("".join(f"file '{x}'\n" for x in names)); out = F / f"{F.resolve().name}.mp4"
-    subprocess.run(["ffmpeg", "-y", "-v", "error", "-f", "concat", "-i", str(B / "parts.txt"), "-i", str(B / "mix.wav"), "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-shortest", "-movflags", "+faststart", str(out)], check=True)
+    subprocess.run(["ffmpeg", "-y", "-v", "error", "-f", "concat", "-i", str(B / "parts.txt"), "-i", str(B / "mix.wav"), "-c:v", "copy", "-c:a", "aac", "-b:a", "128k", "-shortest", "-movflags", "+faststart", str(out)], check=True)
     subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", str(out), "-frames:v", "1", "-q:v", "2", str(F / "cover.jpg")], check=True)
     print(out, f"{n} frames in {time.time()-t:.0f}s, {out.stat().st_size/1e6:.1f} MB")

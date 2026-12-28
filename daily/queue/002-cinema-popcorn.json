@@ -1,0 +1,200 @@
+{
+ "title": "Why cinema popcorn costs so much",
+ "header": "Popcorn",
+ "footnote": "PVR INOX, July to September 2026. Sources: Indian Television, Pinkvilla",
+ "facts": [
+  {
+   "figure": "₹58",
+   "calc": "668/1160*100"
+  },
+  {
+   "figure": "₹100",
+   "calc": "100"
+  },
+  {
+   "figure": "₹668 crore",
+   "source": "https://indiantelevision.com/mam/pvr-inox-posts-its-biggest-quarter-ever-as-net-profit-more-than-doubles/",
+   "quote": "food and beverage sales grew 18.3 per cent to Rs 668 crore"
+  },
+  {
+   "figure": "₹153",
+   "source": "https://indiantelevision.com/mam/pvr-inox-posts-its-biggest-quarter-ever-as-net-profit-more-than-doubles/",
+   "quote": "spend on food and drink per head also rose 14 per cent to Rs 153"
+  },
+  {
+   "figure": "30%",
+   "source": "https://www.pinkvilla.com/entertainment/box-office/opinion-is-ramayana-finally-the-film-that-breaks-bollywoods-outdated-box-office-revenue-sharing-system-1406013",
+   "quote": "50% in Week 1, 42.5% in Week 2, 37.5% in Week 3, and 30% from Week 4 onward"
+  }
+ ],
+ "scenes": [
+  {
+   "say": "For every [₹100|one hundred rupees] [PVR|P V R] [INOX|eye nox] earns from tickets, it earns [₹58|fifty eight rupees] from food.",
+   "posters": [
+    {
+     "lines": [
+      "For every",
+      "*₹100*",
+      "PVR INOX earns",
+      "from *tickets,*"
+     ],
+     "art": "ticket"
+    },
+    {
+     "lines": [
+      "it earns",
+      "*₹58*",
+      "from *food.*"
+     ],
+     "art": "popcorn",
+     "bg": "black"
+    }
+   ]
+  },
+  {
+   "say": "It is a cinema company. So why does the snack counter matter so much?",
+   "posters": [
+    {
+     "lines": [
+      "It is a *cinema*",
+      "*company.*"
+     ],
+     "art": "ticket",
+     "bg": "accent"
+    },
+    {
+     "lines": [
+      "So *why* does the",
+      "*snack counter*",
+      "matter so much?"
+     ],
+     "art": "popcorn",
+     "bg": "paper"
+    }
+   ]
+  },
+  {
+   "say": "Because ticket money is shared. In week one, the film's distributor usually takes about half.",
+   "posters": [
+    {
+     "lines": [
+      "Because ticket",
+      "money is",
+      "*shared.*"
+     ],
+     "art": "ticket",
+     "play": true,
+     "bg": "black"
+    },
+    {
+     "lines": [
+      "In *week one,* the film's",
+      "distributor usually takes",
+      "*about half.*"
+     ],
+     "art": "ticket:1",
+     "bg": "paper"
+    }
+   ],
+   "key": true
+  },
+  {
+   "say": "From week four, that falls to [30%|thirty percent].",
+   "posters": [
+    {
+     "lines": [
+      "From *week four,*",
+      "that falls to",
+      "*30%.*"
+     ],
+     "art": "sign",
+     "bg": "black"
+    }
+   ],
+   "key": true
+  },
+  {
+   "say": "But that split is for the ticket. Not your popcorn.",
+   "posters": [
+    {
+     "lines": [
+      "But that split is",
+      "for the *ticket.*"
+     ],
+     "art": "ticket",
+     "bg": "accent"
+    },
+    {
+     "lines": [
+      "*Not your*",
+      "*popcorn.*"
+     ],
+     "art": "popcorn",
+     "bg": "black"
+    }
+   ]
+  },
+  {
+   "say": "In three months, food and drink sales hit [₹668|six hundred sixty eight] crore. That is [₹153|one fifty three rupees] per visitor.",
+   "posters": [
+    {
+     "lines": [
+      "In three months, food",
+      "and drink sales hit",
+      "*₹668*",
+      "*crore.*"
+     ],
+     "fx": "rain",
+     "bg": "accent"
+    },
+    {
+     "lines": [
+      "That is",
+      "*₹153*",
+      "per *visitor.*"
+     ],
+     "art": "popcorn",
+     "bg": "paper"
+    }
+   ],
+   "key": true
+  },
+  {
+   "say": "So the film brings you in. And the popcorn helps pay for the hall.",
+   "posters": [
+    {
+     "lines": [
+      "So the *film*",
+      "brings you in."
+     ],
+     "art": "ticket",
+     "bg": "black"
+    },
+    {
+     "lines": [
+      "And the *popcorn*",
+      "helps *pay for*",
+      "*the hall.*"
+     ],
+     "art": "stacks",
+     "bg": "paper"
+    }
+   ],
+   "key": true
+  },
+  {
+   "say": "Popcorn at the movies. Always, or never?",
+   "posters": [
+    {
+     "lines": [
+      "Popcorn at the movies.",
+      "*Always, or never?*"
+     ],
+     "art": "popcorn",
+     "bg": "accent"
+    }
+   ],
+   "gap": 0.9
+  }
+ ]
+}

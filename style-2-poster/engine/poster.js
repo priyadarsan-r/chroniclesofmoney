@@ -20,7 +20,7 @@ const face=(x,w,s)=>{x.font=`${w} ${s}px Tight`;x.letterSpacing=(-s*(w>500?.052:
 function word(x,s,X,Y,size,w,col,u,glow){if(u<=0)return;const k=out3(u);x.save();face(x,w,size);x.textBaseline='alphabetic';x.fillStyle=col;x.globalAlpha*=clamp(u*2.2);if(u<1)x.filter=`blur(${((1-k)*size*.13).toFixed(1)}px)`;else if(glow){x.shadowColor='rgba(255,255,255,.35)';x.shadowBlur=26}x.fillText(s,X+(1-k)*size*.12,Y);x.restore()}
 /* A text block: {x,y,align,lines:[[size,"thin words *bold words* ^accent bold^"],...],from}. y is the first baseline. */
 function layText(s,b,fg){const x=ctx,from=b.from?when(b.from):s.t0-.06,caps=REEL.beats.flatMap(q=>q.caps).filter(c=>c[1]>=from-.02);let k=0,Y=b.y,first=true;const words=[];
- for(const [size,line] of b.lines){if(!first)Y+=size*(b.lead||.92);first=false;let mode='';const row=[];for(let tk of line.split(' ')){let end=false;if(tk[0]=='*'||tk[0]=='^'){mode=tk[0];tk=tk.slice(1)}if(/[*^]$/.test(tk)){end=true;tk=tk.slice(0,-1)}
+ for(const [size,line,extra] of b.lines){if(!first)Y+=size*(b.lead||.92)+(extra||0);first=false;let mode='';const row=[];for(let tk of line.split(' ')){let end=false;if(tk[0]=='*'||tk[0]=='^'){mode=tk[0];tk=tk.slice(1)}if(/[*^]$/.test(tk)){end=true;tk=tk.slice(0,-1)}
    const j=caps.findIndex((c,i)=>i>=k&&norm(c[0])==norm(tk));if(j<0||j>k+6)throw Error(`shot ${s.at}: the voice does not say "${tk}" there`);k=j+1;const w=mode?800:200;face(x,w,size);row.push({s:tk,w,size,col:mode=='^'?P.accent:fg,t:s.still?-1:caps[j][1]-.05,wd:x.measureText(tk).width,gap:size*.2});if(end)mode=''}
   let tot=row.reduce((a,q,i)=>a+q.wd+(i?q.gap:0),0),X=b.align=='center'?b.x-tot/2:b.align=='right'?b.x-tot:b.x;if(tot>1000)throw Error(`shot ${s.at}: the line "${line}" is too wide (${Math.round(tot)})`);row.forEach((q,i)=>{if(i)X+=q.gap;q.x=X;q.y=Y;X+=q.wd;words.push(q)})}
  return words}
@@ -35,7 +35,7 @@ function build(s,i,all){s.i=i;s.t0=when(s.at);s.t1=i+1<all.length?when(all[i+1].
  for(const a of s.art||[]){a.t=a.at?when(a.at):s.t0;if(a.seq){a.sa=when(a.seq[0]);a.sb=a.sa+a.seq[1]}if(a.type=='rain')a.pos=rain(a,a.t,s.t1+.3);if(a.hit)sfx(a.t+.2,a.hit,.8,a.pitch||1)}
  for(const l of s.labels||[])l.t=l.at?when(l.at):s.t0;for(const l of s.strikes||[]){l.t=when(l.at);sfx(l.t,'cloth3',.8,1.6)}
  if(s.ghost){const g=s.ghost,c=mk(W+400,700),x=c.getContext('2d');face(x,800,g.size||430);x.textAlign='center';x.fillStyle=s.fg;x.filter='blur(9px)';x.fillText(g.s,(W+400)/2,520);s.ghost.c=c}
- if(i)sfx(s.t0,'whoosh',.75);for(const h of s.hits||[])sfx(when(h[0]),h[1],h[2]||.8,h[3]||1);SHOTS.push(s)}
+ if(s.t1-s.t0<.5)throw Error(`shot ${s.at} would show for only ${(s.t1-s.t0).toFixed(2)} s`);if(i)sfx(s.t0,'whoosh',.75);for(const h of s.hits||[])sfx(when(h[0]),h[1],h[2]||.8,h[3]||1);SHOTS.push(s)}
 function shapes(x,s,t){for(const q of s.shapes||[]){const u=back(seg(t,s.t0-.05,s.t0+.45)),d=(t-s.t0);x.save();x.fillStyle=P[q.col||'accent'];x.translate(q.x+(q.dx||0)*d,q.y+(q.dy||0)*d);
   if(q.type=='disc'){x.beginPath();x.arc(0,0,q.r*lerp(.72,1,u)*(1+d*.018),0,7);x.fill()}else if(q.type=='box')x.fillRect(-q.w/2,-q.h/2*lerp(.9,1,u),q.w,q.h*lerp(.9,1,u));else if(q.type=='arc'){x.strokeStyle=s.fg;x.globalAlpha=.55;x.lineWidth=2;x.setLineDash([3,11]);x.beginPath();x.arc(0,0,q.r,-1.9+d*.15,-1.9+d*.15+4.2*out3(seg(t,s.t0,s.t0+1.1)));x.stroke()}x.restore()}}
 function details(x,s,t){const u=out3(seg(t,s.t0+.05,s.t0+.55)),fg=s.fg;x.save();x.fillStyle=fg;x.strokeStyle=fg;

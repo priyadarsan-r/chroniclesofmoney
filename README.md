@@ -15,4 +15,7 @@ Each folder works on its own. On a Mac or Linux computer with Python 3 and ffmpe
 
 For the cartoon style, use `style-1-cartoon` and `reels/no-cost-emi`. Each folder's README explains how to write the next reel.
 
+## Four reels a day
+[daily](daily) holds the scripts, and posts a style 2 reel to Instagram four times a day. Its README explains how to switch it on and off.
+
 Finished videos and the voice model are not stored here. Third-party licences are in each folder's `licenses`, and the credits are in its README.
