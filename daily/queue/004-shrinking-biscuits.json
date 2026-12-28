@@ -88,7 +88,8 @@
      "art": "cart",
      "bg": "paper"
     }
-   ]
+   ],
+   "key": true
   },
   {
    "say": "It says the [Parle-G|parlay jee] pack is [11%|eleven percent] smaller. Britannia Bourbon, [17%|seventeen percent].",

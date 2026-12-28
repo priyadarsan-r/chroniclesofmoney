@@ -17,7 +17,7 @@
 - `say` is the voice. `[₹153|one fifty three rupees]` shows the left side and speaks the right.
 - Every figure on screen needs an entry in `facts`, or the reel is refused.
 - `posters` split the line into pictures of 1 to 3 seconds. `lines` use the same words as `say`, in order. `*words*` are heavy.
-- `art` is a picture from `style-2-poster/engine/cutouts`, with `:1` for its second frame. `play` turns it. `fx` is `rain`, `stack` or `fountain`. `bg` is `paper`, `black` or `accent`.
+- `art` is a picture from `style-2-poster/engine/cutouts`, with `:1` for its second frame. `play` turns it. Leave `art` out for `rain`. Avoid `coin` as a picture, it is too small. `fx` is `rain`, `stack` or `fountain`. `bg` is `paper`, `black` or `accent`.
 - `key` puts that line in the caption, at most four. The first scene is the hook and the last is the question. Aim for 25 to 45 seconds.
 - `use_by` drops a news story that has gone old.
 

@@ -128,7 +128,7 @@ def compose(item):
                     if p.get("fx") == "fountain":
                         shot["art"].insert(0, {"type": "rain", "src": "coin", "up": 1, "x": 540, "y": round(cy - h * .2), "count": 22, "r": 56, "every": .06})
             elif p.get("fx") == "rain":
-                shot["art"] = [{"type": "rain", "src": "coin", "count": 24, "r": 84, "floor": 1470, "every": .018, "seed": n + 3}]
+                shot["art"] = [{"type": "rain", "src": "coin", "count": max(8, int((1440 - bottom) * 1080 / 33000)), "r": 84, "floor": 1470, "every": .018, "seed": n + 3}]
             big = [(s, l) for s, l in zip(sz, p["lines"]) if figures(l) and all(h for _, h in parse(l))]
             if big:
                 w = parse(big[0][1])[0][0]; shot["hits"].append([when(w), "impactpunch-heavy-001" if bg == "black" else "impactmetal-medium-002", .6, 1])
