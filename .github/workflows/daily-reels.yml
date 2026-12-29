@@ -4,7 +4,7 @@ name: Daily reels
 # Posting needs the repository secrets IG_USER_ID and IG_ACCESS_TOKEN of the money channel. Without them nothing is posted.
 on:
   schedule:  # asks often, because GitHub runs late or skips. daily/due.py holds the four posting times and lets one run through for each
-    - cron: '7-59/10 2-17 * * *'
+    - cron: '3-59/10 2-17 * * *'
   workflow_dispatch:
     inputs:
       post:
