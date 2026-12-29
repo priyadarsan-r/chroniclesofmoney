@@ -138,7 +138,7 @@ def main():
     o = ap.parse_args(); folder = Path(o.folder); reel = json.loads((folder / "reel.json").read_text("utf8"))
     n, done = len(reel["beats"]), None
     if (o.engine or "gemini") == "gemini" and os.environ.get("GEMINI_API_KEY", "").strip():
-        voice = o.voice or os.environ.get("REEL_VOICE") or reel.get("actor", "Puck")
+        voice = o.voice or os.environ.get("REEL_VOICE") or reel.get("actor", "Charon")
         for go in range(2):
             try:
                 done = act(reel["beats"], voice, reel.get("accent", "en-IN")); print("voice: Gemini,", voice); break
