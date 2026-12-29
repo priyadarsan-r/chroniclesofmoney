@@ -86,6 +86,17 @@ def art(name):
     return n, int(f or 0), len(files), w / h
 
 
+# who acts it with Gemini: the Kokoro voice that stands in for them on a day Gemini fails
+ACTORS = {"Charon": "am_michael", "Kore": "af_heart"}
+
+
+def actor(item):
+    """Charon tells the story of a company or a big number. Kore speaks as the customer. The script's own choice wins."""
+    if item.get("actor") in ACTORS: return item["actor"]
+    customer = re.search(r"\byour\b", shown(item["scenes"][0]["say"]).lower()) or any(s.get("mood") == "annoyed" for s in item["scenes"])
+    return "Kore" if customer else "Charon"
+
+
 def compose(item):
     check_facts(item)
     beats, shots, ids = [], [], "abcdefghijklmnopqrstuvwxyz"
@@ -138,4 +149,4 @@ def compose(item):
     shots[-1]["pill"] = {"s": "Tell me in the comments", "x": 540, "y": 1455, "at": shots[-1]["at"].split("-0.1")[0] + "+0.9"}
     for a in shots[-1].get("art", []): a["h"] = round(a["h"] * .88); a["y"] -= 50
     if _font(700).getlength(item["footnote"]) / 200 * 23 > 980: raise ScriptError("the footnote is too long")
-    return {"title": item["title"], "voice": "am_michael", "speed": 1.18, "header": ["Money stories", item["header"]], "footnote": item["footnote"], "beats": beats, "shots": shots}
+    return {"title": item["title"], "actor": actor(item), "voice": ACTORS[actor(item)], "speed": 1.18, "header": ["Money stories", item["header"]], "footnote": item["footnote"], "beats": beats, "shots": shots}
