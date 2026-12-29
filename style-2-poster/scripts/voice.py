@@ -34,7 +34,7 @@ def trim(a, floor=.006):
 
 # words the dictionary lacks, in ARPAbet
 SAY = {"crore": "K R AO R", "crores": "K R AO R Z", "lakh": "L AE K", "lakhs": "L AE K S", "swiggy": "S W IH G IY", "swiggy's": "S W IH G IY Z", "zomato": "Z OW M AA T OW", "amul": "AH M UH L",
-       "udgam": "UH D G AH M", "rupee": "R UW P IY", "rupees": "R UW P IY Z", "blinkit": "B L IH NG K IH T", "zepto": "Z EH P T OW", "paise": "P AY S AH"}
+       "udgam": "UH D G AH M", "rupee": "R UW P IY", "rupees": "R UW P IY Z", "blinkit": "B L IH NG K IH T", "zepto": "Z EH P T OW", "paise": "P AY S AH", "litre": "L IY T ER", "litres": "L IY T ER Z", "recharges": "R IY CH AA R JH AH Z", "ood": "UH D"}
 
 
 def align(a, words):
