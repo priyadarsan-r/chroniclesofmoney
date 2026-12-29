@@ -49,7 +49,8 @@
      "art": "popcorn",
      "bg": "black"
     }
-   ]
+   ],
+   "mood": "surprised"
   },
   {
    "say": "It is a cinema company. So why does the snack counter matter so much?",
@@ -71,7 +72,8 @@
      "art": "popcorn",
      "bg": "paper"
     }
-   ]
+   ],
+   "mood": "curious"
   },
   {
    "say": "Because ticket money is shared. In week one, the film's distributor usually takes about half.",
@@ -96,7 +98,8 @@
      "bg": "paper"
     }
    ],
-   "key": true
+   "key": true,
+   "mood": "secretive"
   },
   {
    "say": "From week four, that falls to [30%|thirty percent].",
@@ -111,10 +114,11 @@
      "bg": "black"
     }
    ],
-   "key": true
+   "key": true,
+   "mood": "clear"
   },
   {
-   "say": "But that split is for the ticket. Not your popcorn.",
+   "say": "But that split is for the ticket. Not your popcorn!",
    "posters": [
     {
      "lines": [
@@ -132,7 +136,8 @@
      "art": "popcorn",
      "bg": "black"
     }
-   ]
+   ],
+   "mood": "playful"
   },
   {
    "say": "In three months, food and drink sales hit [₹668|six hundred sixty eight] crore. That is [₹153|one fifty three rupees] per visitor.",
@@ -157,7 +162,8 @@
      "bg": "paper"
     }
    ],
-   "key": true
+   "key": true,
+   "mood": "shocked"
   },
   {
    "say": "So the film brings you in. And the popcorn helps pay for the hall.",
@@ -180,10 +186,11 @@
      "bg": "paper"
     }
    ],
-   "key": true
+   "key": true,
+   "mood": "secretive"
   },
   {
-   "say": "Popcorn at the movies. Always, or never?",
+   "say": "Popcorn at the movies... Always? Or never?",
    "posters": [
     {
      "lines": [
@@ -194,7 +201,8 @@
      "bg": "accent"
     }
    ],
-   "gap": 0.9
+   "gap": 0.9,
+   "mood": "warm"
   }
  ]
 }

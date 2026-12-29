@@ -91,7 +91,7 @@ def compose(item):
     beats, shots, ids = [], [], "abcdefghijklmnopqrstuvwxyz"
     looks = ["paper", "black", "paper", "accent", "black"]; dirs = ["left", "up", "left", "down"]
     for i, sc in enumerate(item["scenes"]):
-        b = "s" + ids[i]; beats.append({"id": b, "gap": sc.get("gap", .16), "say": sc["say"]})
+        b = "s" + ids[i]; beats.append({"id": b, "gap": sc.get("gap", .16), "say": sc["say"], **({"mood": sc["mood"]} if sc.get("mood") else {})})
         toks = [norm(t) for t in shown(sc["say"]).split()]; k = 0
         for j, p in enumerate(sc["posters"]):
             first = norm(parse(p["lines"][0])[0][0])

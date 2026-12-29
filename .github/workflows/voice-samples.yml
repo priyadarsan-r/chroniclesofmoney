@@ -1,0 +1,53 @@
+name: Voice samples
+
+# Reads one script in several Gemini voices and saves the sound files on the branch voice-samples. It never posts.
+on:
+  workflow_dispatch:
+    inputs:
+      script:
+        description: Part of the script's file name in daily/queue or daily/posted
+        default: popcorn
+      voices:
+        description: Gemini voices, separated by spaces
+        default: Puck Sulafat Charon Kore
+
+permissions:
+  contents: write
+
+jobs:
+  samples:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.11'
+          cache: pip
+          cache-dependency-path: style-2-poster/requirements.txt
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg && pip install -q -r style-2-poster/requirements.txt
+      - name: Speak
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          SCRIPT: ${{ inputs.script }}
+          VOICES: ${{ inputs.voices }}
+        run: |
+          [ -n "$GEMINI_API_KEY" ] || { echo "::error::The secret GEMINI_API_KEY is missing."; exit 1; }
+          mkdir -p out reel
+          python - <<'P'
+          import json, os, sys
+          from pathlib import Path
+          sys.path.insert(0, "daily")
+          from compose import compose
+          f = next(p for d in ("queue", "posted") for p in sorted(Path("daily", d).glob("*.json")) if os.environ["SCRIPT"] in p.stem)
+          Path("reel/reel.json").write_text(json.dumps(compose(json.loads(f.read_text("utf8")))), "utf8")
+          P
+          for v in $VOICES; do
+            python style-2-poster/scripts/voice.py reel --engine gemini --voice "$v" | tee "out/$v.txt" && ffmpeg -v error -y -i reel/build/voice.wav -b:a 128k "out/$v.mp3" && cp reel/build/timeline.json "out/$v.json" || echo "::warning::$v failed"
+          done
+          ls out/*.mp3
+      - name: Save to the branch voice-samples
+        run: |
+          cd out && git init -q -b voice-samples && git add -A
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -qm "Voice samples"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/$GITHUB_REPOSITORY" voice-samples

@@ -50,7 +50,8 @@
      "art": "cart",
      "bg": "black"
     }
-   ]
+   ],
+   "mood": "surprised"
   },
   {
    "say": "So how did it make nearly [₹3,000|three thousand] crore in a year?",
@@ -65,7 +66,8 @@
      "fx": "stack",
      "bg": "accent"
     }
-   ]
+   ],
+   "mood": "curious"
   },
   {
    "say": "Habit one. It owns most of its stores. In July, only [68|sixty eight] were leased.",
@@ -89,7 +91,8 @@
      "bg": "black"
     }
    ],
-   "key": true
+   "key": true,
+   "mood": "clear"
   },
   {
    "say": "Habit two. It pays suppliers fast. In about [7|seven] days.",
@@ -113,7 +116,8 @@
      "bg": "accent"
     }
    ],
-   "key": true
+   "key": true,
+   "mood": "clear"
   },
   {
    "say": "Habit three. When it saves money, it says it passes that on to shoppers.",
@@ -135,10 +139,11 @@
      "bg": "paper"
     }
    ],
-   "key": true
+   "key": true,
+   "mood": "warm"
   },
   {
-   "say": "Small profit, huge volume. In one year it sold almost [₹69,000|sixty nine thousand] crore of goods.",
+   "say": "Small profit... huge volume! In one year it sold almost [₹69,000|sixty nine thousand] crore of goods.",
    "posters": [
     {
      "lines": [
@@ -159,7 +164,8 @@
      "bg": "accent"
     }
    ],
-   "key": true
+   "key": true,
+   "mood": "shocked"
   },
   {
    "say": "Which shop should we open up next?",
@@ -173,7 +179,8 @@
      "bg": "paper"
     }
    ],
-   "gap": 0.9
+   "gap": 0.9,
+   "mood": "excited"
   }
  ]
 }

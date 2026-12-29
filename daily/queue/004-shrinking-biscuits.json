@@ -42,7 +42,7 @@
  ],
  "scenes": [
   {
-   "say": "Your [₹10|ten rupee] biscuit pack just got smaller.",
+   "say": "Your [₹10|ten rupee] biscuit pack just got smaller!",
    "posters": [
     {
      "lines": [
@@ -54,10 +54,11 @@
      "art": "pack",
      "play": true
     }
-   ]
+   ],
+   "mood": "shocked"
   },
   {
-   "say": "Same price. Less biscuit.",
+   "say": "Same price... Less biscuit!",
    "posters": [
     {
      "lines": [
@@ -73,7 +74,8 @@
      "art": "biscuit",
      "bg": "accent"
     }
-   ]
+   ],
+   "mood": "annoyed"
   },
   {
    "say": "One research firm tracks about [150|one hundred fifty] everyday products.",
@@ -89,7 +91,8 @@
      "bg": "paper"
     }
    ],
-   "key": true
+   "key": true,
+   "mood": "clear"
   },
   {
    "say": "It says the [Parle-G|parlay jee] pack is [11%|eleven percent] smaller. Britannia Bourbon, [17%|seventeen percent].",
@@ -113,7 +116,8 @@
      "bg": "accent"
     }
    ],
-   "key": true
+   "key": true,
+   "mood": "surprised"
   },
   {
    "say": "At [17%|seventeen percent] smaller, every gram costs you about [20%|twenty percent] more.",
@@ -137,7 +141,8 @@
      "bg": "black"
     }
    ],
-   "key": true
+   "key": true,
+   "mood": "serious"
   },
   {
    "say": "Why? Sugar costs about [30%|thirty percent] more than last year. Wheat, about [8%|eight percent] more.",
@@ -161,7 +166,8 @@
      "bg": "black"
     }
    ],
-   "key": true
+   "key": true,
+   "mood": "curious"
   },
   {
    "say": "So check the grams. Not just the price.",
@@ -182,7 +188,8 @@
      "art": "pack:1",
      "bg": "black"
     }
-   ]
+   ],
+   "mood": "secretive"
   },
   {
    "say": "Which pack shrank the most at your home?",
@@ -196,7 +203,8 @@
      "bg": "accent"
     }
    ],
-   "gap": 0.9
+   "gap": 0.9,
+   "mood": "playful"
   }
  ]
 }
