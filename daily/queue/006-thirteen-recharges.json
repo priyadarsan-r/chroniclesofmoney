@@ -1,0 +1,217 @@
+{
+ "title": "Why you recharge 13 times a year",
+ "header": "Recharge",
+ "footnote": "₹300 is an example price. Source: The Tribune on TRAI's order, January 2022",
+ "facts": [
+  {
+   "figure": "13",
+   "source": "https://www.tribuneindia.com/news/business/trai-mandates-telcos-to-provide-pre-paid-mobile-recharge-plans-with-30-day-validity-364748",
+   "quote": "which leads to 13 recharges during the year for customers who look to recharge on a monthly basis."
+  },
+  {
+   "figure": "28",
+   "source": "https://www.tribuneindia.com/news/business/trai-mandates-telcos-to-provide-pre-paid-mobile-recharge-plans-with-30-day-validity-364748",
+   "quote": "telecom operators provide recharge plans with a validity of 28 days in the pre-paid segment"
+  },
+  {
+   "figure": "364",
+   "calc": "13*28"
+  },
+  {
+   "figure": "₹300",
+   "calc": "300"
+  },
+  {
+   "figure": "₹3,900",
+   "calc": "300*13"
+  },
+  {
+   "figure": "₹3,600",
+   "calc": "300*12"
+  },
+  {
+   "figure": "30",
+   "source": "https://www.tribuneindia.com/news/business/trai-mandates-telcos-to-provide-pre-paid-mobile-recharge-plans-with-30-day-validity-364748",
+   "quote": "Telecom operators will have to provide recharge plans with a validity of 30 days for pre-paid customers"
+  }
+ ],
+ "scenes": [
+  {
+   "say": "Your monthly recharge can come [13|thirteen] times a year!",
+   "posters": [
+    {
+     "lines": [
+      "Your *monthly recharge*",
+      "can come",
+      "*13*",
+      "*times* a year."
+     ],
+     "art": "pay"
+    }
+   ],
+   "mood": "shocked"
+  },
+  {
+   "say": "But a year has twelve months. So where does the extra one come from?",
+   "posters": [
+    {
+     "lines": [
+      "But a year has",
+      "*twelve months.*"
+     ],
+     "art": "calendar:2",
+     "bg": "black"
+    },
+    {
+     "lines": [
+      "So *where* does the",
+      "*extra one* come from?"
+     ],
+     "art": "question",
+     "bg": "accent"
+    }
+   ],
+   "mood": "curious"
+  },
+  {
+   "say": "Many prepaid plans last [28|twenty eight] days. Not a full month.",
+   "posters": [
+    {
+     "lines": [
+      "Many prepaid plans last",
+      "*28*",
+      "*days.*"
+     ],
+     "art": "calendar:1",
+     "bg": "paper"
+    },
+    {
+     "lines": [
+      "*Not* a full month."
+     ],
+     "art": "calendar:2",
+     "bg": "black"
+    }
+   ],
+   "mood": "secretive",
+   "key": true
+  },
+  {
+   "say": "[13|Thirteen] plans of [28|twenty eight] days make [364|three hundred sixty four] days. Almost one whole year!",
+   "posters": [
+    {
+     "lines": [
+      "*13 plans* of 28 days",
+      "make",
+      "*364*",
+      "*days.*"
+     ],
+     "art": "calendar:1",
+     "bg": "accent"
+    },
+    {
+     "lines": [
+      "*Almost* one",
+      "*whole year.*"
+     ],
+     "art": "stamp",
+     "bg": "paper"
+    }
+   ],
+   "mood": "clear",
+   "key": true
+  },
+  {
+   "say": "Say your plan costs [₹300|three hundred rupees]. You pay [₹3,900|three thousand nine hundred] a year. Not [₹3,600|three thousand six hundred].",
+   "posters": [
+    {
+     "lines": [
+      "Say your plan costs",
+      "*₹300.*"
+     ],
+     "art": "note",
+     "bg": "black"
+    },
+    {
+     "lines": [
+      "You pay",
+      "*₹3,900*",
+      "a year."
+     ],
+     "art": "stacks",
+     "bg": "accent"
+    },
+    {
+     "lines": [
+      "*Not* ₹3,600."
+     ],
+     "art": "piggy",
+     "bg": "paper"
+    }
+   ],
+   "mood": "annoyed",
+   "key": true
+  },
+  {
+   "say": "The telecom regulator, [TRAI|try], told companies to offer [30|thirty] day plans too.",
+   "posters": [
+    {
+     "lines": [
+      "The telecom regulator,",
+      "*TRAI,* told companies"
+     ],
+     "art": "stamp",
+     "bg": "black"
+    },
+    {
+     "lines": [
+      "to offer",
+      "*30*",
+      "*day plans* too."
+     ],
+     "art": "calendar:2",
+     "bg": "paper"
+    }
+   ],
+   "mood": "serious",
+   "key": true
+  },
+  {
+   "say": "So before you pay, check the days. Not just the price.",
+   "posters": [
+    {
+     "lines": [
+      "So before you pay,",
+      "check the *days.*"
+     ],
+     "art": "lens",
+     "bg": "accent"
+    },
+    {
+     "lines": [
+      "*Not just*",
+      "the *price.*"
+     ],
+     "art": "sign",
+     "bg": "black"
+    }
+   ],
+   "mood": "warm"
+  },
+  {
+   "say": "How many days does your recharge last?",
+   "posters": [
+    {
+     "lines": [
+      "How many *days* does",
+      "your *recharge* last?"
+     ],
+     "art": "pay",
+     "bg": "paper"
+    }
+   ],
+   "mood": "playful",
+   "gap": 0.9
+  }
+ ]
+}

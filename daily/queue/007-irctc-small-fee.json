@@ -1,0 +1,213 @@
+{
+ "title": "The small fee that earns IRCTC ₹248 crore",
+ "header": "Train tickets",
+ "footnote": "IRCTC, April to June 2026. Source: Kotak Neo, 17 Aug 2026",
+ "facts": [
+  {
+   "figure": "₹19",
+   "source": "https://www.kotakneo.com/news/stocks/irctc-q1-earnings-upi-payments-convenience-fee-revenue/",
+   "quote": "This works out to an average of about ₹19 per ticket."
+  },
+  {
+   "figure": "13.27 crore",
+   "source": "https://www.kotakneo.com/news/stocks/irctc-q1-earnings-upi-payments-convenience-fee-revenue/",
+   "quote": "IRCTC collected ₹248 crore in convenience fees during the quarter from 13.27 crore tickets."
+  },
+  {
+   "figure": "₹248 crore",
+   "source": "https://www.kotakneo.com/news/stocks/irctc-q1-earnings-upi-payments-convenience-fee-revenue/",
+   "quote": "IRCTC collected ₹248 crore in convenience fees during the quarter from 13.27 crore tickets."
+  },
+  {
+   "figure": "₹10",
+   "source": "https://www.kotakneo.com/news/stocks/irctc-q1-earnings-upi-payments-convenience-fee-revenue/",
+   "quote": "The company charges convenience fees of ₹10-20 for UPI transactions."
+  },
+  {
+   "figure": "₹20",
+   "source": "https://www.kotakneo.com/news/stocks/irctc-q1-earnings-upi-payments-convenience-fee-revenue/",
+   "quote": "The company charges convenience fees of ₹10-20 for UPI transactions."
+  },
+  {
+   "figure": "₹15",
+   "source": "https://www.kotakneo.com/news/stocks/irctc-q1-earnings-upi-payments-convenience-fee-revenue/",
+   "quote": "Card and credit-line payments attract higher fees of ₹15-30."
+  },
+  {
+   "figure": "₹30",
+   "source": "https://www.kotakneo.com/news/stocks/irctc-q1-earnings-upi-payments-convenience-fee-revenue/",
+   "quote": "Card and credit-line payments attract higher fees of ₹15-30."
+  },
+  {
+   "figure": "51%",
+   "source": "https://www.kotakneo.com/news/stocks/irctc-q1-earnings-upi-payments-convenience-fee-revenue/",
+   "quote": "UPI accounted for 51.22% of ticket bookings in Q1 FY27, up from 48.72% a year earlier."
+  }
+ ],
+ "scenes": [
+  {
+   "say": "One small fee earns [IRCTC|I R C T C] about [₹19|nineteen rupees] a ticket.",
+   "posters": [
+    {
+     "lines": [
+      "One *small fee*",
+      "earns *IRCTC* about",
+      "*₹19*",
+      "a *ticket.*"
+     ],
+     "art": "train"
+    }
+   ],
+   "mood": "surprised"
+  },
+  {
+   "say": "It is called the convenience fee. You pay it when you book online.",
+   "posters": [
+    {
+     "lines": [
+      "It is called the",
+      "*convenience fee.*"
+     ],
+     "art": "stamp",
+     "bg": "black"
+    },
+    {
+     "lines": [
+      "You pay it when",
+      "you *book online.*"
+     ],
+     "art": "pay",
+     "bg": "accent"
+    }
+   ],
+   "mood": "clear",
+   "key": true
+  },
+  {
+   "say": "Nineteen rupees sounds tiny... But look at the crowd!",
+   "posters": [
+    {
+     "lines": [
+      "Nineteen rupees",
+      "*sounds tiny.*"
+     ],
+     "art": "piggy",
+     "bg": "paper"
+    },
+    {
+     "lines": [
+      "But *look*",
+      "at the *crowd.*"
+     ],
+     "art": "train",
+     "bg": "black"
+    }
+   ],
+   "mood": "playful"
+  },
+  {
+   "say": "In three months, that fee was paid on [13.27|thirteen point two seven] crore tickets.",
+   "posters": [
+    {
+     "lines": [
+      "In three months,",
+      "that fee was paid on",
+      "*13.27*",
+      "*crore tickets.*"
+     ],
+     "art": "train",
+     "bg": "paper"
+    }
+   ],
+   "mood": "excited"
+  },
+  {
+   "say": "In total, the fee made [₹248|two hundred forty eight] crore in three months!",
+   "posters": [
+    {
+     "lines": [
+      "In total, the fee made",
+      "*₹248*",
+      "*crore*"
+     ],
+     "bg": "accent",
+     "fx": "rain"
+    },
+    {
+     "lines": [
+      "in *three*",
+      "*months.*"
+     ],
+     "art": "stacks",
+     "bg": "black"
+    }
+   ],
+   "mood": "shocked",
+   "key": true
+  },
+  {
+   "say": "And how you pay changes it. With [UPI|U P I], it is [₹10|ten] to [₹20|twenty rupees]. With a card, [₹15|fifteen] to [₹30|thirty].",
+   "posters": [
+    {
+     "lines": [
+      "And *how you pay*",
+      "changes it."
+     ],
+     "art": "lens",
+     "bg": "paper"
+    },
+    {
+     "lines": [
+      "With *UPI,* it is",
+      "*₹10 to ₹20.*"
+     ],
+     "art": "pay",
+     "bg": "accent"
+    },
+    {
+     "lines": [
+      "With a *card,*",
+      "*₹15 to ₹30.*"
+     ],
+     "art": "plastic",
+     "bg": "paper"
+    }
+   ],
+   "mood": "secretive",
+   "key": true
+  },
+  {
+   "say": "About [51%|fifty one percent] of tickets were booked with [UPI|U P I].",
+   "posters": [
+    {
+     "lines": [
+      "About",
+      "*51%*",
+      "of tickets were",
+      "booked with *UPI.*"
+     ],
+     "art": "pay",
+     "bg": "black"
+    }
+   ],
+   "mood": "clear",
+   "key": true
+  },
+  {
+   "say": "How do you pay for train tickets? [UPI|U P I], or card?",
+   "posters": [
+    {
+     "lines": [
+      "How do you *pay*",
+      "for train tickets?",
+      "*UPI, or card?*"
+     ],
+     "art": "train",
+     "bg": "accent"
+    }
+   ],
+   "mood": "warm",
+   "gap": 0.9
+  }
+ ]
+}

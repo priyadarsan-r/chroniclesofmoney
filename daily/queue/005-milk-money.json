@@ -1,0 +1,204 @@
+{
+ "title": "Where your milk money goes",
+ "header": "Milk",
+ "footnote": "Amul Gold, price hike of 12 November 2026. Source: Business Today, 11 Nov 2026",
+ "use_by": "2027-02-12",
+ "facts": [
+  {
+   "figure": "₹4",
+   "source": "https://www.businesstoday.in/india/story/amul-milk-gets-costlier-from-thursday-prices-rise-by-rs-2-4-per-litre-across-india-566933-2026-11-11",
+   "quote": "Amul Gold Milk with 6 per cent milk fat by Rs 4 per litre (5.5 per cent rise)"
+  },
+  {
+   "figure": "80%",
+   "source": "https://www.businesstoday.in/india/story/amul-milk-gets-costlier-from-thursday-prices-rise-by-rs-2-4-per-litre-across-india-566933-2026-11-11",
+   "quote": "80 per cent of the revenue collected from consumers through its cooperative network is returned"
+  },
+  {
+   "figure": "36 lakh",
+   "source": "https://www.businesstoday.in/india/story/amul-milk-gets-costlier-from-thursday-prices-rise-by-rs-2-4-per-litre-across-india-566933-2026-11-11",
+   "quote": "returned to around 36 lakh milk producers"
+  },
+  {
+   "figure": "₹100",
+   "calc": "100"
+  },
+  {
+   "figure": "₹80",
+   "calc": "100*0.80"
+  },
+  {
+   "figure": "₹20",
+   "calc": "100-80"
+  },
+  {
+   "figure": "₹120",
+   "calc": "4*30"
+  }
+ ],
+ "scenes": [
+  {
+   "say": "One Amul milk went up by [₹4|four rupees] a litre in November!",
+   "posters": [
+    {
+     "lines": [
+      "One *Amul milk*",
+      "went up by",
+      "*₹4*",
+      "a litre in *November.*"
+     ],
+     "art": "milk"
+    }
+   ],
+   "mood": "surprised"
+  },
+  {
+   "say": "Prices had already gone up in May. So where does your money go?",
+   "posters": [
+    {
+     "lines": [
+      "Prices had already",
+      "gone up in *May.*"
+     ],
+     "art": "calendar:2",
+     "bg": "black"
+    },
+    {
+     "lines": [
+      "So *where* does",
+      "your *money* go?"
+     ],
+     "art": "note",
+     "bg": "accent"
+    }
+   ],
+   "mood": "curious"
+  },
+  {
+   "say": "Amul says [80%|eighty percent] of what you pay goes back to milk producers.",
+   "posters": [
+    {
+     "lines": [
+      "Amul says",
+      "*80%*",
+      "of what you pay"
+     ],
+     "art": "stacks",
+     "bg": "paper"
+    },
+    {
+     "lines": [
+      "goes back to",
+      "*milk producers.*"
+     ],
+     "art": "milk",
+     "bg": "black"
+    }
+   ],
+   "mood": "clear",
+   "key": true
+  },
+  {
+   "say": "So from every [₹100|hundred rupees], about [₹80|eighty] is shared by around [36|thirty six] lakh of them.",
+   "posters": [
+    {
+     "lines": [
+      "So from *every ₹100,*",
+      "about",
+      "*₹80*"
+     ],
+     "bg": "accent",
+     "fx": "rain"
+    },
+    {
+     "lines": [
+      "is *shared* by around",
+      "*36 lakh*",
+      "of them."
+     ],
+     "art": "milk",
+     "bg": "paper"
+    }
+   ],
+   "mood": "shocked",
+   "key": true
+  },
+  {
+   "say": "That leaves about [₹20|twenty rupees] for everything else.",
+   "posters": [
+    {
+     "lines": [
+      "That leaves about",
+      "*₹20*",
+      "for *everything else.*"
+     ],
+     "art": "piggy",
+     "bg": "black"
+    }
+   ],
+   "mood": "secretive"
+  },
+  {
+   "say": "Why the hike? Amul blames costlier fodder, cattle feed and packaging.",
+   "posters": [
+    {
+     "lines": [
+      "*Why* the hike?"
+     ],
+     "art": "question",
+     "bg": "paper"
+    },
+    {
+     "lines": [
+      "Amul blames costlier",
+      "*fodder, cattle feed,*",
+      "*and packaging.*"
+     ],
+     "art": "scale",
+     "bg": "accent",
+     "play": true
+    }
+   ],
+   "mood": "serious",
+   "key": true
+  },
+  {
+   "say": "At one litre a day, that is about [₹120|one hundred twenty rupees] more a month.",
+   "posters": [
+    {
+     "lines": [
+      "At *one litre* a day,"
+     ],
+     "art": "milk",
+     "bg": "black"
+    },
+    {
+     "lines": [
+      "that is about",
+      "*₹120*",
+      "*more* a month."
+     ],
+     "art": "note",
+     "bg": "paper"
+    }
+   ],
+   "mood": "annoyed",
+   "key": true
+  },
+  {
+   "say": "How many litres does your home use in a day?",
+   "posters": [
+    {
+     "lines": [
+      "How many *litres* does",
+      "your *home* use in a day?"
+     ],
+     "art": "milk",
+     "bg": "accent"
+    }
+   ],
+   "mood": "warm",
+   "gap": 0.9
+  }
+ ]
+}

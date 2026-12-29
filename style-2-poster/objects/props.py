@@ -273,6 +273,26 @@ def p_note(u):
 def p_plastic(u):
     b=mat(.03,.3,0,.03,60,coat=1);m=mat(.75,.25,1);dk=mat(.05,.5);group([rrect(3.37,2.12,.14,.02,b,bev=.012),rrect(.5,.38,.07,.004,m,loc=(-1.12,.22,.035)),box(.5,.012,.004,dk,0,loc=(-1.12,.22,.048)),box(.012,.38,.004,dk,0,loc=(-1.12,.22,.048)),text('0000  0000  0000  0000',.27,.012,m,w=300,loc=(0,-.32,.035),bev=.004),text('YOUR NAME',.2,.006,m,w=700,loc=(-.88,-.78,.035),bev=.002),text('CARD',.26,.006,m,w=800,loc=(1.15,.76,.035),bev=.002),box(.62,.09,.006,mat(.5,.4,rgb=A),0,loc=(1.12,-.78,.038))],rot=(-16,-26,12));return (0,.0,1)
 def p_sign(u):text('%',2.6,.42,mat(.5,.45,0,.15,4,rgb=A),bev=.05,rot=(-6,-28,0));return (0,.12,1)
+def p_milk(u):
+    w=mat(.88,.4,0,.03,4,coat=.3);a=mat(.5,.45,rgb=A,coat=.3);d=mat(.03,.6);W=1.5
+    box(W,2.3,W,w,.03,loc=(0,1.15,0));box(W+.012,.5,W+.012,a,.03,loc=(0,.38,0));prism([(-W/2,2.29),(W/2,2.29),(.03,3.0),(-.03,3.0)],-W/2,W/2,w,rot=(0,90,0));box(W,.34,.09,a,.02,loc=(0,3.13,0))
+    text('MILK',.56,.006,d,loc=(0,1.62,W/2+.005),bev=0);text('1 LITRE',.24,.006,d,w=700,loc=(0,1.16,W/2+.005),bev=0);text('₹',1.0,.006,d,loc=(W/2+.005,1.45,0),rot=(0,90,0),bev=0)
+    return (.55,.22,1)
+def p_train(u):
+    w=mat(.86,.3,coat=.6);a=mat(.5,.4,rgb=A,coat=.5);k=mat(.03,.15,coat=1);m=mat(.4,.35,1);o=[]
+    def car(z,L):
+        o.extend([box(1.7,1.7,L,w,.22,loc=(0,1.35,z)),box(1.715,.26,L-.1,a,.03,loc=(0,.92,z)),box(1.5,.3,L-.2,m,.03,loc=(0,.42,z))])
+        n=int(L/.62)
+        for i in range(n):o.append(box(1.73,.46,.42,k,.04,loc=(0,1.62,z+(i-(n-1)/2)*.62)))
+        for q in(-1,1):
+            for s in(-.72,.72):
+                for t in(-.3,.3):o.append(lathe([(.26,-.05),(.26,.05)],m,seg=40,loc=(s,.24,z+q*(L/2-.75)+t),rot=(0,0,90)))
+    car(0,3.4);car(-3.6,3.4)
+    o.extend([box(1.3,.62,.06,k,.05,loc=(0,1.66,1.7)),box(1.2,.22,.08,a,.03,loc=(0,.95,1.7)),box(1.5,.26,.2,m,.04,loc=(0,.46,1.72))])
+    for s in(-.58,.58):o.append(lathe([(.11,0),(.11,.06)],mat(.95,.2,emit=0),seg=32,loc=(s,1.2,1.7),rot=(90,0,0)))
+    for s in(-.72,.72):o.append(box(.09,.09,7.6,m,.01,loc=(s,-.06,-1.7)))
+    for i in range(13):o.append(box(2.1,.08,.24,mat(.25,.8),.01,loc=(0,-.15,1.8-i*.58)))
+    return (.95,.42,1)
 def render(name,u,out,ref=None):
     fresh();d=Vector(globals()['p_'+name](u)).normalized();S.render.engine='CYCLES';cy=S.cycles;cy.samples=SPP;cy.use_denoising=True;cy.denoiser='OPENIMAGEDENOISE';cy.max_bounces=6;S.render.film_transparent=True;cy.film_transparent_glass=True;S.render.threads_mode='FIXED';S.render.threads=int(os.environ.get('T','4'));S.view_settings.view_transform='AgX';S.view_settings.look='AgX - High Contrast'
     w=bpy.data.worlds.new('w');S.world=w;w.use_nodes=True;w.node_tree.nodes['Background'].inputs[0].default_value=(.5,.5,.5,1);w.node_tree.nodes['Background'].inputs[1].default_value=.75

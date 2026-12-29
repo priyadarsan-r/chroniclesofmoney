@@ -1,0 +1,204 @@
+{
+ "title": "The food delivery fee that began at ₹2",
+ "header": "Platform fee",
+ "footnote": "Fee as of March 2026, with tax. Sources: Inc42, Telangana Today",
+ "facts": [
+  {
+   "figure": "₹2",
+   "source": "https://telanganatoday.com/swiggy-begins-charging-rs-2-platform-fee-per-food-order-from-users",
+   "quote": "Swiggy has started charging all users a \"platform fee\" of Rs 2 per food order"
+  },
+  {
+   "figure": "₹17.58",
+   "source": "https://inc42.com/features/higher-platform-fees-swiggy-zomato-flex-pricing-power/",
+   "quote": "increased its platform fees by approximately 17% to ₹17.58 (after taxes)."
+  },
+  {
+   "figure": "₹132 crore",
+   "source": "https://inc42.com/features/higher-platform-fees-swiggy-zomato-flex-pricing-power/",
+   "quote": "Swiggy alone clocked ₹132 Cr in platform fees in Q3 FY26."
+  },
+  {
+   "figure": "₹176",
+   "calc": "17.58*10"
+  }
+ ],
+ "scenes": [
+  {
+   "say": "This Swiggy fee went from [₹2|two rupees] to [₹17.58|seventeen rupees fifty eight] in under three years!",
+   "posters": [
+    {
+     "lines": [
+      "This *Swiggy* fee",
+      "went from",
+      "*₹2*"
+     ],
+     "art": "bag"
+    },
+    {
+     "lines": [
+      "to",
+      "*₹17.58*",
+      "in *under three years.*"
+     ],
+     "art": "stacks",
+     "bg": "black"
+    }
+   ],
+   "mood": "shocked"
+  },
+  {
+   "say": "It is the platform fee. And it is not the delivery charge.",
+   "posters": [
+    {
+     "lines": [
+      "It is the",
+      "*platform fee.*"
+     ],
+     "art": "stamp",
+     "bg": "accent"
+    },
+    {
+     "lines": [
+      "And it is *not* the",
+      "*delivery charge.*"
+     ],
+     "art": "bag",
+     "bg": "paper"
+    }
+   ],
+   "mood": "secretive",
+   "key": true
+  },
+  {
+   "say": "It started small. The same two rupees, whatever the size of your cart.",
+   "posters": [
+    {
+     "lines": [
+      "It started",
+      "*small.*"
+     ],
+     "art": "piggy",
+     "bg": "black"
+    },
+    {
+     "lines": [
+      "The *same* two rupees,",
+      "whatever the size",
+      "of *your cart.*"
+     ],
+     "art": "cart",
+     "bg": "paper"
+    }
+   ],
+   "mood": "clear",
+   "key": true
+  },
+  {
+   "say": "Two rupees sounds like nothing. So why bother?",
+   "posters": [
+    {
+     "lines": [
+      "*Two rupees* sounds",
+      "like *nothing.*"
+     ],
+     "art": "note",
+     "bg": "accent"
+    },
+    {
+     "lines": [
+      "So *why*",
+      "*bother?*"
+     ],
+     "art": "question",
+     "bg": "black"
+    }
+   ],
+   "mood": "curious"
+  },
+  {
+   "say": "It adds up fast! In three months, Swiggy collected [₹132|one hundred thirty two] crore from this fee.",
+   "posters": [
+    {
+     "lines": [
+      "It *adds up*",
+      "*fast.*"
+     ],
+     "art": "stacks",
+     "bg": "paper"
+    },
+    {
+     "lines": [
+      "In three months,",
+      "Swiggy collected",
+      "*₹132*",
+      "*crore* from this fee."
+     ],
+     "bg": "accent",
+     "fx": "rain"
+    }
+   ],
+   "mood": "excited",
+   "key": true
+  },
+  {
+   "say": "And for you? Ten orders at that rate is about [₹176|one hundred seventy six rupees].",
+   "posters": [
+    {
+     "lines": [
+      "And for *you?*",
+      "*Ten orders* at that rate"
+     ],
+     "art": "bag",
+     "bg": "black"
+    },
+    {
+     "lines": [
+      "is about",
+      "*₹176.*"
+     ],
+     "art": "note",
+     "bg": "paper"
+    }
+   ],
+   "mood": "annoyed"
+  },
+  {
+   "say": "So before you pay, open the full bill. Not just the food price.",
+   "posters": [
+    {
+     "lines": [
+      "So before you pay,",
+      "open the *full bill.*"
+     ],
+     "art": "lens",
+     "bg": "black"
+    },
+    {
+     "lines": [
+      "*Not just*",
+      "the *food price.*"
+     ],
+     "art": "bag",
+     "bg": "accent"
+    }
+   ],
+   "mood": "warm"
+  },
+  {
+   "say": "What was the platform fee on your last order?",
+   "posters": [
+    {
+     "lines": [
+      "What was the *platform*",
+      "*fee* on your last order?"
+     ],
+     "art": "question",
+     "bg": "paper"
+    }
+   ],
+   "mood": "playful",
+   "gap": 0.9
+  }
+ ]
+}

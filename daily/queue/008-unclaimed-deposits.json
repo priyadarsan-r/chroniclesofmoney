@@ -1,0 +1,185 @@
+{
+ "title": "₹86,917 crore is sitting unclaimed",
+ "header": "Lost money",
+ "footnote": "As of 30 June 2026. Sources: Outlook Money, Upstox, DSIJ, August 2026",
+ "facts": [
+  {
+   "figure": "₹86,917 crore",
+   "source": "https://www.outlookmoney.com/banking/rs-86917-crore-in-unclaimed-bank-deposits-sbi-accounts-for-largest-share",
+   "quote": "Banks had transferred a total of Rs 86,917.08 crore in unclaimed deposits"
+  },
+  {
+   "figure": "10 years",
+   "source": "https://insights.dsij.in/dsijarticledetail/rs-98073-crore-in-unclaimed-bank-deposits-how-to-find-forgotten-money-through-rbis-udgam-portal-58952",
+   "quote": "If the deposit remains unclaimed for 10"
+  },
+  {
+   "figure": "30 banks",
+   "source": "https://upstox.com/news/personal-finance/latest-updates/unclaimed-bank-deposits-near-1-lakh-crore-government-lists-steps-to-help-families-recover-forgotten-money/article-198510/",
+   "quote": "30 banks are currently part of UDGAM, accounting for around 90% of unclaimed deposits by value."
+  }
+ ],
+ "scenes": [
+  {
+   "say": "[₹86,917|Eighty six thousand, nine hundred seventeen] crore of bank deposits is sitting unclaimed!",
+   "posters": [
+    {
+     "lines": [
+      "*₹86,917*",
+      "*crore* of bank deposits",
+      "is sitting *unclaimed.*"
+     ],
+     "art": "bank"
+    }
+   ],
+   "mood": "shocked"
+  },
+  {
+   "say": "And some of it could belong to your family.",
+   "posters": [
+    {
+     "lines": [
+      "And some of it could",
+      "belong to *your family.*"
+     ],
+     "art": "house",
+     "bg": "accent"
+    }
+   ],
+   "mood": "secretive"
+  },
+  {
+   "say": "If nobody claims a deposit for [10|ten] years, the bank moves it to a fund at the [RBI|R B I].",
+   "posters": [
+    {
+     "lines": [
+      "If *nobody claims*",
+      "a deposit for",
+      "*10*",
+      "*years,*"
+     ],
+     "art": "stamp",
+     "bg": "black"
+    },
+    {
+     "lines": [
+      "the bank *moves it*",
+      "to a fund at *the RBI.*"
+     ],
+     "art": "bank",
+     "bg": "paper"
+    }
+   ],
+   "mood": "serious",
+   "key": true
+  },
+  {
+   "say": "But it is not gone. You, or your legal heirs, can still claim it.",
+   "posters": [
+    {
+     "lines": [
+      "But it is",
+      "*not gone.*"
+     ],
+     "art": "piggy",
+     "bg": "black"
+    },
+    {
+     "lines": [
+      "You, or your *legal heirs,*",
+      "can *still claim it.*"
+     ],
+     "art": "note",
+     "bg": "accent"
+    }
+   ],
+   "mood": "warm",
+   "key": true
+  },
+  {
+   "say": "Start with [UDGAM|ood gum]. This [RBI|R B I] website searches [30|thirty] banks in one place.",
+   "posters": [
+    {
+     "lines": [
+      "Start with",
+      "*UDGAM.*"
+     ],
+     "art": "lens",
+     "bg": "paper"
+    },
+    {
+     "lines": [
+      "This RBI website searches",
+      "*30*",
+      "*banks* in one place."
+     ],
+     "art": "bank",
+     "bg": "black"
+    }
+   ],
+   "mood": "excited",
+   "key": true
+  },
+  {
+   "say": "Found something? Claim it at the bank. The website only helps you search.",
+   "posters": [
+    {
+     "lines": [
+      "*Found* something?",
+      "Claim it at the *bank.*"
+     ],
+     "art": "bank",
+     "bg": "paper"
+    },
+    {
+     "lines": [
+      "The website *only*",
+      "helps you *search.*"
+     ],
+     "art": "lens",
+     "bg": "accent"
+    }
+   ],
+   "mood": "clear",
+   "key": true
+  },
+  {
+   "say": "So search your name. Then your parents' names!",
+   "posters": [
+    {
+     "lines": [
+      "So search",
+      "*your name.*"
+     ],
+     "art": "lens",
+     "bg": "black"
+    },
+    {
+     "lines": [
+      "Then your",
+      "*parents' names.*"
+     ],
+     "art": "house",
+     "bg": "paper"
+    }
+   ],
+   "mood": "playful"
+  },
+  {
+   "say": "Does your family have an old account nobody checks?",
+   "posters": [
+    {
+     "lines": [
+      "Does your *family* have",
+      "an *old account*",
+      "nobody checks?"
+     ],
+     "art": "question",
+     "bg": "accent"
+    }
+   ],
+   "mood": "curious",
+   "gap": 0.9
+  }
+ ]
+}
