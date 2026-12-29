@@ -190,7 +190,7 @@ def compose(item):
                 else:
                     o = {"src": a, "x": 540, "y": round(cy), "h": round(h), "dy": -8, "dr": .02 * (-1) ** n}
                     if n and n % 3 != 1 and not p.get("hold"): o["in"] = "up"
-                    if p.get("hold") or len(p["_run"]) > 1: o["dr"] = .02
+                    if p.get("hold") or len(p["_run"]) > 1: o["dr"], o["dy"] = .012, -2  # a long run must not drift into the words
                     if p.get("play") and count > 1: o["seq"] = [when(parse(p["lines"][-1])[-1][0]) + "-0.1", .5]
                     elif f: o["frame"] = f
                     shot["art"] = [o]
