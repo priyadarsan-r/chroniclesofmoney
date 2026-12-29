@@ -1,6 +1,6 @@
 # Four reels a day
 
-`.github/workflows/daily-reels.yml` runs at about 8:30 AM, 12:30 PM, 6:30 PM and 9:00 PM India time. Each run takes the first script in `queue`, makes the style 2 reel, writes its caption and hashtags from the script, posts it, and moves the script to `posted`.
+`.github/workflows/daily-reels.yml` posts at about 8:30 AM, 12:30 PM, 6:30 PM and 9:00 PM India time. The times are in `due.py`. Each post takes the first script in `queue`, makes the style 2 reel, writes its caption and hashtags from the script, posts it, and moves the script to `posted`.
 
 - **Switch posting on:** save the repository secrets `IG_USER_ID` and `IG_ACCESS_TOKEN` for the money channel.
 - **Stop posting:** Actions, Daily reels, the "..." menu, Disable workflow. Or delete a secret.
