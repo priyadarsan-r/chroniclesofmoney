@@ -1,5 +1,6 @@
 {
- "title": "Why you recharge 13 times a year", "actor": "Kore",
+ "title": "Why you recharge 13 times a year",
+ "actor": "Kore",
  "header": "Recharge",
  "footnote": "₹300 is an example price. Source: The Tribune on TRAI's order, January 2022",
  "facts": [
@@ -37,180 +38,203 @@
  ],
  "scenes": [
   {
-   "say": "Your monthly recharge can come [13|thirteen] times a year!",
+   "say": "A year has twelve months. Your recharge can have [13|thirteen]!",
+   "mood": "shocked",
    "posters": [
     {
      "lines": [
-      "Your *monthly recharge*",
-      "can come",
-      "*13*",
-      "*times* a year."
-     ],
-     "art": "pay"
-    }
-   ],
-   "mood": "shocked"
-  },
-  {
-   "say": "But a year has twelve months. So where does the extra one come from?",
-   "posters": [
-    {
-     "lines": [
-      "But a year has",
+      "A year has",
       "*twelve months.*"
      ],
      "art": "calendar:2",
+     "bg": "paper"
+    },
+    {
+     "lines": [
+      "Your *recharge*",
+      "can have",
+      "*13!*"
+     ],
+     "art": "pay",
+     "bg": "accent"
+    }
+   ]
+  },
+  {
+   "say": "So where is the extra month hiding?",
+   "mood": "curious",
+   "posters": [
+    {
+     "lines": [
+      "So *where* is the",
+      "*extra month* hiding?"
+     ],
+     "art": "pay",
+     "bg": "black",
+     "secret": {
+      "show": "28 days",
+      "at": "28 days"
+     }
+    }
+   ],
+   "loop": true
+  },
+  {
+   "say": "Right here. Many plans do not last a month. They last [28|twenty eight] days.",
+   "mood": "secretive",
+   "posters": [
+    {
+     "lines": [
+      "*Right here.*"
+     ],
+     "hold": true
+    },
+    {
+     "lines": [
+      "Many plans *do not*",
+      "last a *month.*"
+     ],
+     "hold": true
+    },
+    {
+     "lines": [
+      "They last",
+      "*28 days.*"
+     ],
+     "hold": true,
+     "answer": true
+    }
+   ],
+   "key": true
+  },
+  {
+   "say": "A few missing days. Harmless, right?",
+   "mood": "playful",
+   "posters": [
+    {
+     "lines": [
+      "A *few* missing days."
+     ],
+     "art": "calendar:1",
+     "bg": "paper"
+    },
+    {
+     "lines": [
+      "*Harmless,* right?"
+     ],
+     "art": "calendar:1",
+     "bg": "accent"
+    }
+   ],
+   "loop": true
+  },
+  {
+   "say": "Watch a [₹300|three hundred rupee] plan. Twelve recharges cost [₹3,600|three thousand six hundred]. But you pay for [13|thirteen]. That is [₹3,900|three thousand nine hundred]!",
+   "mood": "annoyed",
+   "posters": [
+    {
+     "lines": [
+      "Watch a *₹300* plan."
+     ],
+     "bars": [
+      {
+       "label": "12 recharges",
+       "show": "₹3,600",
+       "at": "₹3,600"
+      },
+      {
+       "label": "13 recharges",
+       "show": "₹3,900",
+       "at": "₹3,900"
+      }
+     ],
+     "bg": "paper"
+    },
+    {
+     "lines": [
+      "*Twelve* recharges",
+      "cost *₹3,600.*"
+     ],
+     "hold": true
+    },
+    {
+     "lines": [
+      "But you pay for *13.*",
+      "That is *₹3,900!*"
+     ],
+     "hold": true
+    }
+   ],
+   "key": true
+  },
+  {
+   "say": "So are you stuck with it? No... there is a way out.",
+   "mood": "curious",
+   "posters": [
+    {
+     "lines": [
+      "So are you *stuck*",
+      "with it?"
+     ],
+     "art": "question",
      "bg": "black"
     },
     {
      "lines": [
-      "So *where* does the",
-      "*extra one* come from?"
+      "No, there is",
+      "a *way out.*"
+     ],
+     "art": "lens",
+     "bg": "accent"
+    }
+   ],
+   "loop": true
+  },
+  {
+   "say": "The regulator, [TRAI|try], told companies to offer [30|thirty] day plans too.",
+   "mood": "clear",
+   "posters": [
+    {
+     "lines": [
+      "The regulator, *TRAI,*",
+      "told *companies*"
+     ],
+     "art": "stamp",
+     "bg": "paper"
+    },
+    {
+     "lines": [
+      "to offer",
+      "*30 day*",
+      "*plans* too."
+     ],
+     "art": "calendar:2",
+     "bg": "black"
+    }
+   ],
+   "key": true
+  },
+  {
+   "say": "So check yours right now. Is it [28|twenty eight], or [30|thirty]?",
+   "mood": "playful",
+   "posters": [
+    {
+     "lines": [
+      "So *check* yours",
+      "right now."
+     ],
+     "art": "pay",
+     "bg": "paper"
+    },
+    {
+     "lines": [
+      "Is it *28,*",
+      "or *30?*"
      ],
      "art": "question",
      "bg": "accent"
     }
    ],
-   "mood": "curious"
-  },
-  {
-   "say": "Many prepaid plans last [28|twenty eight] days. Not a full month.",
-   "posters": [
-    {
-     "lines": [
-      "Many prepaid plans last",
-      "*28*",
-      "*days.*"
-     ],
-     "art": "calendar:1",
-     "bg": "paper"
-    },
-    {
-     "lines": [
-      "*Not* a full month."
-     ],
-     "art": "calendar:2",
-     "bg": "black"
-    }
-   ],
-   "mood": "secretive",
-   "key": true
-  },
-  {
-   "say": "[13|Thirteen] plans of [28|twenty eight] days make [364|three hundred sixty four] days. Almost one whole year!",
-   "posters": [
-    {
-     "lines": [
-      "*13 plans* of 28 days",
-      "make",
-      "*364*",
-      "*days.*"
-     ],
-     "art": "calendar:1",
-     "bg": "accent"
-    },
-    {
-     "lines": [
-      "*Almost* one",
-      "*whole year.*"
-     ],
-     "art": "stamp",
-     "bg": "paper"
-    }
-   ],
-   "mood": "clear",
-   "key": true
-  },
-  {
-   "say": "Say your plan costs [₹300|three hundred rupees]. You pay [₹3,900|three thousand nine hundred] a year. Not [₹3,600|three thousand six hundred].",
-   "posters": [
-    {
-     "lines": [
-      "Say your plan costs",
-      "*₹300.*"
-     ],
-     "art": "note",
-     "bg": "black"
-    },
-    {
-     "lines": [
-      "You pay",
-      "*₹3,900*",
-      "a year."
-     ],
-     "art": "stacks",
-     "bg": "accent"
-    },
-    {
-     "lines": [
-      "*Not* ₹3,600."
-     ],
-     "art": "piggy",
-     "bg": "paper"
-    }
-   ],
-   "mood": "annoyed",
-   "key": true
-  },
-  {
-   "say": "The telecom regulator, [TRAI|try], told companies to offer [30|thirty] day plans too.",
-   "posters": [
-    {
-     "lines": [
-      "The telecom regulator,",
-      "*TRAI,* told companies"
-     ],
-     "art": "stamp",
-     "bg": "black"
-    },
-    {
-     "lines": [
-      "to offer",
-      "*30*",
-      "*day plans* too."
-     ],
-     "art": "calendar:2",
-     "bg": "paper"
-    }
-   ],
-   "mood": "serious",
-   "key": true
-  },
-  {
-   "say": "So before you pay, check the days. Not just the price.",
-   "posters": [
-    {
-     "lines": [
-      "So before you pay,",
-      "check the *days.*"
-     ],
-     "art": "lens",
-     "bg": "accent"
-    },
-    {
-     "lines": [
-      "*Not just*",
-      "the *price.*"
-     ],
-     "art": "sign",
-     "bg": "black"
-    }
-   ],
-   "mood": "warm"
-  },
-  {
-   "say": "How many days does your recharge last?",
-   "posters": [
-    {
-     "lines": [
-      "How many *days* does",
-      "your *recharge* last?"
-     ],
-     "art": "pay",
-     "bg": "paper"
-    }
-   ],
-   "mood": "playful",
    "gap": 0.9
   }
  ]

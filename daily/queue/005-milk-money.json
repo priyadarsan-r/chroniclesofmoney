@@ -1,5 +1,6 @@
 {
- "title": "Where your milk money goes", "actor": "Charon",
+ "title": "Where your ₹100 of milk money goes",
+ "actor": "Charon",
  "header": "Milk",
  "footnote": "Amul Gold, price hike of 12 November 2026. Source: Business Today, 11 Nov 2026",
  "use_by": "2027-02-12",
@@ -38,166 +39,187 @@
  ],
  "scenes": [
   {
-   "say": "One Amul milk went up by [₹4|four rupees] a litre in November!",
+   "say": "You pay [₹100|one hundred rupees] for Amul milk. How much reaches the milk producers?",
+   "mood": "curious",
    "posters": [
     {
      "lines": [
-      "One *Amul milk*",
-      "went up by",
-      "*₹4*",
-      "a litre in *November.*"
+      "You pay",
+      "*₹100*",
+      "for *Amul milk.*"
      ],
-     "art": "milk"
-    }
-   ],
-   "mood": "surprised"
-  },
-  {
-   "say": "Prices had already gone up in May. So where does your money go?",
-   "posters": [
-    {
-     "lines": [
-      "Prices had already",
-      "gone up in *May.*"
-     ],
-     "art": "calendar:2",
-     "bg": "black"
-    },
-    {
-     "lines": [
-      "So *where* does",
-      "your *money* go?"
-     ],
-     "art": "note",
-     "bg": "accent"
-    }
-   ],
-   "mood": "curious"
-  },
-  {
-   "say": "Amul says [80%|eighty percent] of what you pay goes back to milk producers.",
-   "posters": [
-    {
-     "lines": [
-      "Amul says",
-      "*80%*",
-      "of what you pay"
-     ],
-     "art": "stacks",
+     "art": "milk",
      "bg": "paper"
     },
     {
      "lines": [
-      "goes back to",
-      "*milk producers.*"
+      "How *much* reaches",
+      "the *milk producers?*"
      ],
      "art": "milk",
-     "bg": "black"
+     "bg": "black",
+     "secret": {
+      "show": "₹80",
+      "at": "₹80"
+     }
     }
    ],
-   "mood": "clear",
-   "key": true
+   "loop": true
   },
   {
-   "say": "So from every [₹100|hundred rupees], about [₹80|eighty] is shared by around [36|thirty six] lakh of them.",
+   "say": "Take a guess. Twenty? Or eighty?",
+   "mood": "playful",
    "posters": [
     {
      "lines": [
-      "So from *every ₹100,*",
-      "about",
-      "*₹80*"
+      "Take a *guess.*"
+     ],
+     "hold": true
+    },
+    {
+     "lines": [
+      "*Twenty?*",
+      "Or *eighty?*"
+     ],
+     "hold": true
+    }
+   ],
+   "loop": true
+  },
+  {
+   "say": "About [₹80|eighty rupees]! Amul says [80%|eighty percent] goes back to its producers.",
+   "mood": "shocked",
+   "posters": [
+    {
+     "lines": [
+      "About *₹80!*"
+     ],
+     "hold": true,
+     "answer": true
+    },
+    {
+     "lines": [
+      "Amul says *80%*",
+      "goes *back* to",
+      "its *producers.*"
      ],
      "bg": "accent",
      "fx": "rain"
-    },
-    {
-     "lines": [
-      "is *shared* by around",
-      "*36 lakh*",
-      "of them."
-     ],
-     "art": "milk",
-     "bg": "paper"
     }
    ],
-   "mood": "shocked",
    "key": true
   },
   {
-   "say": "That leaves about [₹20|twenty rupees] for everything else.",
+   "say": "So if farmers get most of it... why did your bill go up again?",
+   "mood": "annoyed",
    "posters": [
     {
      "lines": [
-      "That leaves about",
-      "*₹20*",
-      "for *everything else.*"
+      "So if *farmers*",
+      "get *most* of it"
      ],
-     "art": "piggy",
+     "art": "milk",
+     "bg": "paper"
+    },
+    {
+     "lines": [
+      "why did your *bill*",
+      "go up *again?*"
+     ],
+     "art": "note",
      "bg": "black"
     }
    ],
-   "mood": "secretive"
+   "loop": true
   },
   {
-   "say": "Why the hike? Amul blames costlier fodder, cattle feed and packaging.",
+   "say": "In November, Amul Gold rose [₹4|four rupees] a litre. Amul blames costlier fodder, cattle feed and packaging.",
+   "mood": "serious",
    "posters": [
     {
      "lines": [
-      "*Why* the hike?"
+      "In *November,*",
+      "Amul Gold rose",
+      "*₹4* a litre."
      ],
-     "art": "question",
-     "bg": "paper"
+     "art": "milk",
+     "bg": "accent"
     },
     {
      "lines": [
       "Amul blames costlier",
-      "*fodder, cattle feed,*",
+      "*fodder, cattle feed*",
       "*and packaging.*"
      ],
      "art": "scale",
-     "bg": "accent",
-     "play": true
-    }
-   ],
-   "mood": "serious",
-   "key": true
-  },
-  {
-   "say": "At one litre a day, that is about [₹120|one hundred twenty rupees] more a month.",
-   "posters": [
-    {
-     "lines": [
-      "At *one litre* a day,"
-     ],
-     "art": "milk",
-     "bg": "black"
-    },
-    {
-     "lines": [
-      "that is about",
-      "*₹120*",
-      "*more* a month."
-     ],
-     "art": "note",
+     "play": true,
      "bg": "paper"
     }
    ],
-   "mood": "annoyed",
    "key": true
   },
   {
-   "say": "How many litres does your home use in a day?",
+   "say": "[₹4|Four rupees] sounds small. But watch what a month does to it.",
+   "mood": "secretive",
    "posters": [
     {
      "lines": [
-      "How many *litres* does",
-      "your *home* use in a day?"
+      "*₹4* sounds small."
      ],
-     "art": "milk",
-     "bg": "accent"
+     "art": "piggy",
+     "bg": "black",
+     "strike": 0
+    },
+    {
+     "lines": [
+      "But *watch* what a",
+      "*month* does to it."
+     ],
+     "art": "calendar:2",
+     "bg": "paper"
     }
    ],
+   "loop": true
+  },
+  {
+   "say": "At one litre a day, you pay [₹120|one hundred twenty rupees] more. Every single month!",
+   "mood": "shocked",
+   "posters": [
+    {
+     "lines": [
+      "At *one litre* a day,",
+      "you pay",
+      "*₹120*",
+      "*more.*"
+     ],
+     "art": "stacks",
+     "bg": "accent"
+    },
+    {
+     "lines": [
+      "Every *single*",
+      "*month!*"
+     ],
+     "art": "stacks",
+     "bg": "black"
+    }
+   ],
+   "key": true
+  },
+  {
+   "say": "So, be honest. Did you guess twenty, or eighty?",
    "mood": "warm",
+   "posters": [
+    {
+     "lines": [
+      "So, be *honest.*",
+      "Did you guess",
+      "*twenty, or eighty?*"
+     ],
+     "art": "milk",
+     "bg": "paper"
+    }
+   ],
    "gap": 0.9
   }
  ]

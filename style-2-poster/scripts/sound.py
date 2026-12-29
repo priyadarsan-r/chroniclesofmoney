@@ -22,8 +22,9 @@ def put(buf, t, s, g=1.):
 
 
 voice = load(B / "voice.wav"); voice = np.pad(voice, (0, max(0, N - len(voice))))[:N]
-fx = np.zeros(N); cache = {}
+fx = np.zeros(N); cache = {}; drops = []
 for e in json.loads((B / "events.json").read_text()):
+    if e["k"] == "drop": drops.append(e["t"]); continue
     if e["k"] == "whoosh":
         m = int(.32 * SR); s = filt(rng.standard_normal(m), [350, 2600], "band") * np.exp(-np.linspace(-2.2, 2.2, m) ** 2); put(fx, e["t"] - .16, s, .30 * e["g"]); continue
     if e["k"] == "auto":  # a small putt-putt engine passing
@@ -51,6 +52,8 @@ while t < reel["dur"]:
     for q, n in [(.5, 0), (1.5, 0), (2.25, 12), (2.75, 0), (3.5, 7)]: put(mu, t + q * beat, bass(r + n), .30)
     t += 4 * beat; bar += 1
 env = sosfilt(butter(1, 5, "low", fs=SR, output="sos"), np.abs(voice)); duck = 1 - .5 * np.clip(env / .06, 0, 1)
+for d in drops:  # the music holds its breath before an answer is shown
+    k = np.arange(N) / SR; mu *= np.interp(k, [d - .75, d - .6, d - .02, d + .02], [1, 0, 0, 1])
 fade = np.minimum(1, (N - np.arange(N)) / (.5 * SR))
 mix = voice * .85 + fx * (1 - .25 * np.clip(env / .06, 0, 1)) + mu * .20 * duck * fade
 mix = np.tanh(mix * 1.05); pcm = (np.stack([mix, mix], 1) * .95 * 32767).astype("<i2")

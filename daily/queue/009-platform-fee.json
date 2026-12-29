@@ -1,5 +1,6 @@
 {
- "title": "The food delivery fee that began at ₹2", "actor": "Kore",
+ "title": "The food delivery fee that began at ₹2",
+ "actor": "Kore",
  "header": "Platform fee",
  "footnote": "Fee as of March 2026, with tax. Sources: Inc42, Telangana Today",
  "facts": [
@@ -25,31 +26,92 @@
  ],
  "scenes": [
   {
-   "say": "This Swiggy fee went from [₹2|two rupees] to [₹17.58|seventeen rupees fifty eight] in under three years!",
+   "say": "Swiggy started this fee at just [₹2|two rupees]. Guess where it went.",
+   "mood": "secretive",
    "posters": [
     {
      "lines": [
-      "This *Swiggy* fee",
-      "went from",
-      "*₹2*"
+      "*Swiggy* started this",
+      "fee at just *₹2.*"
      ],
-     "art": "bag"
+     "bars": [
+      {
+       "label": "At the start",
+       "show": "₹2",
+       "at": "₹2"
+      },
+      {
+       "label": "March 2026",
+       "show": "₹17.58",
+       "at": "₹17.58"
+      }
+     ],
+     "bg": "paper"
     },
     {
      "lines": [
-      "to",
-      "*₹17.58*",
-      "in *under three years.*"
+      "*Guess* where",
+      "it *went.*"
      ],
-     "art": "stacks",
-     "bg": "black"
+     "hold": true
     }
    ],
-   "mood": "shocked"
+   "loop": true
   },
   {
-   "say": "It is the platform fee. And it is not the delivery charge.",
+   "say": "Five? Ten? Keep going.",
+   "mood": "playful",
    "posters": [
+    {
+     "lines": [
+      "*Five?*"
+     ],
+     "hold": true,
+     "strike": 0
+    },
+    {
+     "lines": [
+      "*Ten?*"
+     ],
+     "hold": true,
+     "strike": 0
+    },
+    {
+     "lines": [
+      "*Keep going.*"
+     ],
+     "hold": true
+    }
+   ],
+   "loop": true
+  },
+  {
+   "say": "[₹17.58|Seventeen rupees fifty eight]! In under three years.",
+   "mood": "shocked",
+   "posters": [
+    {
+     "lines": [
+      "*₹17.58!*",
+      "In *under three years.*"
+     ],
+     "hold": true
+    }
+   ],
+   "key": true
+  },
+  {
+   "say": "And no, this is not the delivery charge. It is the platform fee.",
+   "mood": "secretive",
+   "posters": [
+    {
+     "lines": [
+      "And no, this is *not*",
+      "the *delivery charge.*"
+     ],
+     "art": "bag",
+     "bg": "black",
+     "strike": 1
+    },
     {
      "lines": [
       "It is the",
@@ -57,147 +119,108 @@
      ],
      "art": "stamp",
      "bg": "accent"
-    },
-    {
-     "lines": [
-      "And it is *not* the",
-      "*delivery charge.*"
-     ],
-     "art": "bag",
-     "bg": "paper"
     }
    ],
-   "mood": "secretive",
    "key": true
   },
   {
-   "say": "It started small. The same two rupees, whatever the size of your cart.",
+   "say": "Still sounds small? Look at it from Swiggy's side.",
+   "mood": "curious",
    "posters": [
     {
      "lines": [
-      "It started",
-      "*small.*"
-     ],
-     "art": "piggy",
-     "bg": "black"
-    },
-    {
-     "lines": [
-      "The *same* two rupees,",
-      "whatever the size",
-      "of *your cart.*"
-     ],
-     "art": "cart",
-     "bg": "paper"
-    }
-   ],
-   "mood": "clear",
-   "key": true
-  },
-  {
-   "say": "Two rupees sounds like nothing. So why bother?",
-   "posters": [
-    {
-     "lines": [
-      "*Two rupees* sounds",
-      "like *nothing.*"
+      "Still sounds *small?*"
      ],
      "art": "note",
+     "bg": "paper"
+    },
+    {
+     "lines": [
+      "*Look* at it from",
+      "*Swiggy's side.*"
+     ],
+     "art": "bag",
+     "bg": "black",
+     "secret": {
+      "show": "₹132 crore",
+      "at": "₹132"
+     }
+    }
+   ],
+   "loop": true
+  },
+  {
+   "say": "In three months, it collected [₹132|one hundred thirty two] crore!",
+   "mood": "shocked",
+   "posters": [
+    {
+     "lines": [
+      "In *three months,*"
+     ],
+     "hold": true
+    },
+    {
+     "lines": [
+      "it collected",
+      "*₹132 crore!*"
+     ],
+     "hold": true,
+     "answer": true
+    }
+   ],
+   "key": true
+  },
+  {
+   "say": "And from your side? Ten orders cost you about [₹176|one hundred seventy six rupees], in this fee alone.",
+   "mood": "annoyed",
+   "posters": [
+    {
+     "lines": [
+      "And from *your side?*"
+     ],
+     "art": "question",
      "bg": "accent"
     },
     {
      "lines": [
-      "So *why*",
-      "*bother?*"
+      "*Ten orders* cost you",
+      "about",
+      "*₹176,*"
      ],
-     "art": "question",
-     "bg": "black"
-    }
-   ],
-   "mood": "curious"
-  },
-  {
-   "say": "It adds up fast! In three months, Swiggy collected [₹132|one hundred thirty two] crore from this fee.",
-   "posters": [
+     "art": "bag",
+     "bg": "paper"
+    },
     {
      "lines": [
-      "It *adds up*",
-      "*fast.*"
+      "in this *fee alone.*"
      ],
      "art": "stacks",
+     "bg": "black"
+    }
+   ],
+   "loop": true
+  },
+  {
+   "say": "So open your last bill. More than [₹17.58|seventeen fifty eight], or less?",
+   "mood": "playful",
+   "posters": [
+    {
+     "lines": [
+      "So *open* your",
+      "*last bill.*"
+     ],
+     "art": "bag",
      "bg": "paper"
     },
     {
      "lines": [
-      "In three months,",
-      "Swiggy collected",
-      "*₹132*",
-      "*crore* from this fee."
+      "*More* than ₹17.58,",
+      "or *less?*"
      ],
-     "bg": "accent",
-     "fx": "rain"
-    }
-   ],
-   "mood": "excited",
-   "key": true
-  },
-  {
-   "say": "And for you? Ten orders at that rate is about [₹176|one hundred seventy six rupees].",
-   "posters": [
-    {
-     "lines": [
-      "And for *you?*",
-      "*Ten orders* at that rate"
-     ],
-     "art": "bag",
-     "bg": "black"
-    },
-    {
-     "lines": [
-      "is about",
-      "*₹176.*"
-     ],
-     "art": "note",
-     "bg": "paper"
-    }
-   ],
-   "mood": "annoyed"
-  },
-  {
-   "say": "So before you pay, open the full bill. Not just the food price.",
-   "posters": [
-    {
-     "lines": [
-      "So before you pay,",
-      "open the *full bill.*"
-     ],
-     "art": "lens",
-     "bg": "black"
-    },
-    {
-     "lines": [
-      "*Not just*",
-      "the *food price.*"
-     ],
-     "art": "bag",
+     "art": "question",
      "bg": "accent"
     }
    ],
-   "mood": "warm"
-  },
-  {
-   "say": "What was the platform fee on your last order?",
-   "posters": [
-    {
-     "lines": [
-      "What was the *platform*",
-      "*fee* on your last order?"
-     ],
-     "art": "question",
-     "bg": "paper"
-    }
-   ],
-   "mood": "playful",
    "gap": 0.9
   }
  ]

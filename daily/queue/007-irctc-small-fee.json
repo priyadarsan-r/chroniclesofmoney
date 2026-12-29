@@ -1,5 +1,6 @@
 {
- "title": "The small fee that earns IRCTC ₹248 crore", "actor": "Charon",
+ "title": "The ₹19 fee on your train ticket",
+ "actor": "Charon",
  "header": "Train tickets",
  "footnote": "IRCTC, April to June 2026. Source: Kotak Neo, 17 Aug 2026",
  "facts": [
@@ -46,167 +47,210 @@
  ],
  "scenes": [
   {
-   "say": "One small fee earns [IRCTC|I R C T C] about [₹19|nineteen rupees] a ticket.",
+   "say": "You pay about [₹19|nineteen rupees] extra on an online train ticket. Tiny, right?",
+   "mood": "secretive",
    "posters": [
     {
      "lines": [
-      "One *small fee*",
-      "earns *IRCTC* about",
+      "You pay about",
       "*₹19*",
-      "a *ticket.*"
+      "*extra*"
      ],
-     "art": "train"
-    }
-   ],
-   "mood": "surprised"
-  },
-  {
-   "say": "It is called the convenience fee. You pay it when you book online.",
-   "posters": [
-    {
-     "lines": [
-      "It is called the",
-      "*convenience fee.*"
-     ],
-     "art": "stamp",
-     "bg": "black"
-    },
-    {
-     "lines": [
-      "You pay it when",
-      "you *book online.*"
-     ],
-     "art": "pay",
-     "bg": "accent"
-    }
-   ],
-   "mood": "clear",
-   "key": true
-  },
-  {
-   "say": "Nineteen rupees sounds tiny... But look at the crowd!",
-   "posters": [
-    {
-     "lines": [
-      "Nineteen rupees",
-      "*sounds tiny.*"
-     ],
-     "art": "piggy",
+     "art": "train",
      "bg": "paper"
     },
     {
      "lines": [
-      "But *look*",
-      "at the *crowd.*"
+      "on an online",
+      "*train ticket.*"
      ],
-     "art": "train",
+     "art": "pay",
      "bg": "black"
+    },
+    {
+     "lines": [
+      "*Tiny,* right?"
+     ],
+     "art": "piggy",
+     "bg": "accent"
     }
-   ],
-   "mood": "playful"
+   ]
   },
   {
-   "say": "In three months, that fee was paid on [13.27|thirteen point two seven] crore tickets.",
+   "say": "Now guess what [IRCTC|I R C T C] makes from it in just three months.",
+   "mood": "curious",
    "posters": [
     {
      "lines": [
-      "In three months,",
-      "that fee was paid on",
+      "Now *guess* what",
+      "*IRCTC* makes"
+     ],
+     "art": "train",
+     "bg": "paper",
+     "secret": {
+      "show": "₹248 crore",
+      "at": "₹248"
+     }
+    },
+    {
+     "lines": [
+      "from it in just",
+      "*three months.*"
+     ],
+     "hold": true
+    }
+   ],
+   "loop": true
+  },
+  {
+   "say": "Two crore? Twenty crore? Not even close.",
+   "mood": "playful",
+   "posters": [
+    {
+     "lines": [
+      "*Two crore?*"
+     ],
+     "hold": true,
+     "strike": 0
+    },
+    {
+     "lines": [
+      "*Twenty crore?*"
+     ],
+     "hold": true,
+     "strike": 0
+    },
+    {
+     "lines": [
+      "*Not even close.*"
+     ],
+     "hold": true
+    }
+   ],
+   "loop": true
+  },
+  {
+   "say": "[₹248|Two hundred forty eight] crore!",
+   "mood": "shocked",
+   "posters": [
+    {
+     "lines": [
+      "*₹248 crore!*"
+     ],
+     "hold": true,
+     "answer": true
+    }
+   ],
+   "key": true,
+   "gap": 0.5
+  },
+  {
+   "say": "How? The crowd. People paid it on [13.27|thirteen point two seven] crore tickets.",
+   "mood": "curious",
+   "posters": [
+    {
+     "lines": [
+      "*How?*",
+      "The *crowd.*"
+     ],
+     "art": "train",
+     "bg": "black"
+    },
+    {
+     "lines": [
+      "People paid it on",
       "*13.27*",
       "*crore tickets.*"
      ],
-     "art": "train",
-     "bg": "paper"
-    }
-   ],
-   "mood": "excited"
-  },
-  {
-   "say": "In total, the fee made [₹248|two hundred forty eight] crore in three months!",
-   "posters": [
-    {
-     "lines": [
-      "In total, the fee made",
-      "*₹248*",
-      "*crore*"
-     ],
      "bg": "accent",
      "fx": "rain"
-    },
-    {
-     "lines": [
-      "in *three*",
-      "*months.*"
-     ],
-     "art": "stacks",
-     "bg": "black"
     }
    ],
-   "mood": "shocked",
    "key": true
   },
   {
-   "say": "And how you pay changes it. With [UPI|U P I], it is [₹10|ten] to [₹20|twenty rupees]. With a card, [₹15|fifteen] to [₹30|thirty].",
+   "say": "But here is the part you can change. How you pay.",
+   "mood": "secretive",
    "posters": [
     {
      "lines": [
-      "And *how you pay*",
-      "changes it."
+      "But here is the part",
+      "*you* can *change.*"
      ],
      "art": "lens",
      "bg": "paper"
     },
     {
      "lines": [
-      "With *UPI,* it is",
-      "*₹10 to ₹20.*"
-     ],
-     "art": "pay",
-     "bg": "accent"
-    },
-    {
-     "lines": [
-      "With a *card,*",
-      "*₹15 to ₹30.*"
-     ],
-     "art": "plastic",
-     "bg": "paper"
-    }
-   ],
-   "mood": "secretive",
-   "key": true
-  },
-  {
-   "say": "About [51%|fifty one percent] of tickets were booked with [UPI|U P I].",
-   "posters": [
-    {
-     "lines": [
-      "About",
-      "*51%*",
-      "of tickets were",
-      "booked with *UPI.*"
+      "*How* you pay."
      ],
      "art": "pay",
      "bg": "black"
     }
    ],
-   "mood": "clear",
-   "key": true
+   "loop": true
   },
   {
-   "say": "How do you pay for train tickets? [UPI|U P I], or card?",
+   "say": "With [UPI|U P I], the fee is at most [₹20|twenty rupees]. With a card, it can be [₹30|thirty]!",
+   "mood": "clear",
    "posters": [
     {
      "lines": [
-      "How do you *pay*",
-      "for train tickets?",
-      "*UPI, or card?*"
+      "With *UPI,* the fee is",
+      "at most *₹20.*"
+     ],
+     "bars": [
+      {
+       "label": "UPI, at most",
+       "show": "₹20",
+       "at": "₹20"
+      },
+      {
+       "label": "Card, at most",
+       "show": "₹30",
+       "at": "₹30"
+      }
+     ],
+     "bg": "paper"
+    },
+    {
+     "lines": [
+      "With a *card,*",
+      "it can be *₹30!*"
+     ],
+     "hold": true
+    }
+   ],
+   "key": true
+  },
+  {
+   "say": "Same train. Same seat. Different fee! So how do you pay?",
+   "mood": "playful",
+   "posters": [
+    {
+     "lines": [
+      "*Same* train.",
+      "*Same* seat."
      ],
      "art": "train",
      "bg": "accent"
+    },
+    {
+     "lines": [
+      "*Different* fee!"
+     ],
+     "art": "plastic",
+     "bg": "black"
+    },
+    {
+     "lines": [
+      "So *how* do",
+      "*you* pay?"
+     ],
+     "art": "pay",
+     "bg": "paper"
     }
    ],
-   "mood": "warm",
    "gap": 0.9
   }
  ]

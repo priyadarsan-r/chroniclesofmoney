@@ -1,5 +1,6 @@
 {
- "title": "₹86,917 crore is sitting unclaimed", "actor": "Charon",
+ "title": "₹86,917 crore is sitting unclaimed",
+ "actor": "Charon",
  "header": "Lost money",
  "footnote": "As of 30 June 2026. Sources: Outlook Money, Upstox, DSIJ, August 2026",
  "facts": [
@@ -21,164 +22,214 @@
  ],
  "scenes": [
   {
-   "say": "[₹86,917|Eighty six thousand, nine hundred seventeen] crore of bank deposits is sitting unclaimed!",
+   "say": "[₹86,917|Eighty six thousand, nine hundred seventeen] crore of bank money is sitting unclaimed!",
+   "mood": "shocked",
    "posters": [
     {
      "lines": [
       "*₹86,917*",
-      "*crore* of bank deposits",
-      "is sitting *unclaimed.*"
+      "*crore* of *bank money*"
      ],
-     "art": "bank"
+     "art": "bank",
+     "bg": "paper"
+    },
+    {
+     "lines": [
+      "is sitting",
+      "*unclaimed!*"
+     ],
+     "art": "bank",
+     "bg": "black",
+     "stamp": "No owner",
+     "stamp_at": "unclaimed"
     }
-   ],
-   "mood": "shocked"
+   ]
   },
   {
-   "say": "And some of it could belong to your family.",
+   "say": "And some of it could have your family's name on it.",
+   "mood": "secretive",
    "posters": [
     {
      "lines": [
-      "And some of it could",
-      "belong to *your family.*"
+      "And some of it",
+      "could have your"
      ],
      "art": "house",
      "bg": "accent"
+    },
+    {
+     "lines": [
+      "*family's name*",
+      "on it."
+     ],
+     "art": "house",
+     "bg": "paper"
     }
    ],
-   "mood": "secretive"
+   "loop": true
   },
   {
-   "say": "If nobody claims a deposit for [10|ten] years, the bank moves it to a fund at the [RBI|R B I].",
+   "say": "But how does money get lost... inside a bank?",
+   "mood": "curious",
    "posters": [
     {
      "lines": [
-      "If *nobody claims*",
-      "a deposit for",
-      "*10*",
-      "*years,*"
+      "But *how* does",
+      "money get *lost*"
      ],
-     "art": "stamp",
+     "art": "note",
      "bg": "black"
     },
     {
      "lines": [
-      "the bank *moves it*",
-      "to a fund at *the RBI.*"
+      "*inside* a bank?"
      ],
      "art": "bank",
-     "bg": "paper"
+     "bg": "accent"
     }
    ],
-   "mood": "serious",
-   "key": true
+   "loop": true
   },
   {
-   "say": "But it is not gone. You, or your legal heirs, can still claim it.",
+   "say": "An old account is forgotten. [10|Ten] years pass. Then the bank moves the money to a fund at the [RBI|R B I].",
+   "mood": "serious",
    "posters": [
     {
      "lines": [
-      "But it is",
-      "*not gone.*"
+      "An *old account*",
+      "is forgotten."
      ],
      "art": "piggy",
-     "bg": "black"
+     "bg": "paper"
+    },
+    {
+     "lines": [
+      "*10* years pass."
+     ],
+     "hold": true
+    },
+    {
+     "lines": [
+      "Then the bank *moves*",
+      "the money to a fund",
+      "at the *RBI.*"
+     ],
+     "art": "bank",
+     "bg": "accent"
+    }
+   ],
+   "key": true
+  },
+  {
+   "say": "So is it gone forever?",
+   "mood": "curious",
+   "posters": [
+    {
+     "lines": [
+      "So is it",
+      "*gone forever?*"
+     ],
+     "art": "question",
+     "bg": "paper",
+     "secret": {
+      "show": "No!",
+      "at": "No!"
+     }
+    }
+   ],
+   "loop": true
+  },
+  {
+   "say": "No! You, or your legal heirs, can still claim it.",
+   "mood": "excited",
+   "posters": [
+    {
+     "lines": [
+      "*No!*"
+     ],
+     "hold": true,
+     "answer": true
     },
     {
      "lines": [
       "You, or your *legal heirs,*",
       "can *still claim it.*"
      ],
-     "art": "note",
-     "bg": "accent"
+     "hold": true
     }
    ],
-   "mood": "warm",
    "key": true
   },
   {
-   "say": "Start with [UDGAM|ood gum]. This [RBI|R B I] website searches [30|thirty] banks in one place.",
+   "say": "But first, you have to find it. One [RBI|R B I] website searches [30|thirty] banks at once.",
+   "mood": "secretive",
    "posters": [
     {
      "lines": [
-      "Start with",
-      "*UDGAM.*"
+      "But first, you have",
+      "to *find it.*"
      ],
      "art": "lens",
-     "bg": "paper"
+     "bg": "black"
     },
     {
      "lines": [
-      "This RBI website searches",
-      "*30*",
-      "*banks* in one place."
+      "One *RBI website*",
+      "searches",
+      "*30 banks*",
+      "at once."
      ],
      "art": "bank",
-     "bg": "black"
+     "bg": "paper"
     }
    ],
-   "mood": "excited",
-   "key": true
+   "loop": true
   },
   {
-   "say": "Found something? Claim it at the bank. The website only helps you search.",
+   "say": "It is called [UDGAM|ood gum]. Found something? Claim it at the bank.",
+   "mood": "excited",
    "posters": [
+    {
+     "lines": [
+      "It is called",
+      "*UDGAM.*"
+     ],
+     "art": "lens",
+     "bg": "accent"
+    },
     {
      "lines": [
       "*Found* something?",
       "Claim it at the *bank.*"
      ],
      "art": "bank",
-     "bg": "paper"
-    },
-    {
-     "lines": [
-      "The website *only*",
-      "helps you *search.*"
-     ],
-     "art": "lens",
-     "bg": "accent"
+     "bg": "black"
     }
    ],
-   "mood": "clear",
    "key": true
   },
   {
-   "say": "So search your name. Then your parents' names!",
+   "say": "Search your name first. Then your parents' names. Who will you search for?",
+   "mood": "warm",
    "posters": [
     {
      "lines": [
-      "So search",
-      "*your name.*"
-     ],
-     "art": "lens",
-     "bg": "black"
-    },
-    {
-     "lines": [
+      "Search *your* name first.",
       "Then your",
       "*parents' names.*"
      ],
      "art": "house",
      "bg": "paper"
-    }
-   ],
-   "mood": "playful"
-  },
-  {
-   "say": "Does your family have an old account nobody checks?",
-   "posters": [
+    },
     {
      "lines": [
-      "Does your *family* have",
-      "an *old account*",
-      "nobody checks?"
+      "*Who* will you",
+      "*search* for?"
      ],
      "art": "question",
      "bg": "accent"
     }
    ],
-   "mood": "curious",
    "gap": 0.9
   }
  ]

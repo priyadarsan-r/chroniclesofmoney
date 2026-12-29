@@ -42,9 +42,12 @@ def check_facts(item):
             raise ScriptError(f"{f['figure']} needs a source link and a quote that holds the figure")
         ok.add(fig)
     for s in item["scenes"]:
-        for n in figures(shown(s["say"])):
+        extra = [x for p in s["posters"] for x in [p.get("secret", {}).get("show", ""), *(b["show"] for b in p.get("bars", []))]]
+        for n in figures(" ".join([shown(s["say"]), *extra])):
             if n not in ok:
                 raise ScriptError(f"no source for {n} in: {shown(s['say'])}")
+        for b in (b for p in s["posters"] for b in p.get("bars", [])):  # a bar is drawn from the figure it shows
+            if len(figures(b["show"])) != 1: raise ScriptError(f"a bar needs one figure: {b['show']}")
 
 
 def _font(w, cache={}):
@@ -78,6 +81,14 @@ def sizes(lines):
     return [round(s * k) for s in out]
 
 
+def layout(p):
+    """Sizes, first baseline, extra gaps and bottom of a poster's words."""
+    sz = sizes(p["lines"]); y = (330 if p.get("tag") else 292) + sz[0] * .74
+    # commas and letters such as j and p hang below a big line, so the next line moves down
+    gap = [0] + [round(a * (.17 if re.search(r"[,;gjpqy]", l) else .05)) if a > 1.3 * b else 0 for a, b, l in zip(sz, sz[1:], p["lines"])]
+    return sz, y, gap, y + sum(s * .98 for s in sz[1:]) + sum(gap) + sz[-1] * .24
+
+
 def art(name):
     n, _, f = name.partition(":"); files = sorted(CUTS.glob(f"{n}_[0-9][0-9].webp"))
     if not files:
@@ -97,8 +108,30 @@ def actor(item):
     return "Kore" if customer else "Charon"
 
 
+HELD = ("art", "play", "fx", "bars", "secret", "bg", "tag")
+
+
+def check_hold(item):
+    """The two rules that keep people watching: open a question at once, and never go long without a new one."""
+    sc = item["scenes"]; asks = [i for i, s in enumerate(sc) if s.get("loop")]
+    if not asks: return  # an older script
+    if asks[0] > 1: raise ScriptError("the first open question comes too late, put a loop in scene 1 or 2")
+    words = 0
+    for s in sc[:-1]:
+        words = 0 if s.get("loop") else words + len(re.sub(r"\[[^|\]]+\|([^\]]+)\]", r"\1", s["say"]).split())
+        if words > 34: raise ScriptError(f"too long without a new reason to stay, before: {shown(s['say'])}")
+
+
 def compose(item):
-    check_facts(item)
+    check_facts(item); check_hold(item)
+    run = None  # a poster with "hold" keeps the picture of the one before it and only changes the words
+    for sc in item["scenes"]:
+        for p in sc["posters"]:
+            if p.get("hold"):
+                if run is None: raise ScriptError("the first poster cannot hold")
+                p.update({k: run[0][k] for k in HELD if k in run[0] and k not in p}); run.append(p)
+            else: run = [p]
+            p["_run"] = run
     beats, shots, ids = [], [], "abcdefghijklmnopqrstuvwxyz"
     looks = ["paper", "black", "paper", "accent", "black"]; dirs = ["left", "up", "left", "down"]
     for i, sc in enumerate(item["scenes"]):
@@ -114,14 +147,41 @@ def compose(item):
             when = lambda t: f"{b}:{norm(t)}" + (f":{toks[:at + 1].count(first)}" if norm(t) == first else "")
             n = len(shots); bg = p.get("bg") or looks[n % len(looks)]
             if shots and not p.get("bg") and bg == shots[-1]["bg"]: bg = "black" if bg != "black" else "paper"
-            sz = sizes(p["lines"]); y = 292 + sz[0] * .74
-            # commas and letters such as j and p hang below a big line, so the next line moves down
-            gap = [0] + [round(a * (.17 if re.search(r"[,;gjpqy]", l) else .05)) if a > 1.3 * b_ else 0 for a, b_, l in zip(sz, sz[1:], p["lines"])]
-            bottom = y + sum(s * .98 for s in sz[1:]) + sum(gap) + sz[-1] * .22
+            sz, y, gap, bottom = layout(p)
             lines = [[s, l, g] for s, l, g in zip(sz, p["lines"], gap)]
             shot = {"at": b if j == 0 else when(word) + "-0.1", "bg": bg, "in": dirs[n % 4], "text": [{"x": 540, "y": round(y), "align": "center", "lead": .98, "lines": lines}], "hits": []}
             if n == 0: shot["still"] = True
-            top, floor = bottom + 45, 1490
+            if p.get("hold"): shot["in"] = "cut"
+            if p.get("tag"): shot.update(tag=p["tag"].upper(), tagy=288)
+            def cue(word, late=0):
+                """The time of a word of this line, looked for from this poster on."""
+                want = [norm(w) for w in word.split()]
+                q = next((q for q in range(at, len(toks)) if toks[q:q + len(want)] == want), None)
+                if q is None: raise ScriptError(f'"{word}" is not said in: {shown(sc["say"])}')
+                return f"{b}:{toks[q]}:{toks[:q + 1].count(toks[q])}{late:+.2f}"
+            # posters that share a picture share its place, below the tallest text of them all
+            top, floor = max(layout(o)[3] for o in p["_run"] if not o.get("answer")) + (45 if len(p["_run"]) == 1 else 75), 1490
+            if p.get("answer"):  # the covered answer itself says the line, so the words are not shown twice
+                if not p.get("secret"): raise ScriptError("only a poster with a secret can be the answer")
+                shot["text"] = []
+            if p.get("bars"):
+                shot["plot"] = {"x0": 170, "x1": 910, "y0": round(top + 130), "y1": 1400}
+                own = p["_run"][0]; own.setdefault("_cues", {})
+                for v in p["bars"]:
+                    if v["show"] not in own["_cues"]:
+                        try: own["_cues"][v["show"]] = cue(v["at"], -.05)
+                        except ScriptError: pass
+                shot["_bars"] = own
+            if p.get("secret"):
+                h = min(250, (floor - top) * .42); own = p["_run"][0]; q = p["secret"]
+                if q.get("at") and "_open" not in own:
+                    try: own["_open"] = cue(q["at"], -.03)
+                    except ScriptError: pass
+                shot["secret"] = {"s": q["show"], "x": 540, "y": round(floor - h / 2 - 40), "size": round(h / 1.35)}; shot["_own"] = own; floor -= h + 90
+            if p.get("strike") is not None:
+                l = p["lines"][p["strike"]]; wd = width(l) * sz[p["strike"]]; ly = y + sum(sz[q] * .98 + gap[q] for q in range(1, p["strike"] + 1))
+                shot["strikes"] = [{"x0": round(540 - wd / 2 - 14), "x1": round(540 + wd / 2 + 14), "y": round(ly - sz[p["strike"]] * .3), "at": cue(re.sub(r"[*^]", "", l.split()[-1]), .26)}]
+            if p.get("stamp"): shot["stamps"] = [{"s": p["stamp"].upper(), "x": 540, "y": round((top + floor) / 2), "size": min(170, 1000 // max(4, len(p["stamp"])) * 1.25), "at": cue(p.get("stamp_at") or re.sub(r"[*^]", "", p["lines"][-1].split()[-1]), .25)}]
             if p.get("art"):
                 a, f, count, asp = art(p["art"]); h = min(floor - top, 900 / asp); cy = top + (floor - top) / 2 + (0 if h > 500 else -20)
                 if p.get("fx") == "stack":
@@ -129,23 +189,33 @@ def compose(item):
                     shot["art"] = [{"src": a, "frame": f, "x": 540 + (-1) ** q * 14, "y": round(floor - h / 2 - q * step), "h": round(h), "rot": (-1) ** q * .02, "at": f"{t0}{q * .22 + .02:+.2f}", "in": "drop", "hit": f"impactplank-medium-00{q % 5}", "pitch": round(.8 + q * .06, 2)} for q in range(5)]
                 else:
                     o = {"src": a, "x": 540, "y": round(cy), "h": round(h), "dy": -8, "dr": .02 * (-1) ** n}
-                    if n and n % 3 != 1: o["in"] = "up"
+                    if n and n % 3 != 1 and not p.get("hold"): o["in"] = "up"
+                    if p.get("hold") or len(p["_run"]) > 1: o["dr"] = .02
                     if p.get("play") and count > 1: o["seq"] = [when(parse(p["lines"][-1])[-1][0]) + "-0.1", .5]
                     elif f: o["frame"] = f
                     shot["art"] = [o]
-                    if bg == "paper":
+                    if bg == "paper" and not p.get("secret"):
                         r = min(390, max(250, h * .5))
-                        shot["shapes"] = [{"type": "disc", "x": 540, "y": round(cy), "r": round(r)}] if n % 2 == 0 else [{"type": "box", "x": 590, "y": round(cy + 20), "w": round(r * 1.75), "h": round(r * 1.75), "dx": 9}]
+                        shot["shapes"] = [{"type": "disc", "x": 540, "y": round(cy), "r": round(r)}] if (n if len(p["_run"]) == 1 else 0) % 2 == 0 else [{"type": "box", "x": 590, "y": round(cy + 20), "w": round(r * 1.75), "h": round(r * 1.75), "dx": 9}]
                     if p.get("fx") == "fountain":
                         shot["art"].insert(0, {"type": "rain", "src": "coin", "up": 1, "x": 540, "y": round(cy - h * .2), "count": 22, "r": 56, "every": .06})
             elif p.get("fx") == "rain":
                 shot["art"] = [{"type": "rain", "src": "coin", "count": max(8, int((1440 - bottom) * 1080 / 33000)), "r": 84, "floor": 1470, "every": .018, "seed": n + 3}]
             big = [(s, l) for s, l in zip(sz, p["lines"]) if figures(l) and all(h for _, h in parse(l))]
             if big:
+                if not p.get("answer"): shot["punch"] = [when(parse(big[0][1])[0][0])]
                 w = parse(big[0][1])[0][0]; shot["hits"].append([when(w), "impactpunch-heavy-001" if bg == "black" else "impactmetal-medium-002", .6, 1])
-                if bg == "black" and p.get("art") and n % 2: shot["ghost"] = {"s": w.strip(".,"), "y": round(min(1200, top + 420)), "size": 430, "a": .1}
+                if bg == "black" and p.get("art") and n % 2 and not p.get("secret") and not p.get("hold") and len(p["_run"]) == 1: shot["ghost"] = {"s": w.strip(".,"), "y": round(min(1200, top + 420)), "size": 430, "a": .1}
             shots.append(shot)
         if len(sc["posters"]) == 0: raise ScriptError("a scene has no poster")
+    for s in shots:  # the cue may come in a later poster of the same run
+        own = s.pop("_bars", None)
+        if own:
+            miss = [v["show"] for v in own["bars"] if v["show"] not in own["_cues"]]
+            if miss: raise ScriptError(f"the voice never reaches the bar {miss[0]}")
+            s["bars"] = [{"s": v["show"], "label": v["label"], "v": float(figures(v["show"])[0].replace(",", "")), "at": own["_cues"][v["show"]]} for v in own["bars"]]
+        own = s.pop("_own", None)
+        if own and own.get("_open"): s["secret"]["at"] = own["_open"]
     shots[-1]["pill"] = {"s": "Tell me in the comments", "x": 540, "y": 1455, "at": shots[-1]["at"].split("-0.1")[0] + "+0.9"}
     for a in shots[-1].get("art", []): a["h"] = round(a["h"] * .88); a["y"] -= 50
     if _font(700).getlength(item["footnote"]) / 200 * 23 > 980: raise ScriptError("the footnote is too long")
