@@ -4,11 +4,15 @@ name: Daily reels
 # Posting needs the repository secrets IG_USER_ID and IG_ACCESS_TOKEN of the money channel. Without them nothing is posted.
 on:
   schedule:  # asks often, because GitHub runs late or skips. daily/due.py holds the four posting times and lets one run through for each
-    - cron: '7,22,37,52 2-5,6-9,12-17 * * *'
+    - cron: '7-59/10 2-17 * * *'
   workflow_dispatch:
     inputs:
       post:
         description: Post it to Instagram (off = only make the video)
+        type: boolean
+        default: false
+      only_if_due:
+        description: Post only if one of the four daily slots is still open (safe to start twice)
         type: boolean
         default: false
   push:  # a change to the reel maker is tested, never posted
@@ -33,10 +37,11 @@ jobs:
         id: go
         run: |
           if [ "$LIVE" = true ] && [ "$HAS_LOGIN" != true ]; then echo "::notice title=Posting is off::Save IG_USER_ID and IG_ACCESS_TOKEN to switch it on."
-          elif [ "$EVENT" = schedule ] && [ "$(gh api "repos/$GITHUB_REPOSITORY/contents/daily/due.py" -H 'Accept: application/vnd.github.raw' > due.py; gh api "repos/$GITHUB_REPOSITORY/contents/daily/posted.json" -H 'Accept: application/vnd.github.raw' > posted.json; python3 due.py)" != yes ]; then echo "No reel is due now."
+          elif { [ "$EVENT" = schedule ] || [ "$ONLY_IF_DUE" = true ]; } && [ "$(gh api "repos/$GITHUB_REPOSITORY/contents/daily/due.py" -H 'Accept: application/vnd.github.raw' > due.py; gh api "repos/$GITHUB_REPOSITORY/contents/daily/posted.json" -H 'Accept: application/vnd.github.raw' > posted.json; python3 due.py)" != yes ]; then echo "No reel is due now."
           else echo "go=yes" >> "$GITHUB_OUTPUT"; fi
         env:
           EVENT: ${{ github.event_name }}
+          ONLY_IF_DUE: ${{ inputs.only_if_due }}
           GH_TOKEN: ${{ github.token }}
       - uses: actions/checkout@v5
         if: steps.go.outputs.go
