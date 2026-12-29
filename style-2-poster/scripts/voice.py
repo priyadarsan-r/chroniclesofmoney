@@ -32,9 +32,17 @@ def trim(a, floor=.006):
     return a[max(0, i[0] - 480): i[-1] + 1200]
 
 
+# words the dictionary lacks, in ARPAbet
+SAY = {"crore": "K R AO R", "crores": "K R AO R Z", "lakh": "L AE K", "lakhs": "L AE K S", "swiggy": "S W IH G IY", "swiggy's": "S W IH G IY Z", "zomato": "Z OW M AA T OW", "amul": "AH M UH L",
+       "udgam": "UH D G AH M", "rupee": "R UW P IY", "rupees": "R UW P IY Z", "blinkit": "B L IH NG K IH T", "zepto": "Z EH P T OW", "paise": "P AY S AH"}
+
+
 def align(a, words):
     pcm = (np.clip(resample_poly(np.pad(a, (4800, 4800)), 2, 3), -1, 1) * 32767).astype("<i2").tobytes()
-    d = Decoder(samprate=16000, loglevel="FATAL", bestpath=False)
+    # a wide search: the normal one loses its way on a lively voice with long pauses
+    d = Decoder(samprate=16000, loglevel="FATAL", bestpath=False, beam=1e-120, wbeam=1e-100, pbeam=1e-120)
+    for w in {w for w in words if w in SAY}:
+        if not d.lookup_word(w): d.add_word(w, SAY[w])
     known = [w for w in words if d.lookup_word(w)]
     if len(known) != len(words):
         print("  words the aligner does not know (timing is estimated):", set(words) - set(known))
@@ -139,7 +147,7 @@ def main():
     n, done = len(reel["beats"]), None
     if (o.engine or "gemini") == "gemini" and os.environ.get("GEMINI_API_KEY", "").strip():
         voice = o.voice or os.environ.get("REEL_VOICE") or reel.get("actor", "Charon")
-        for go in range(2):
+        for go in range(3):
             try:
                 done = act(reel["beats"], voice, reel.get("accent", "en-IN")); print("voice: Gemini,", voice); break
             except (RuntimeError, SystemExit, OSError, KeyError, IndexError, ValueError) as e:
