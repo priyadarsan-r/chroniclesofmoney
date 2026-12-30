@@ -1,0 +1,281 @@
+{
+ "title": "How many of its planes does IndiGo own?",
+ "actor": "Charon",
+ "header": "IndiGo",
+ "footnote": "Fleet: March 2026. 24%: January to March 2017. Sources: IndiGo report, Business Standard",
+ "facts": [
+  {
+   "figure": "441",
+   "source": "https://nsearchives.nseindia.com/corporate/Indigo1_28072026131854_Notice_of_23rd_AGM_and_Annual_Report.pdf",
+   "quote": "IndiGo has a fleet of 441 aircraft through a combination of owned and leased arrangements."
+  },
+  {
+   "figure": "36",
+   "source": "https://nsearchives.nseindia.com/corporate/Indigo1_28072026131854_Notice_of_23rd_AGM_and_Annual_Report.pdf",
+   "quote": "36 Owned*"
+  },
+  {
+   "figure": "24%",
+   "source": "https://www.business-standard.com/article/companies/why-did-indigo-shift-from-sale-and-leaseback-model-117080200610_1.html",
+   "quote": "24 per cent of its total profit of Rs 619 crore came from such transactions."
+  }
+ ],
+ "scenes": [
+  {
+   "say": "IndiGo had [441|four hundred forty one] planes this March. Guess how many it owned.",
+   "mood": "curious",
+   "posters": [
+    {
+     "lines": [
+      "*IndiGo* had *441*",
+      "*planes* this March."
+     ],
+     "art": "plane",
+     "bg": "paper",
+     "secret": {
+      "show": "36",
+      "at": "36"
+     }
+    },
+    {
+     "lines": [
+      "*Guess* how many",
+      "it *owned.*"
+     ],
+     "hold": true
+    }
+   ],
+   "loop": true
+  },
+  {
+   "say": "Four hundred? Two hundred? Keep going down.",
+   "mood": "playful",
+   "posters": [
+    {
+     "lines": [
+      "*Four hundred?*"
+     ],
+     "strike": 0,
+     "hold": true
+    },
+    {
+     "lines": [
+      "*Two hundred?*"
+     ],
+     "strike": 0,
+     "hold": true
+    },
+    {
+     "lines": [
+      "*Keep going down.*"
+     ],
+     "hold": true
+    }
+   ],
+   "loop": true
+  },
+  {
+   "say": "Only [36|thirty six]! Most of the others were rented.",
+   "mood": "shocked",
+   "posters": [
+    {
+     "lines": [
+      "*Only 36!*"
+     ],
+     "hold": true,
+     "answer": true
+    },
+    {
+     "lines": [
+      "Most of the others",
+      "were *rented.*"
+     ],
+     "art": "plane",
+     "bg": "accent"
+    }
+   ],
+   "key": true
+  },
+  {
+   "say": "But IndiGo buys new planes from the factory. So how do they end up rented?",
+   "mood": "secretive",
+   "posters": [
+    {
+     "lines": [
+      "But IndiGo *buys*",
+      "new planes from",
+      "the *factory.*"
+     ],
+     "art": "plane",
+     "bg": "black"
+    },
+    {
+     "lines": [
+      "So how do they",
+      "end up *rented?*"
+     ],
+     "art": "question",
+     "bg": "paper"
+    }
+   ],
+   "loop": true
+  },
+  {
+   "say": "Here is the clever part. It sold many new planes to a leasing company, then rented them back!",
+   "mood": "excited",
+   "posters": [
+    {
+     "lines": [
+      "Here is",
+      "the *clever part.*"
+     ],
+     "art": "lens",
+     "bg": "accent"
+    },
+    {
+     "lines": [
+      "It *sold* many new planes",
+      "to a *leasing company,*"
+     ],
+     "art": "bank",
+     "bg": "black"
+    },
+    {
+     "lines": [
+      "then *rented*",
+      "them *back!*"
+     ],
+     "art": "plane",
+     "bg": "paper"
+    }
+   ],
+   "key": true
+  },
+  {
+   "say": "Why sell your own new plane? You get cash instead of a big loan.",
+   "mood": "curious",
+   "posters": [
+    {
+     "lines": [
+      "*Why* sell your own",
+      "*new plane?*"
+     ],
+     "art": "question",
+     "bg": "accent"
+    },
+    {
+     "lines": [
+      "You get *cash*",
+      "instead of a *big loan.*"
+     ],
+     "art": "note",
+     "bg": "black"
+    }
+   ],
+   "loop": true
+  },
+  {
+   "say": "The sale can make money too. In one quarter years ago, it was [24%|twenty four percent] of IndiGo's profit!",
+   "mood": "shocked",
+   "posters": [
+    {
+     "lines": [
+      "The *sale* can",
+      "make *money* too."
+     ],
+     "art": "stacks",
+     "bg": "paper"
+    },
+    {
+     "lines": [
+      "In one quarter years ago,",
+      "it was",
+      "*24%*",
+      "of *IndiGo's profit!*"
+     ],
+     "bg": "accent",
+     "fx": "rain"
+    }
+   ],
+   "key": true
+  },
+  {
+   "say": "So why does it want to own more planes now?",
+   "mood": "secretive",
+   "posters": [
+    {
+     "lines": [
+      "So why does it want",
+      "to *own more*",
+      "planes *now?*"
+     ],
+     "art": "plane",
+     "bg": "black"
+    }
+   ],
+   "loop": true
+  },
+  {
+   "say": "More control, and less risk. That is the airline's own answer.",
+   "mood": "clear",
+   "posters": [
+    {
+     "lines": [
+      "*More* control,",
+      "and *less* risk."
+     ],
+     "art": "scale",
+     "bg": "paper"
+    },
+    {
+     "lines": [
+      "That is the airline's",
+      "*own answer.*"
+     ],
+     "art": "plane",
+     "bg": "accent"
+    }
+   ]
+  },
+  {
+   "say": "Now think of your home. Rent, or own?",
+   "mood": "warm",
+   "posters": [
+    {
+     "lines": [
+      "Now think of",
+      "*your home.*"
+     ],
+     "art": "house",
+     "bg": "paper"
+    },
+    {
+     "lines": [
+      "*Rent,*",
+      "or *own?*"
+     ],
+     "art": "house",
+     "bg": "black"
+    }
+   ],
+   "gap": 0.9
+  }
+ ],
+ "notes": [
+  {
+   "claim": "Most are rented",
+   "source": "https://nsearchives.nseindia.com/corporate/Indigo1_28072026131854_Notice_of_23rd_AGM_and_Annual_Report.pdf",
+   "quote": "332 Operating lease"
+  },
+  {
+   "claim": "Sell and rent back",
+   "source": "https://www.capitalvia.com/explained/how-indigo-makes-money-explained/",
+   "quote": "the airline buys a new plane from the manufacturer, sells it to a leasing company, then rents it back."
+  },
+  {
+   "claim": "Control and risk",
+   "source": "https://www.capitalvia.com/explained/how-indigo-makes-money-explained/",
+   "quote": "a strategic choice aimed at enhancing asset control, reducing risk"
+  }
+ ]
+}

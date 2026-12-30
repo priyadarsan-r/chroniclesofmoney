@@ -1,0 +1,273 @@
+{
+ "title": "The restaurant bill line you can say no to",
+ "actor": "Kore",
+ "header": "Restaurant bill",
+ "footnote": "CCPA order, 10 November 2026. An appeal is pending. Sources: LiveLaw, CAclubindia",
+ "use_by": "2027-03-31",
+ "facts": [
+  {
+   "figure": "₹3,925",
+   "source": "https://www.livelaw.in/consumer-cases/ccpa-imposes-10000-penalty-on-delhis-gumbad-cafe-for-automatically-levying-10-service-charge-559523",
+   "quote": "a food and beverage subtotal of ₹3,925"
+  },
+  {
+   "figure": "₹392.50",
+   "source": "https://www.livelaw.in/consumer-cases/ccpa-imposes-10000-penalty-on-delhis-gumbad-cafe-for-automatically-levying-10-service-charge-559523",
+   "quote": "The disputed charge amounted to ₹392.50 on a bill"
+  },
+  {
+   "figure": "10%",
+   "source": "https://www.livelaw.in/consumer-cases/ccpa-imposes-10000-penalty-on-delhis-gumbad-cafe-for-automatically-levying-10-service-charge-559523",
+   "quote": "automatically levying a 10% service charge on customers' bills without obtaining their consent"
+  },
+  {
+   "figure": "₹10,000",
+   "source": "https://www.livelaw.in/consumer-cases/ccpa-imposes-10000-penalty-on-delhis-gumbad-cafe-for-automatically-levying-10-service-charge-559523",
+   "quote": "imposed a penalty of ₹10,000"
+  }
+ ],
+ "scenes": [
+  {
+   "say": "The food cost [₹3,925|three thousand, nine hundred twenty five]. Then the café added [₹392.50|three hundred ninety two rupees fifty] more!",
+   "mood": "annoyed",
+   "posters": [
+    {
+     "lines": [
+      "The *food* cost",
+      "*₹3,925.*"
+     ],
+     "bars": [
+      {
+       "label": "Extra line",
+       "show": "₹392.50",
+       "at": "₹392.50"
+      },
+      {
+       "label": "Food",
+       "show": "₹3,925",
+       "at": "₹3,925"
+      }
+     ],
+     "bg": "paper"
+    },
+    {
+     "lines": [
+      "Then the *café* added",
+      "*₹392.50* more!"
+     ],
+     "hold": true
+    }
+   ]
+  },
+  {
+   "say": "One customer complained. Guess what that line cost the café.",
+   "mood": "secretive",
+   "posters": [
+    {
+     "lines": [
+      "One customer",
+      "*complained.*"
+     ],
+     "art": "stamp",
+     "bg": "accent"
+    },
+    {
+     "lines": [
+      "*Guess* what that line",
+      "cost the *café.*"
+     ],
+     "art": "store",
+     "bg": "black",
+     "secret": {
+      "show": "₹10,000",
+      "at": "₹10,000"
+     }
+    }
+   ],
+   "loop": true
+  },
+  {
+   "say": "The café got a penalty of [₹10,000|ten thousand rupees]!",
+   "mood": "shocked",
+   "posters": [
+    {
+     "lines": [
+      "The café got",
+      "a *penalty* of"
+     ],
+     "hold": true
+    },
+    {
+     "lines": [
+      "*₹10,000!*"
+     ],
+     "hold": true,
+     "answer": true
+    }
+   ],
+   "key": true
+  },
+  {
+   "say": "So what was that line? [GST|G S T]? No. A tip? No.",
+   "mood": "playful",
+   "posters": [
+    {
+     "lines": [
+      "So *what* was",
+      "that *line?*"
+     ],
+     "art": "lens",
+     "bg": "paper"
+    },
+    {
+     "lines": [
+      "*GST?* No."
+     ],
+     "art": "question",
+     "bg": "accent",
+     "strike": 0
+    },
+    {
+     "lines": [
+      "A *tip?* No."
+     ],
+     "strike": 0,
+     "hold": true
+    }
+   ],
+   "loop": true
+  },
+  {
+   "say": "It was a [10%|ten percent] service charge. Added without asking!",
+   "mood": "annoyed",
+   "posters": [
+    {
+     "lines": [
+      "It was a",
+      "*10%*",
+      "*service charge.*"
+     ],
+     "art": "note",
+     "bg": "black"
+    },
+    {
+     "lines": [
+      "Added *without asking!*"
+     ],
+     "art": "stamp",
+     "bg": "paper"
+    }
+   ],
+   "key": true
+  },
+  {
+   "say": "So is a service charge banned? Not quite.",
+   "mood": "curious",
+   "posters": [
+    {
+     "lines": [
+      "So is a service charge",
+      "*banned?*"
+     ],
+     "art": "question",
+     "bg": "accent"
+    },
+    {
+     "lines": [
+      "*Not quite.*"
+     ],
+     "hold": true
+    }
+   ],
+   "loop": true
+  },
+  {
+   "say": "A restaurant can ask. But it cannot add it by default. Paying it is your choice.",
+   "mood": "clear",
+   "posters": [
+    {
+     "lines": [
+      "A restaurant *can ask.*"
+     ],
+     "art": "store",
+     "bg": "paper"
+    },
+    {
+     "lines": [
+      "But it *cannot* add it",
+      "by *default.*"
+     ],
+     "art": "store",
+     "bg": "black"
+    },
+    {
+     "lines": [
+      "Paying it is",
+      "*your choice.*"
+     ],
+     "art": "note",
+     "bg": "accent"
+    }
+   ],
+   "key": true
+  },
+  {
+   "say": "Restaurants are fighting this in court. For now, the rule stands.",
+   "mood": "serious",
+   "posters": [
+    {
+     "lines": [
+      "Restaurants are *fighting*",
+      "this in *court.*"
+     ],
+     "art": "scale",
+     "bg": "paper"
+    },
+    {
+     "lines": [
+      "For now,",
+      "the *rule stands.*"
+     ],
+     "art": "stamp",
+     "bg": "black"
+    }
+   ],
+   "loop": true
+  },
+  {
+   "say": "So read the bill before you pay. Will you keep that line, or remove it?",
+   "mood": "playful",
+   "posters": [
+    {
+     "lines": [
+      "So *read* the bill",
+      "*before* you pay."
+     ],
+     "art": "lens",
+     "bg": "accent"
+    },
+    {
+     "lines": [
+      "Will you *keep* that line,",
+      "or *remove* it?"
+     ],
+     "art": "question",
+     "bg": "paper"
+    }
+   ],
+   "gap": 0.9
+  }
+ ],
+ "notes": [
+  {
+   "claim": "Not by default",
+   "source": "https://www.caclubindia.com/news/mandatory-service-charge-by-restaurants-illegal-ccpa-takes-action-against-27-establishments-26047.asp",
+   "quote": "No hotel or restaurant shall add service charge automatically or by default in the food bill."
+  },
+  {
+   "claim": "Appeal pending, no stay",
+   "source": "https://www.livelaw.in/amp/high-court/delhi-high-court/delhi-high-court-admits-restaurants-appeals-against-ban-on-mandatory-service-charge-grants-no-interim-relief-559090",
+   "quote": "We haven't granted interim prayer."
+  }
+ ]
+}

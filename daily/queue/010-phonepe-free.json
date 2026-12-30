@@ -1,0 +1,258 @@
+{
+ "title": "You pay PhonePe nothing. So who does?",
+ "actor": "Charon",
+ "header": "PhonePe",
+ "footnote": "Year to March 2026. Devices: September 2025. Sources: Entrackr, Inc42, Startuppedia",
+ "facts": [
+  {
+   "figure": "₹7,920 crore",
+   "source": "https://entrackr.com/fintrackr/decoding-phonepe-fy26-the-rs-364-cr-loss-behind-the-rs-2792-cr-headline-12199210",
+   "quote": "The company reported operating revenue of Rs 7,920 crore in FY26."
+  },
+  {
+   "figure": "92 lakh",
+   "source": "https://inc42.com/features/how-phonepe-makes-money-upi-loans-merchants-more/",
+   "quote": "over 92 Lakh net deployed payment devices across its merchant network"
+  },
+  {
+   "figure": "₹2,792 crore",
+   "source": "https://entrackr.com/fintrackr/decoding-phonepe-fy26-the-rs-364-cr-loss-behind-the-rs-2792-cr-headline-12199210",
+   "quote": "PhonePe reported a net loss of Rs 2,792 crore in FY26"
+  },
+  {
+   "figure": "₹201 crore",
+   "source": "https://startuppedia.in/trending/phonepe-posts-net-profit-of-rs-201-cr-plans-rs-567-cr-flipkart-finance-acquisition-12896094",
+   "quote": "reported its first net profit of Rs 201.2 crore for the first half of FY27"
+  }
+ ],
+ "scenes": [
+  {
+   "say": "Sending money on PhonePe is free. Yet it earned [₹7,920|seven thousand, nine hundred twenty] crore in a year!",
+   "mood": "shocked",
+   "posters": [
+    {
+     "lines": [
+      "Sending money on",
+      "*PhonePe* is *free.*"
+     ],
+     "art": "pay",
+     "bg": "paper"
+    },
+    {
+     "lines": [
+      "Yet it earned",
+      "*₹7,920*",
+      "*crore* in a year!"
+     ],
+     "art": "stacks",
+     "bg": "accent"
+    }
+   ]
+  },
+  {
+   "say": "So who is paying? Follow three clues.",
+   "mood": "secretive",
+   "posters": [
+    {
+     "lines": [
+      "So *who*",
+      "is *paying?*"
+     ],
+     "art": "question",
+     "bg": "black"
+    },
+    {
+     "lines": [
+      "Follow",
+      "*three clues.*"
+     ],
+     "art": "lens",
+     "bg": "paper"
+    }
+   ],
+   "loop": true
+  },
+  {
+   "say": "Clue one. The little box in shops that shouts when you pay. Shops can pay a fee to use it.",
+   "mood": "playful",
+   "posters": [
+    {
+     "lines": [
+      "Clue one.",
+      "The *little box*"
+     ],
+     "art": "store",
+     "bg": "accent"
+    },
+    {
+     "lines": [
+      "in shops that *shouts*",
+      "when you *pay.*"
+     ],
+     "art": "store",
+     "bg": "paper"
+    },
+    {
+     "lines": [
+      "Shops can pay",
+      "a *fee* to use it."
+     ],
+     "art": "note",
+     "bg": "black"
+    }
+   ],
+   "key": true,
+   "loop": true
+  },
+  {
+   "say": "PhonePe has over [92|ninety two] lakh payment devices out there!",
+   "mood": "excited",
+   "posters": [
+    {
+     "lines": [
+      "PhonePe has over",
+      "*92 lakh*",
+      "*payment devices* out there!"
+     ],
+     "bg": "accent",
+     "fx": "rain"
+    }
+   ]
+  },
+  {
+   "say": "Clue two could be you. Pay a bill in the app, and it can earn a small fee.",
+   "mood": "secretive",
+   "posters": [
+    {
+     "lines": [
+      "Clue two",
+      "could be *you.*"
+     ],
+     "art": "question",
+     "bg": "paper"
+    },
+    {
+     "lines": [
+      "Pay a *bill* in the app,",
+      "and it can earn",
+      "a *small fee.*"
+     ],
+     "art": "pay",
+     "bg": "black"
+    }
+   ],
+   "key": true,
+   "loop": true
+  },
+  {
+   "say": "Clue three is loans. It finds the borrower, and the lender pays it a commission.",
+   "mood": "clear",
+   "posters": [
+    {
+     "lines": [
+      "Clue three",
+      "is *loans.*"
+     ],
+     "art": "bank",
+     "bg": "accent"
+    },
+    {
+     "lines": [
+      "It finds the *borrower,*",
+      "and the lender pays it",
+      "a *commission.*"
+     ],
+     "art": "note",
+     "bg": "paper"
+    }
+   ],
+   "key": true
+  },
+  {
+   "say": "So it must have made a big profit that year, right?",
+   "mood": "curious",
+   "posters": [
+    {
+     "lines": [
+      "So it must have made",
+      "a *big profit*",
+      "that year, right?"
+     ],
+     "art": "piggy",
+     "bg": "black",
+     "secret": {
+      "show": "₹2,792 crore",
+      "at": "₹2,792"
+     }
+    }
+   ],
+   "loop": true
+  },
+  {
+   "say": "No. PhonePe lost [₹2,792|two thousand, seven hundred ninety two] crore!",
+   "mood": "shocked",
+   "posters": [
+    {
+     "lines": [
+      "*No.* PhonePe *lost*"
+     ],
+     "hold": true
+    },
+    {
+     "lines": [
+      "*₹2,792 crore!*"
+     ],
+     "hold": true,
+     "answer": true
+    }
+   ],
+   "key": true
+  },
+  {
+   "say": "Its first profit came only in the next six months. [₹201|Two hundred one] crore.",
+   "mood": "serious",
+   "posters": [
+    {
+     "lines": [
+      "Its *first profit*",
+      "came only in the",
+      "next *six months.*"
+     ],
+     "art": "scale",
+     "bg": "paper"
+    },
+    {
+     "lines": [
+      "*₹201*",
+      "*crore.*"
+     ],
+     "art": "stacks",
+     "bg": "accent"
+    }
+   ]
+  },
+  {
+   "say": "So which one are you? Only free payments, or bills too?",
+   "mood": "playful",
+   "posters": [
+    {
+     "lines": [
+      "So *which one*",
+      "are *you?*"
+     ],
+     "art": "question",
+     "bg": "black"
+    },
+    {
+     "lines": [
+      "Only *free* payments,",
+      "or *bills* too?"
+     ],
+     "art": "pay",
+     "bg": "paper"
+    }
+   ],
+   "gap": 0.9
+  }
+ ]
+}
