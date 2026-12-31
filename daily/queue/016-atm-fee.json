@@ -1,0 +1,296 @@
+{
+ "title": "Why your own money can cost ₹23 to take out",
+ "actor": "Kore",
+ "header": "ATM fee",
+ "footnote": "Highest fee allowed, November 2026. Sources: Oneindia, Business Standard, ClearTax",
+ "facts": [
+  {
+   "figure": "₹23",
+   "source": "https://www.oneindia.com/india/atm-users-alert-5-free-transactions-then-extra-charges-what-rbis-new-rules-mean-for-you-8273507.html",
+   "quote": "The maximum charge remains Rs 23 per transaction, excluding applicable taxes."
+  },
+  {
+   "figure": "₹19",
+   "source": "https://www.business-standard.com/amp/finance/news/atm-interchange-fee-hiked-to-rs-19-new-rate-effective-from-may-1-125032501317_1.html",
+   "quote": "have approved an increase in the ATM interchange fee for cash withdrawals from Rs 17 to Rs 19, with effect from May 1, 2025."
+  },
+  {
+   "figure": "₹27.14",
+   "calc": "23*1.18"
+  },
+  {
+   "figure": "₹109",
+   "calc": "23*1.18*4"
+  }
+ ],
+ "scenes": [
+  {
+   "say": "Taking out your own money can cost you [₹23|twenty three rupees]!",
+   "mood": "annoyed",
+   "posters": [
+    {
+     "lines": [
+      "Taking out your",
+      "*own money*"
+     ],
+     "art": "atm",
+     "bg": "paper"
+    },
+    {
+     "lines": [
+      "can *cost* you",
+      "*₹23!*"
+     ],
+     "hold": true
+    }
+   ]
+  },
+  {
+   "say": "But not every time. So when does the fee start?",
+   "mood": "curious",
+   "posters": [
+    {
+     "lines": [
+      "But *not*",
+      "*every time.*"
+     ],
+     "art": "note",
+     "bg": "accent"
+    },
+    {
+     "lines": [
+      "So *when* does",
+      "the *fee* start?"
+     ],
+     "art": "question",
+     "bg": "black"
+    }
+   ],
+   "loop": true
+  },
+  {
+   "say": "Your own bank gives five free transactions a month. Other banks give three in metro cities, and five elsewhere.",
+   "mood": "clear",
+   "posters": [
+    {
+     "lines": [
+      "Your *own bank* gives",
+      "*five free* transactions",
+      "a month."
+     ],
+     "art": "bank",
+     "bg": "paper"
+    },
+    {
+     "lines": [
+      "Other banks give",
+      "*three* in metro cities,",
+      "and *five* elsewhere."
+     ],
+     "art": "atm",
+     "bg": "black"
+    }
+   ],
+   "key": true
+  },
+  {
+   "say": "Easy, right? But one small tap can use up a free one.",
+   "mood": "secretive",
+   "posters": [
+    {
+     "lines": [
+      "*Easy,*",
+      "right?"
+     ],
+     "art": "note",
+     "bg": "paper"
+    },
+    {
+     "lines": [
+      "But *one small tap*",
+      "can use up",
+      "a *free one.*"
+     ],
+     "art": "plastic",
+     "bg": "accent"
+    }
+   ],
+   "loop": true
+  },
+  {
+   "say": "Checking your balance! At the machine, that counts too.",
+   "mood": "shocked",
+   "posters": [
+    {
+     "lines": [
+      "*Checking*",
+      "your *balance!*"
+     ],
+     "art": "lens",
+     "bg": "paper"
+    },
+    {
+     "lines": [
+      "At the *machine,*",
+      "that *counts* too."
+     ],
+     "art": "atm",
+     "bg": "black"
+    }
+   ],
+   "key": true
+  },
+  {
+   "say": "Now, why is there a fee at all? Follow the cash to another bank's machine.",
+   "mood": "curious",
+   "posters": [
+    {
+     "lines": [
+      "Now, *why* is there",
+      "a fee *at all?*"
+     ],
+     "art": "question",
+     "bg": "paper"
+    },
+    {
+     "lines": [
+      "Follow the cash to",
+      "*another bank's* machine."
+     ],
+     "art": "atm",
+     "secret": {
+      "show": "₹19",
+      "at": "₹19"
+     },
+     "bg": "black"
+    }
+   ],
+   "loop": true
+  },
+  {
+   "say": "Each time you withdraw there, your bank pays that bank [₹19|nineteen rupees]!",
+   "mood": "surprised",
+   "posters": [
+    {
+     "lines": [
+      "Each time you",
+      "withdraw *there,*"
+     ],
+     "hold": true
+    },
+    {
+     "lines": [
+      "your bank *pays*",
+      "that bank *₹19!*"
+     ],
+     "answer": true,
+     "hold": true
+    }
+   ],
+   "key": true
+  },
+  {
+   "say": "And your [₹23|twenty three] is not the final bill. Add [GST|G S T], and it is [₹27.14|twenty seven rupees fourteen]!",
+   "mood": "annoyed",
+   "posters": [
+    {
+     "lines": [
+      "And your *₹23*",
+      "is *not* the final bill."
+     ],
+     "bars": [
+      {
+       "label": "The fee",
+       "show": "₹23",
+       "at": "₹23"
+      },
+      {
+       "label": "With GST",
+       "show": "₹27.14",
+       "at": "₹27.14"
+      }
+     ],
+     "bg": "paper"
+    },
+    {
+     "lines": [
+      "Add *GST,* and it is",
+      "*₹27.14!*"
+     ],
+     "hold": true
+    }
+   ],
+   "loop": true
+  },
+  {
+   "say": "Four extra withdrawals in a month? About [₹109|one hundred nine rupees], gone.",
+   "mood": "serious",
+   "posters": [
+    {
+     "lines": [
+      "*Four extra* withdrawals",
+      "in a month?"
+     ],
+     "art": "atm",
+     "bg": "black"
+    },
+    {
+     "lines": [
+      "About",
+      "*₹109,*",
+      "*gone.*"
+     ],
+     "art": "stacks",
+     "bg": "accent"
+    }
+   ]
+  },
+  {
+   "say": "So check your balance on your phone. Do you count your free ones? Yes, or no?",
+   "mood": "warm",
+   "posters": [
+    {
+     "lines": [
+      "So check your *balance*",
+      "on your *phone.*"
+     ],
+     "art": "pay",
+     "bg": "paper"
+    },
+    {
+     "lines": [
+      "Do you *count*",
+      "your free ones?"
+     ],
+     "art": "atm",
+     "bg": "black"
+    },
+    {
+     "lines": [
+      "*Yes,* or *no?*"
+     ],
+     "art": "question",
+     "bg": "accent"
+    }
+   ],
+   "gap": 0.9
+  }
+ ],
+ "notes": [
+  {
+   "claim": "Free limits",
+   "source": "https://www.oneindia.com/india/atm-users-alert-5-free-transactions-then-extra-charges-what-rbis-new-rules-mean-for-you-8273507.html",
+   "quote": "Five free transactions every month, including financial and non-financial transactions."
+  },
+  {
+   "claim": "Other banks",
+   "source": "https://cleartax.in/s/atm-withdrawal-charges",
+   "quote": "Metro: 3 free transactions at other-bank ATMs in metro cities. Non-Metro: 5 free transactions at other-bank ATMs in non-metro cities."
+  },
+  {
+   "claim": "One bank pays another",
+   "source": "https://www.angelone.in/news/market-updates/atm-cash-withdrawal-charges-to-rise-from-may-1-check-new-fees",
+   "quote": "This fee is the amount one bank pays another for allowing its cardholders to use their ATM services."
+  }
+ ]
+}

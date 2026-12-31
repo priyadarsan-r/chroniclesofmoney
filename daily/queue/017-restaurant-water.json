@@ -1,0 +1,297 @@
+{
+ "title": "Can a restaurant charge ₹100 for a ₹20 water bottle?",
+ "actor": "Kore",
+ "header": "Water bottle",
+ "footnote": "Sources: Bar and Bench, The News Minute, LiveLaw, Business Standard",
+ "facts": [
+  {
+   "figure": "₹20",
+   "source": "https://www.barandbench.com/amp/story/news/litigation/service-charge-on-top-of-100-rupee-water-bottle-delhi-high-court-miffed",
+   "quote": "When you are charging ₹100 for a ₹20 water bottle, why should the customer also pay a service charge?"
+  },
+  {
+   "figure": "₹100",
+   "source": "https://www.barandbench.com/amp/story/news/litigation/service-charge-on-top-of-100-rupee-water-bottle-delhi-high-court-miffed",
+   "quote": "When you are charging ₹100 for a ₹20 water bottle, why should the customer also pay a service charge?"
+  },
+  {
+   "figure": "₹80",
+   "source": "https://www.business-standard.com/india-news/delhi-high-court-restaurant-service-charges-mrp-pricing-consumer-rights-125082300399_1.html",
+   "quote": "And for the service you're charging, what's that ₹80 for?"
+  },
+  {
+   "figure": "₹55",
+   "source": "https://www.livelaw.in/amp/consumer-cases/restaurants-cannot-charge-above-mrp-for-packaged-water-chandigarh-state-commission-514306",
+   "quote": "charged Rs.55/- for a sealed Aquafina water bottle even thought the MRP printed on the bottle was Rs.20/-."
+  },
+  {
+   "figure": "₹3,000",
+   "source": "https://www.livelaw.in/amp/consumer-cases/restaurants-cannot-charge-above-mrp-for-packaged-water-chandigarh-state-commission-514306",
+   "quote": "Rs.3000/- compensation to the Complainant."
+  }
+ ],
+ "scenes": [
+  {
+   "say": "The bottle says [₹20|twenty rupees]. The restaurant menu says [₹100|one hundred]!",
+   "mood": "annoyed",
+   "posters": [
+    {
+     "lines": [
+      "The *bottle* says",
+      "*₹20.*"
+     ],
+     "bars": [
+      {
+       "label": "On the bottle",
+       "show": "₹20",
+       "at": "₹20"
+      },
+      {
+       "label": "On the menu",
+       "show": "₹100",
+       "at": "₹100"
+      }
+     ],
+     "bg": "paper"
+    },
+    {
+     "lines": [
+      "The *restaurant menu*",
+      "says *₹100!*"
+     ],
+     "hold": true
+    }
+   ]
+  },
+  {
+   "say": "Can they really do that? Guess. Yes, or no?",
+   "mood": "secretive",
+   "posters": [
+    {
+     "lines": [
+      "Can they *really*",
+      "do that?"
+     ],
+     "art": "bottle",
+     "bg": "accent"
+    },
+    {
+     "lines": [
+      "*Guess.*",
+      "*Yes,* or *no?*"
+     ],
+     "art": "question",
+     "bg": "black"
+    }
+   ],
+   "loop": true
+  },
+  {
+   "say": "The Supreme Court said yes!",
+   "mood": "shocked",
+   "posters": [
+    {
+     "lines": [
+      "The *Supreme Court*",
+      "said *yes!*"
+     ],
+     "art": "scale",
+     "bg": "paper"
+    }
+   ],
+   "key": true
+  },
+  {
+   "say": "But a shop cannot cross the [MRP|M R P]. So why can a restaurant?",
+   "mood": "curious",
+   "posters": [
+    {
+     "lines": [
+      "But a *shop* cannot",
+      "cross the *MRP.*"
+     ],
+     "art": "store",
+     "bg": "black"
+    },
+    {
+     "lines": [
+      "So *why* can",
+      "a *restaurant?*"
+     ],
+     "art": "question",
+     "bg": "accent"
+    }
+   ],
+   "loop": true
+  },
+  {
+   "say": "The court said it is not a simple sale. Nobody goes to a hotel just to buy a water bottle.",
+   "mood": "clear",
+   "posters": [
+    {
+     "lines": [
+      "The court said it is",
+      "*not* a *simple sale.*"
+     ],
+     "art": "stamp",
+     "bg": "paper"
+    },
+    {
+     "lines": [
+      "Nobody goes to a *hotel*",
+      "just to buy",
+      "a *water bottle.*"
+     ],
+     "art": "bottle",
+     "bg": "black"
+    }
+   ],
+   "key": true
+  },
+  {
+   "say": "Case closed? Not quite! In Chandigarh, one place charged [₹55|fifty five rupees], and a customer complained.",
+   "mood": "playful",
+   "posters": [
+    {
+     "lines": [
+      "*Case closed?*",
+      "*Not quite!*"
+     ],
+     "art": "lens",
+     "bg": "accent"
+    },
+    {
+     "lines": [
+      "In Chandigarh, one place",
+      "charged *₹55,*"
+     ],
+     "art": "bottle",
+     "secret": {
+      "show": "₹3,000",
+      "at": "₹3,000"
+     },
+     "bg": "black"
+    },
+    {
+     "lines": [
+      "and a customer",
+      "*complained.*"
+     ],
+     "hold": true
+    }
+   ],
+   "loop": true
+  },
+  {
+   "say": "A consumer commission made the restaurant refund the extra, and pay [₹3,000|three thousand rupees]!",
+   "mood": "surprised",
+   "posters": [
+    {
+     "lines": [
+      "A consumer commission",
+      "made the restaurant",
+      "*refund* the extra,"
+     ],
+     "hold": true
+    },
+    {
+     "lines": [
+      "and pay",
+      "*₹3,000!*"
+     ],
+     "answer": true,
+     "hold": true
+    }
+   ],
+   "key": true
+  },
+  {
+   "say": "And Delhi judges asked a sharp question. What is that extra [₹80|eighty rupees] for?",
+   "mood": "curious",
+   "posters": [
+    {
+     "lines": [
+      "And *Delhi judges* asked",
+      "a *sharp question.*"
+     ],
+     "art": "scale",
+     "bg": "paper"
+    },
+    {
+     "lines": [
+      "What is that",
+      "extra *₹80* for?"
+     ],
+     "art": "stacks",
+     "bg": "accent"
+    }
+   ],
+   "loop": true,
+   "key": true
+  },
+  {
+   "say": "So the top court allows it, but people still fight it. Read the menu before you open the bottle.",
+   "mood": "serious",
+   "posters": [
+    {
+     "lines": [
+      "So the *top court*",
+      "*allows* it,"
+     ],
+     "art": "stamp",
+     "bg": "black"
+    },
+    {
+     "lines": [
+      "but people",
+      "still *fight* it."
+     ],
+     "art": "scale",
+     "bg": "paper"
+    },
+    {
+     "lines": [
+      "*Read* the menu before",
+      "you open the bottle."
+     ],
+     "art": "bottle",
+     "bg": "black"
+    }
+   ]
+  },
+  {
+   "say": "Now you decide. Is [₹100|one hundred] for water fair? Yes, or no?",
+   "mood": "playful",
+   "posters": [
+    {
+     "lines": [
+      "Now *you decide.*",
+      "Is *₹100* for water *fair?*"
+     ],
+     "art": "bottle",
+     "bg": "accent"
+    },
+    {
+     "lines": [
+      "*Yes,* or *no?*"
+     ],
+     "art": "question",
+     "bg": "paper"
+    }
+   ],
+   "gap": 0.9
+  }
+ ],
+ "notes": [
+  {
+   "claim": "Supreme Court, 2017",
+   "source": "https://www.thenewsminute.com/news/bottled-drinking-water-hotels-can-be-sold-above-mrp-rules-supreme-court-73070",
+   "quote": "It is not a case of simple sale. Nobody goes to a hotel to buy or take away a bottle of mineral water."
+  },
+  {
+   "claim": "MRP is a ceiling in shops",
+   "source": "https://www.livelaw.in/amp/consumer-cases/restaurants-cannot-charge-above-mrp-for-packaged-water-chandigarh-state-commission-514306",
+   "quote": "MRP is the highest price at which any packed commodity can be sold and it is inclusive of all taxes."
+  }
+ ]
+}

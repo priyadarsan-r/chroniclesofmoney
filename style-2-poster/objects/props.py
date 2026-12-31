@@ -293,6 +293,30 @@ def p_train(u):
     for s in(-.72,.72):o.append(box(.09,.09,7.6,m,.01,loc=(s,-.06,-1.7)))
     for i in range(13):o.append(box(2.1,.08,.24,mat(.25,.8),.01,loc=(0,-.15,1.8-i*.58)))
     return (.95,.42,1)
+def p_cylinder(u):
+    a=mat(.5,.4,0,.06,5,rgb=A,coat=.4);k=mat(.3,.35,1);b=mat(.7,.3,1)
+    lathe([(.001,.18),(.7,.2),(.98,.38),(1.08,.68),(1.08,1.12),(1.095,1.13),(1.095,1.19),(1.08,1.2),(1.08,1.72),(.98,2.02),(.7,2.26),(.34,2.36),(.001,2.38)],a)
+    lathe([(.8,0),(.84,0),(.84,.36),(.8,.36)],k);lathe([(.2,2.34),(.2,2.5),(.14,2.52),(.14,2.72),(.001,2.74)],b)
+    torus(.64,.05,k,loc=(0,2.92,0))
+    for i in range(4):q=math.pi*(i/2+.25);x,z=.64*math.cos(q),.64*math.sin(q);rod((x,2.2,z),(x,2.92,z),.06,k)
+    for i,ch in enumerate('LPG'):
+        q=(i-1)*.44;text(ch,.62,.006,mat(.95,.6),loc=(1.095*math.sin(q),1.5,1.095*math.cos(q)),rot=(0,math.degrees(q),0),bev=0)
+    return (.0,.3,1)
+def p_cola(u):
+    d=mat(.03,.1,coat=1);c=mat(.5,.4,rgb=A);l=mat(.92,.5)
+    lathe([(.4,0),(.5,.05),(.52,.2),(.52,.9),(.49,1.0),(.49,1.75),(.52,1.85),(.5,2.1),(.36,2.45),(.21,2.75),(.18,2.9),(.18,3.05)],d);lathe([(.505,1.02),(.505,1.72)],l);lathe([(.235,3.0),(.235,3.24),(.2,3.28)],c,mod=lambda i,j:1-.03*(j%4<2) if i<2 else 1)
+    for i,ch in enumerate('COLA'):
+        q=(i-1.5)*.46;text(ch,.36,.004,mat(.03,.6),loc=(.51*math.sin(q),1.37,.51*math.cos(q)),rot=(0,math.degrees(q),0),bev=0)
+    return (0,.12,1)
+def p_atm(u):
+    w=mat(.8,.4,0,.06,4);k=mat(.04,.2,coat=1);a=mat(.5,.5,rgb=A);m=mat(.55,.3,1);n=mat(.92,.6)
+    box(1.9,3.6,1.2,w,.06,loc=(0,1.8,0));box(1.92,.5,1.24,a,.04,loc=(0,3.42,.02));text('ATM',.42,.01,n,loc=(0,3.42,.65),bev=0)
+    box(1.4,.95,.04,k,.03,loc=(0,2.58,.61));text('₹',.7,.004,n,loc=(0,2.58,.637),bev=0)
+    box(1.6,.1,.5,m,.03,loc=(0,1.9,.8))
+    for i in range(3):
+        for j in range(3):box(.13,.04,.09,k,.01,loc=(-.5+i*.18,1.965,.68+j*.13))
+    box(.5,.05,.06,k,.01,loc=(.45,1.965,.75));box(1.2,.12,.05,k,.02,loc=(0,1.4,.61));box(.95,.02,.55,n,.004,loc=(0,1.4,.84),rot=(8,0,0));box(1.96,.14,1.26,m,.02,loc=(0,.07,0))
+    return (-.45,.25,1)
 def render(name,u,out,ref=None):
     fresh();d=Vector(globals()['p_'+name](u)).normalized();S.render.engine='CYCLES';cy=S.cycles;cy.samples=SPP;cy.use_denoising=True;cy.denoiser='OPENIMAGEDENOISE';cy.max_bounces=6;S.render.film_transparent=True;cy.film_transparent_glass=True;S.render.threads_mode='FIXED';S.render.threads=int(os.environ.get('T','4'));S.view_settings.view_transform='AgX';S.view_settings.look='AgX - High Contrast'
     w=bpy.data.worlds.new('w');S.world=w;w.use_nodes=True;w.node_tree.nodes['Background'].inputs[0].default_value=(.5,.5,.5,1);w.node_tree.nodes['Background'].inputs[1].default_value=.75

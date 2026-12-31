@@ -1,0 +1,299 @@
+{
+ "title": "The forgotten cola that came back",
+ "actor": "Charon",
+ "header": "Campa",
+ "footnote": "Gross sales, year to March 2026. Sources: Indian Television, Business Today, Open",
+ "facts": [
+  {
+   "figure": "₹22 crore",
+   "source": "https://indiantelevision.com/mam/campa-crosses-rs-4700-crore-sales-as-reliance-scales-fmcg-push/",
+   "quote": "acquired Campa Cola from the Pure Drinks Group in 2022 for an estimated Rs 22 crore"
+  },
+  {
+   "figure": "₹4,700 crore",
+   "source": "https://indiantelevision.com/mam/campa-crosses-rs-4700-crore-sales-as-reliance-scales-fmcg-push/",
+   "quote": "recording gross sales of more than Rs 4,700 crore ($496 million) in FY26"
+  },
+  {
+   "figure": "₹10",
+   "source": "https://www.businesstoday.in/india/story/mukesh-ambanis-rs10-power-play-from-campa-cola-to-ice-cream-why-reliance-is-betting-big-on-indias-middle-class-552812-2026-09-02",
+   "quote": "it entered a market dominated by Coca-Cola and PepsiCo with a ₹10 price point for a 200 ml bottle."
+  },
+  {
+   "figure": "200 ml",
+   "source": "https://www.businesstoday.in/india/story/mukesh-ambanis-rs10-power-play-from-campa-cola-to-ice-cream-why-reliance-is-betting-big-on-indias-middle-class-552812-2026-09-02",
+   "quote": "it entered a market dominated by Coca-Cola and PepsiCo with a ₹10 price point for a 200 ml bottle."
+  }
+ ],
+ "scenes": [
+  {
+   "say": "An old cola brand was sold for about [₹22|twenty two] crore. Guess what it sells in a year now.",
+   "mood": "secretive",
+   "posters": [
+    {
+     "lines": [
+      "An *old cola* brand",
+      "was sold for about",
+      "*₹22 crore.*"
+     ],
+     "bars": [
+      {
+       "label": "Brand's price",
+       "show": "₹22 crore",
+       "at": "₹22 crore"
+      },
+      {
+       "label": "Sales in a year",
+       "show": "₹4,700 crore",
+       "at": "₹4,700 crore"
+      }
+     ],
+     "bg": "paper"
+    },
+    {
+     "lines": [
+      "*Guess* what it sells",
+      "in a *year* now."
+     ],
+     "hold": true
+    }
+   ],
+   "loop": true
+  },
+  {
+   "say": "A hundred crore? A thousand? Keep going.",
+   "mood": "playful",
+   "posters": [
+    {
+     "lines": [
+      "A *hundred crore?*"
+     ],
+     "strike": 0,
+     "hold": true
+    },
+    {
+     "lines": [
+      "A *thousand?*"
+     ],
+     "strike": 0,
+     "hold": true
+    },
+    {
+     "lines": [
+      "*Keep going.*"
+     ],
+     "hold": true
+    }
+   ],
+   "loop": true
+  },
+  {
+   "say": "Over [₹4,700|four thousand, seven hundred] crore! The brand is Campa.",
+   "mood": "shocked",
+   "posters": [
+    {
+     "lines": [
+      "*Over*",
+      "*₹4,700 crore!*"
+     ],
+     "hold": true
+    },
+    {
+     "lines": [
+      "The brand is",
+      "*Campa.*"
+     ],
+     "art": "cola",
+     "bg": "accent"
+    }
+   ],
+   "key": true
+  },
+  {
+   "say": "But why did it disappear at all? Go back to the seventies.",
+   "mood": "curious",
+   "posters": [
+    {
+     "lines": [
+      "But *why* did it",
+      "*disappear* at all?"
+     ],
+     "art": "question",
+     "bg": "black"
+    },
+    {
+     "lines": [
+      "Go back to",
+      "the *seventies.*"
+     ],
+     "hold": true
+    }
+   ],
+   "loop": true
+  },
+  {
+   "say": "Coca-Cola left India, and Campa took its place. Then Coca-Cola came back... and Campa faded away.",
+   "mood": "serious",
+   "posters": [
+    {
+     "lines": [
+      "*Coca-Cola left* India,",
+      "and *Campa* took its place."
+     ],
+     "art": "cola",
+     "bg": "accent"
+    },
+    {
+     "lines": [
+      "Then Coca-Cola",
+      "*came back...*"
+     ],
+     "art": "store",
+     "bg": "black"
+    },
+    {
+     "lines": [
+      "and *Campa*",
+      "*faded away.*"
+     ],
+     "art": "cola",
+     "bg": "paper"
+    }
+   ],
+   "key": true
+  },
+  {
+   "say": "Then Reliance bought it. How do you fight giants with an old name?",
+   "mood": "curious",
+   "posters": [
+    {
+     "lines": [
+      "Then *Reliance*",
+      "*bought* it."
+     ],
+     "art": "stamp",
+     "bg": "black"
+    },
+    {
+     "lines": [
+      "How do you *fight giants*",
+      "with an *old name?*"
+     ],
+     "art": "cola",
+     "secret": {
+      "show": "₹10",
+      "at": "₹10"
+     },
+     "bg": "accent"
+    }
+   ],
+   "loop": true
+  },
+  {
+   "say": "With one small price. [₹10|Ten rupees], for [200|two hundred] ml!",
+   "mood": "excited",
+   "posters": [
+    {
+     "lines": [
+      "With *one*",
+      "*small price.*"
+     ],
+     "hold": true
+    },
+    {
+     "lines": [
+      "*₹10,*"
+     ],
+     "answer": true,
+     "hold": true
+    },
+    {
+     "lines": [
+      "for *200 ml!*"
+     ],
+     "hold": true
+    }
+   ],
+   "key": true
+  },
+  {
+   "say": "And now look at the rival. Coca-Cola's Indian bottler plans more for [₹10|ten rupees] too!",
+   "mood": "surprised",
+   "posters": [
+    {
+     "lines": [
+      "And now *look*",
+      "at the *rival.*"
+     ],
+     "art": "lens",
+     "bg": "paper"
+    },
+    {
+     "lines": [
+      "Coca-Cola's Indian bottler",
+      "plans more",
+      "for *₹10* too!"
+     ],
+     "art": "store",
+     "bg": "black"
+    }
+   ],
+   "loop": true,
+   "key": true
+  },
+  {
+   "say": "One caution. Sales are not profit.",
+   "mood": "serious",
+   "posters": [
+    {
+     "lines": [
+      "One *caution.*",
+      "*Sales* are not *profit.*"
+     ],
+     "art": "scale",
+     "bg": "paper"
+    }
+   ]
+  },
+  {
+   "say": "So, for [₹10|ten rupees], which one do you pick? Campa, or Coke?",
+   "mood": "playful",
+   "posters": [
+    {
+     "lines": [
+      "So, for *₹10,*",
+      "which one do *you pick?*"
+     ],
+     "art": "cola",
+     "bg": "accent"
+    },
+    {
+     "lines": [
+      "*Campa,*",
+      "or *Coke?*"
+     ],
+     "art": "question",
+     "bg": "paper"
+    }
+   ],
+   "gap": 0.9
+  }
+ ],
+ "notes": [
+  {
+   "claim": "Coca-Cola left and returned",
+   "source": "https://openthemagazine.com/business/thums-up-vs-campa-cola-can-mukesh-ambani-beat-coca-cola-at-its-own-game",
+   "quote": "Thums Up arrived in 1977, the year Coca-Cola left India."
+  },
+  {
+   "claim": "Bottler plans more ₹10 packs",
+   "source": "https://openthemagazine.com/business/thums-up-vs-campa-cola-can-mukesh-ambani-beat-coca-cola-at-its-own-game",
+   "quote": "The new filing shows the bottler intends to expand availability at ₹10 and ₹20 across its portfolio."
+  },
+  {
+   "claim": "Campa faded in the 1990s",
+   "source": "https://en.wikipedia.org/wiki/Campa_Cola",
+   "quote": "Following the return of foreign corporations to the soft drink market in the 1990s, the popularity of Campa Cola declined."
+  }
+ ]
+}

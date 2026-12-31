@@ -1,0 +1,297 @@
+{
+ "title": "Who pays the rest of your gas cylinder?",
+ "actor": "Charon",
+ "header": "Gas cylinder",
+ "footnote": "Delhi, 14.2 kg, as of 30 December 2026. Sources: Pune Pulse, Hans India",
+ "use_by": "2027-01-31",
+ "facts": [
+  {
+   "figure": "₹942",
+   "source": "https://mypunepulse.com/lpg-cylinder-price-hike-2027-will-a-domestic-gas-cylinder-cost-%E2%82%B91281-instead-of-%E2%82%B9942-government-clarifies/",
+   "quote": "As of December 30, the price of a 14.2-kg domestic LPG cylinder in Delhi remained ₹942."
+  },
+  {
+   "figure": "₹339.40",
+   "source": "https://mypunepulse.com/lpg-cylinder-price-hike-2027-will-a-domestic-gas-cylinder-cost-%E2%82%B91281-instead-of-%E2%82%B9942-government-clarifies/",
+   "quote": "oil companies were facing an under-recovery of ₹339.40 per domestic LPG cylinder in November 2026."
+  },
+  {
+   "figure": "₹74,000 crore",
+   "source": "https://mypunepulse.com/lpg-cylinder-price-hike-2027-will-a-domestic-gas-cylinder-cost-%E2%82%B91281-instead-of-%E2%82%B9942-government-clarifies/",
+   "quote": "accumulated under-recoveries of public sector oil marketing companies had crossed ₹74,000 crore as of November 30, 2026."
+  },
+  {
+   "figure": "₹30,000 crore",
+   "source": "https://mypunepulse.com/lpg-cylinder-price-hike-2027-will-a-domestic-gas-cylinder-cost-%E2%82%B91281-instead-of-%E2%82%B9942-government-clarifies/",
+   "quote": "The government provided ₹30,000 crore in compensation to oil marketing companies"
+  }
+ ],
+ "scenes": [
+  {
+   "say": "In Delhi, a gas cylinder costs you [₹942|nine hundred forty two rupees]. That is not the full cost!",
+   "mood": "surprised",
+   "posters": [
+    {
+     "lines": [
+      "In *Delhi,*",
+      "a gas cylinder costs you",
+      "*₹942.*"
+     ],
+     "art": "cylinder",
+     "bg": "black"
+    },
+    {
+     "lines": [
+      "That is *not*",
+      "the *full cost!*"
+     ],
+     "hold": true
+    }
+   ]
+  },
+  {
+   "say": "Somebody else pays a part. Guess how much.",
+   "mood": "secretive",
+   "posters": [
+    {
+     "lines": [
+      "*Somebody else*",
+      "pays a part."
+     ],
+     "art": "question",
+     "bg": "accent"
+    },
+    {
+     "lines": [
+      "*Guess*",
+      "how much."
+     ],
+     "art": "cylinder",
+     "secret": {
+      "show": "₹339.40",
+      "at": "₹339.40"
+     },
+     "bg": "black"
+    }
+   ],
+   "loop": true
+  },
+  {
+   "say": "In November, the gap was [₹339.40|three hundred thirty nine rupees forty] on every cylinder!",
+   "mood": "shocked",
+   "posters": [
+    {
+     "lines": [
+      "In *November,*"
+     ],
+     "hold": true
+    },
+    {
+     "lines": [
+      "the gap was",
+      "*₹339.40*"
+     ],
+     "answer": true,
+     "hold": true
+    },
+    {
+     "lines": [
+      "on *every*",
+      "*cylinder!*"
+     ],
+     "hold": true
+    }
+   ],
+   "key": true
+  },
+  {
+   "say": "So who paid it? You? No. Your gas dealer? No.",
+   "mood": "playful",
+   "posters": [
+    {
+     "lines": [
+      "So *who*",
+      "*paid* it?"
+     ],
+     "art": "lens",
+     "bg": "paper"
+    },
+    {
+     "lines": [
+      "*You?* No."
+     ],
+     "art": "question",
+     "strike": 0,
+     "bg": "accent"
+    },
+    {
+     "lines": [
+      "Your *gas dealer?* No."
+     ],
+     "strike": 0,
+     "hold": true
+    }
+   ],
+   "loop": true
+  },
+  {
+   "say": "The oil companies paid. They sold it for less than it cost them.",
+   "mood": "clear",
+   "posters": [
+    {
+     "lines": [
+      "The *oil companies*",
+      "*paid.*"
+     ],
+     "art": "cylinder",
+     "bg": "black"
+    },
+    {
+     "lines": [
+      "They sold it for *less*",
+      "than it *cost* them."
+     ],
+     "art": "scale",
+     "bg": "paper"
+    }
+   ],
+   "key": true
+  },
+  {
+   "say": "But why? The government holds the price down. In Delhi, it has not moved since June.",
+   "mood": "curious",
+   "posters": [
+    {
+     "lines": [
+      "But *why?*"
+     ],
+     "art": "question",
+     "bg": "accent"
+    },
+    {
+     "lines": [
+      "The *government*",
+      "holds the price *down.*"
+     ],
+     "art": "stamp",
+     "bg": "black"
+    },
+    {
+     "lines": [
+      "In Delhi, it has *not moved*",
+      "since *June.*"
+     ],
+     "hold": true
+    }
+   ],
+   "loop": true
+  },
+  {
+   "say": "Now add up all those gaps. How big?",
+   "mood": "secretive",
+   "posters": [
+    {
+     "lines": [
+      "Now *add up*",
+      "all those *gaps.*"
+     ],
+     "art": "cylinder",
+     "secret": {
+      "show": "₹74,000 crore",
+      "at": "₹74,000"
+     },
+     "bg": "black"
+    },
+    {
+     "lines": [
+      "*How big?*"
+     ],
+     "hold": true
+    }
+   ],
+   "loop": true
+  },
+  {
+   "say": "The total was over [₹74,000|seventy four thousand] crore by November!",
+   "mood": "shocked",
+   "posters": [
+    {
+     "lines": [
+      "The total was over",
+      "*₹74,000 crore*"
+     ],
+     "answer": true,
+     "hold": true
+    },
+    {
+     "lines": [
+      "by *November!*"
+     ],
+     "hold": true
+    }
+   ],
+   "key": true
+  },
+  {
+   "say": "And the government gave them [₹30,000|thirty thousand] crore to help. That is public money!",
+   "mood": "serious",
+   "posters": [
+    {
+     "lines": [
+      "And the *government*",
+      "gave them",
+      "*₹30,000 crore*",
+      "to help."
+     ],
+     "art": "note",
+     "bg": "accent"
+    },
+    {
+     "lines": [
+      "That is",
+      "*public money!*"
+     ],
+     "art": "bank",
+     "bg": "paper"
+    }
+   ],
+   "loop": true,
+   "key": true
+  },
+  {
+   "say": "So taxes help keep your cylinder cheap. Did you know? Yes, or no?",
+   "mood": "warm",
+   "posters": [
+    {
+     "lines": [
+      "So *taxes* help keep",
+      "your cylinder *cheap.*"
+     ],
+     "art": "cylinder",
+     "bg": "black"
+    },
+    {
+     "lines": [
+      "Did you *know?*",
+      "*Yes,* or *no?*"
+     ],
+     "art": "question",
+     "bg": "accent"
+    }
+   ],
+   "gap": 0.9
+  }
+ ],
+ "notes": [
+  {
+   "claim": "Price held since June",
+   "source": "https://www.thehansindia.com/business/no-hike-in-domestic-lpg-cylinder-prices-rs-33940-increase-reports-misleading-govt-1157641",
+   "quote": "The government has maintained the retail price of a 14.2-kg domestic LPG cylinder in Delhi at Rs 942 since June 2026"
+  },
+  {
+   "claim": "Oil companies carry the gap",
+   "source": "https://mypunepulse.com/lpg-cylinder-price-hike-2027-will-a-domestic-gas-cylinder-cost-%E2%82%B91281-instead-of-%E2%82%B9942-government-clarifies/",
+   "quote": "When international LPG prices rise but domestic retail prices remain unchanged, oil companies bear this gap."
+  }
+ ]
+}
