@@ -43,10 +43,10 @@ def cover_url(path):
         print("the cover has no public address, using a frame instead:", e); return None
 
 
-def ready(c, tries=24, after_refusal=False):
+def ready(c, tries=24, after_refusal=False, sent=True):
     """Waits until Instagram has prepared the video. A refused upload can still turn out fine, so that is looked at too."""
     for n in range(tries):
-        s = graph("GET", c, fields="status_code,status,video_status")
+        s = graph("GET", c, fields="status_code,status" + (",video_status" if sent else ""))  # video_status exists only for a video that was sent
         if s.get("status_code") == "FINISHED": return True
         phase = (s.get("video_status") or {}).get("uploading_phase", {}).get("status")
         if s.get("status_code") in ("ERROR", "EXPIRED") or after_refusal and n >= 3 and phase != "complete":
@@ -82,7 +82,7 @@ def upload(video, caption, cover, fetch=""):
         url, remove = public_video(video) if fetch == "release" else (loose_file(video, "reel.mp4"), lambda: None)
         try:
             c = graph("POST", f"{USER}/media", video_url=url, **p)["id"]
-            if ready(c): return c
+            if ready(c, sent=False): return c
         finally: remove()
         raise RuntimeError("Instagram could not use the video from its public address")
     box = graph("POST", f"{USER}/media", upload_type="resumable", **p); c = box["id"]
