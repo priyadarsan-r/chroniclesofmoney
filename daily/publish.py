@@ -11,7 +11,7 @@ READY = bool(USER and TOKEN)
 def graph(method, path, **p):
     r = requests.request(method, f"{GRAPH}/{path}", headers={"Authorization": f"Bearer {TOKEN}"}, timeout=60, **({"data": p} if method == "POST" else {"params": p})).json()
     if "error" in r:
-        raise RuntimeError(f"Instagram said: {r['error'].get('message')} (code {r['error'].get('code')})")
+        e = r["error"]; raise RuntimeError(f"Instagram said: {e.get('message')} (code {e.get('code')}, {e.get('error_subcode')}) {e.get('error_user_title') or ''} {e.get('error_user_msg') or ''}".strip())
     return r
 
 
@@ -22,20 +22,24 @@ def already_posted(title):
             return m["id"]
 
 
-def cover_url(path):
-    """Instagram needs a public address for the cover: a commit in this repository that is on no branch."""
+def loose_file(path, name):
+    """A plain public address: a commit in this repository that is on no branch."""
     repo, gh = os.environ.get("GITHUB_REPOSITORY"), os.environ.get("GH_TOKEN")
-    if not (repo and gh):
-        return None
+    if not (repo and gh): raise RuntimeError("no place for a public copy")
 
     def make(kind, **body):
-        r = requests.post(f"https://api.github.com/repos/{repo}/git/{kind}", json=body, timeout=60, headers={"Authorization": f"Bearer {gh}"}); r.raise_for_status(); return r.json()["sha"]
+        r = requests.post(f"https://api.github.com/repos/{repo}/git/{kind}", json=body, timeout=300, headers={"Authorization": f"Bearer {gh}"}); r.raise_for_status(); return r.json()["sha"]
+    blob = make("blobs", content=base64.b64encode(open(path, "rb").read()).decode(), encoding="base64")
+    tree = make("trees", tree=[{"path": name, "mode": "100644", "type": "blob", "sha": blob}])
+    url = f"https://raw.githubusercontent.com/{repo}/{make('commits', message='Reel file', tree=tree)}/{name}"
+    requests.head(url, timeout=30).raise_for_status(); return url
+
+
+def cover_url(path):
+    """Instagram needs a public address for the cover."""
     try:
-        blob = make("blobs", content=base64.b64encode(open(path, "rb").read()).decode(), encoding="base64")
-        tree = make("trees", tree=[{"path": "cover.jpg", "mode": "100644", "type": "blob", "sha": blob}])
-        url = f"https://raw.githubusercontent.com/{repo}/{make('commits', message='Reel cover', tree=tree)}/cover.jpg"
-        requests.head(url, timeout=30).raise_for_status(); return url
-    except (requests.RequestException, KeyError) as e:
+        return loose_file(path, "cover.jpg")
+    except (requests.RequestException, RuntimeError, KeyError) as e:
         print("the cover has no public address, using a frame instead:", e); return None
 
 
@@ -71,19 +75,21 @@ def public_video(path):
         remove(); raise
 
 
-def upload(video, caption, cover, fetch=False):
-    """Hands the video over: sent straight to Instagram, or with fetch=True picked up by Instagram from a public address."""
+def upload(video, caption, cover, fetch=""):
+    """Hands the video over: sent straight to Instagram, or picked up by Instagram from a public address (fetch is "raw" or "release")."""
     p = dict(media_type="REELS", caption=caption, share_to_feed="true", is_ai_generated="true", **({"cover_url": cover} if cover else {"thumb_offset": "3200"}))
     if fetch:
-        url, remove = public_video(video)
+        url, remove = public_video(video) if fetch == "release" else (loose_file(video, "reel.mp4"), lambda: None)
         try:
             c = graph("POST", f"{USER}/media", video_url=url, **p)["id"]
             if ready(c): return c
         finally: remove()
         raise RuntimeError("Instagram could not use the video from its public address")
-    c = graph("POST", f"{USER}/media", upload_type="resumable", **p)["id"]
+    box = graph("POST", f"{USER}/media", upload_type="resumable", **p); c = box["id"]
+    to = box.get("uri") or ""
+    if not to.startswith("https://rupload.facebook.com/"): to = f"https://rupload.facebook.com/ig-api-upload/{V}/{c}"
     body = open(video, "rb").read()
-    r = requests.post(f"https://rupload.facebook.com/ig-api-upload/{V}/{c}", data=body, timeout=(20, 300), headers={"Authorization": f"OAuth {TOKEN}", "offset": "0", "file_size": str(len(body))}).json()
+    r = requests.post(to, data=body, timeout=(20, 300), headers={"Authorization": f"OAuth {TOKEN}", "offset": "0", "file_size": str(len(body))}).json()
     if not ready(c, after_refusal=not r.get("success")): raise RuntimeError(f"upload failed: {r.get('debug_info', r)}")
     if not r.get("success"): print("Instagram first refused this upload, then used it after all")
     return c
@@ -92,11 +98,11 @@ def upload(video, caption, cover, fetch=False):
 def publish(video, cover, caption):
     """Returns the id of the new reel. Preparing is tried in two different ways, publishing only if nothing went live."""
     url, last = cover_url(cover), None
-    for c, fetch, rest in ((url, False, 10), (url, True, 30), (url, False, 90), (None, True, 180), (None, False, 0)):
+    for c, fetch, rest in ((url, "", 5), (url, "raw", 5), (url, "release", 30), (None, "raw", 60), (url, "", 120), (None, "release", 180), (None, "", 0)):
         try:
             box = upload(video, caption, c, fetch); break
         except (requests.RequestException, RuntimeError, ValueError, KeyError) as e:
-            last = e; print("upload attempt failed:", "by address," if fetch else "sent directly,", e, flush=True); time.sleep(rest)
+            last = e; print("upload attempt failed:", fetch or "sent directly", "|", e, flush=True); time.sleep(rest)
     else:
         raise RuntimeError(f"Instagram did not take the video: {last}")
     time.sleep(45)
