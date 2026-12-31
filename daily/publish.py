@@ -39,29 +39,64 @@ def cover_url(path):
         print("the cover has no public address, using a frame instead:", e); return None
 
 
-def upload(video, caption, cover):
-    c = graph("POST", f"{USER}/media", media_type="REELS", upload_type="resumable", caption=caption, share_to_feed="true", is_ai_generated="true",
-              **({"cover_url": cover} if cover else {"thumb_offset": "3200"}))["id"]
+def ready(c, tries=24, after_refusal=False):
+    """Waits until Instagram has prepared the video. A refused upload can still turn out fine, so that is looked at too."""
+    for n in range(tries):
+        s = graph("GET", c, fields="status_code,status,video_status")
+        if s.get("status_code") == "FINISHED": return True
+        phase = (s.get("video_status") or {}).get("uploading_phase", {}).get("status")
+        if s.get("status_code") in ("ERROR", "EXPIRED") or after_refusal and n >= 3 and phase != "complete":
+            print("Instagram's report on this upload:", {k: s.get(k) for k in ("status_code", "status", "video_status")}); return False
+        time.sleep(15)
+    print("processing took too long"); return False
+
+
+def public_video(path):
+    """A public address for the video: a short-lived release in this repository, taken down again after posting."""
+    repo, gh = os.environ.get("GITHUB_REPOSITORY"), os.environ.get("GH_TOKEN")
+    if not (repo and gh): raise RuntimeError("no place for a public copy of the video")
+    head = {"Authorization": f"Bearer {gh}"}; tag = f"upload-{int(time.time())}"
+    r = requests.post(f"https://api.github.com/repos/{repo}/releases", headers=head, timeout=60, json={"tag_name": tag, "name": "Video on its way to Instagram", "prerelease": True}); r.raise_for_status(); rel = r.json()
+
+    def remove():
+        for u in (rel["url"], f"https://api.github.com/repos/{repo}/git/refs/tags/{tag}"):
+            try: requests.delete(u, headers=head, timeout=60)
+            except requests.RequestException as e: print("could not remove the public copy:", e)
+    try:
+        with open(path, "rb") as f:
+            r = requests.post(f"https://uploads.github.com/repos/{repo}/releases/{rel['id']}/assets?name=reel.mp4", headers={**head, "Content-Type": "video/mp4"}, data=f, timeout=300)
+        r.raise_for_status(); url = r.json()["browser_download_url"]
+        requests.head(url, timeout=30, allow_redirects=True).raise_for_status(); return url, remove
+    except (requests.RequestException, KeyError):
+        remove(); raise
+
+
+def upload(video, caption, cover, fetch=False):
+    """Hands the video over: sent straight to Instagram, or with fetch=True picked up by Instagram from a public address."""
+    p = dict(media_type="REELS", caption=caption, share_to_feed="true", is_ai_generated="true", **({"cover_url": cover} if cover else {"thumb_offset": "3200"}))
+    if fetch:
+        url, remove = public_video(video)
+        try:
+            c = graph("POST", f"{USER}/media", video_url=url, **p)["id"]
+            if ready(c): return c
+        finally: remove()
+        raise RuntimeError("Instagram could not use the video from its public address")
+    c = graph("POST", f"{USER}/media", upload_type="resumable", **p)["id"]
     body = open(video, "rb").read()
     r = requests.post(f"https://rupload.facebook.com/ig-api-upload/{V}/{c}", data=body, timeout=(20, 300), headers={"Authorization": f"OAuth {TOKEN}", "offset": "0", "file_size": str(len(body))}).json()
-    if not r.get("success"):
-        raise RuntimeError(f"upload failed: {r.get('debug_info', r)}")
-    for _ in range(24):
-        s = graph("GET", c, fields="status_code,status")
-        if s.get("status_code") == "FINISHED": return c
-        if s.get("status_code") in ("ERROR", "EXPIRED"): raise RuntimeError(f"processing failed: {s.get('status')}")
-        time.sleep(15)
-    raise RuntimeError("processing took too long")
+    if not ready(c, after_refusal=not r.get("success")): raise RuntimeError(f"upload failed: {r.get('debug_info', r)}")
+    if not r.get("success"): print("Instagram first refused this upload, then used it after all")
+    return c
 
 
 def publish(video, cover, caption):
-    """Returns the id of the new reel. Preparing is tried again on failure, publishing only if nothing went live."""
+    """Returns the id of the new reel. Preparing is tried in two different ways, publishing only if nothing went live."""
     url, last = cover_url(cover), None
-    for c in (url, url, None):
+    for c, fetch, rest in ((url, False, 10), (url, True, 30), (url, False, 90), (None, True, 180), (None, False, 0)):
         try:
-            box = upload(video, caption, c); break
-        except (requests.RequestException, RuntimeError, ValueError) as e:
-            last = e; print("upload attempt failed:", e); time.sleep(20)
+            box = upload(video, caption, c, fetch); break
+        except (requests.RequestException, RuntimeError, ValueError, KeyError) as e:
+            last = e; print("upload attempt failed:", "by address," if fetch else "sent directly,", e, flush=True); time.sleep(rest)
     else:
         raise RuntimeError(f"Instagram did not take the video: {last}")
     time.sleep(45)
