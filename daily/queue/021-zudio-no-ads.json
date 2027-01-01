@@ -1,0 +1,275 @@
+{
+ "title": "The clothes shop that hardly advertises",
+ "actor": "Charon",
+ "header": "Zudio",
+ "footnote": "Stores: Sept 2026. Price count: May 2025. Sources: Free Press Journal, Business Today",
+ "facts": [
+  {
+   "figure": "999",
+   "source": "https://www.freepressjournal.in/business/trent-q2-results-net-profit-rises-25-per-cetn-to-468-crore-zudio-crosses-1000-store-milestone",
+   "quote": "999 Zudio stores, including seven in the United Arab Emirates"
+  },
+  {
+   "figure": "85%",
+   "source": "https://www.businesstoday.in/visualstories/news/fashion-for-a-pizzas-price-how-zudio-built-545-stores-without-an-app-or-a-celeb-face-236038-23-05-2025",
+   "quote": "Over 85% of Zudio's stock costs less than ₹1,000."
+  },
+  {
+   "figure": "₹1,000",
+   "source": "https://www.businesstoday.in/visualstories/news/fashion-for-a-pizzas-price-how-zudio-built-545-stores-without-an-app-or-a-celeb-face-236038-23-05-2025",
+   "quote": "Over 85% of Zudio's stock costs less than ₹1,000."
+  }
+ ],
+ "scenes": [
+  {
+   "say": "Zudio has [999|nine hundred ninety nine] stores. Now try to remember one big ad.",
+   "mood": "secretive",
+   "posters": [
+    {
+     "lines": [
+      "*Zudio* has",
+      "*999 stores.*"
+     ],
+     "art": "store",
+     "bg": "paper"
+    },
+    {
+     "lines": [
+      "Now *try* to remember",
+      "one *big ad.*"
+     ],
+     "hold": true
+    }
+   ],
+   "loop": true
+  },
+  {
+   "say": "A famous face? A cricketer? Nothing?",
+   "mood": "playful",
+   "posters": [
+    {
+     "lines": [
+      "A *famous face?*"
+     ],
+     "strike": 0,
+     "hold": true
+    },
+    {
+     "lines": [
+      "A *cricketer?*"
+     ],
+     "strike": 0,
+     "hold": true
+    },
+    {
+     "lines": [
+      "*Nothing?*"
+     ],
+     "hold": true
+    }
+   ],
+   "loop": true
+  },
+  {
+   "say": "That is the plan! It spends very little on ads. But that alone can't make clothes cheap.",
+   "mood": "surprised",
+   "posters": [
+    {
+     "lines": [
+      "That is the *plan!*",
+      "It spends *very little*",
+      "on *ads.*"
+     ],
+     "art": "piggy",
+     "bg": "accent"
+    },
+    {
+     "lines": [
+      "But that *alone* can't",
+      "make clothes *cheap.*"
+     ],
+     "art": "shirt",
+     "bg": "black"
+    }
+   ]
+  },
+  {
+   "say": "So here are three clues.",
+   "mood": "curious",
+   "posters": [
+    {
+     "lines": [
+      "So here are",
+      "*three clues.*"
+     ],
+     "art": "lens",
+     "bg": "paper"
+    }
+   ],
+   "loop": true
+  },
+  {
+   "say": "One. It sells only its own brands.",
+   "mood": "clear",
+   "posters": [
+    {
+     "lines": [
+      "One. It sells only",
+      "its *own brands.*"
+     ],
+     "art": "shirt",
+     "tag": "Clue 1 of 3",
+     "bg": "accent"
+    }
+   ],
+   "key": true
+  },
+  {
+   "say": "Two. Its shops are plain. No fancy decor.",
+   "mood": "clear",
+   "posters": [
+    {
+     "lines": [
+      "Two. Its shops",
+      "are *plain.*"
+     ],
+     "art": "store",
+     "tag": "Clue 2 of 3",
+     "bg": "black"
+    },
+    {
+     "lines": [
+      "No *fancy* decor."
+     ],
+     "hold": true
+    }
+   ],
+   "key": true
+  },
+  {
+   "say": "Three. This one is odd for a young brand. It does not sell online!",
+   "mood": "shocked",
+   "posters": [
+    {
+     "lines": [
+      "Three. This one is *odd*",
+      "for a *young* brand."
+     ],
+     "art": "pay",
+     "tag": "Clue 3 of 3",
+     "bg": "accent"
+    },
+    {
+     "lines": [
+      "It does *not*",
+      "sell *online!*"
+     ],
+     "hold": true
+    }
+   ],
+   "loop": true,
+   "key": true
+  },
+  {
+   "say": "No shipping cost. No parcels coming back. So what does that do to the price?",
+   "mood": "curious",
+   "posters": [
+    {
+     "lines": [
+      "*No* shipping cost.",
+      "*No* parcels coming back."
+     ],
+     "art": "bag",
+     "bg": "paper"
+    },
+    {
+     "lines": [
+      "So what does that do",
+      "to the *price?*"
+     ],
+     "art": "shirt",
+     "secret": {
+      "show": "Under ₹1,000",
+      "at": "₹1,000"
+     },
+     "bg": "black"
+    }
+   ],
+   "loop": true
+  },
+  {
+   "say": "Over [85%|eighty five percent] of its stock is under [₹1,000|one thousand rupees], by one count!",
+   "mood": "excited",
+   "posters": [
+    {
+     "lines": [
+      "Over *85%* of its stock"
+     ],
+     "hold": true
+    },
+    {
+     "lines": [
+      "is under *₹1,000,*",
+      "by *one count!*"
+     ],
+     "hold": true
+    }
+   ],
+   "key": true
+  },
+  {
+   "say": "So, did you remember an ad? Yes, or no?",
+   "mood": "playful",
+   "posters": [
+    {
+     "lines": [
+      "So, did *you*",
+      "remember an *ad?*"
+     ],
+     "art": "store",
+     "bg": "accent"
+    },
+    {
+     "lines": [
+      "*Yes,* or *no?*"
+     ],
+     "art": "question",
+     "bg": "paper"
+    }
+   ],
+   "gap": 0.9
+  }
+ ],
+ "notes": [
+  {
+   "claim": "Own brands",
+   "source": "https://www.kotakneo.com/investing-guide/articles/zudio-vs-zara/",
+   "quote": "Zudio sells only in-house brands. No third-party labels."
+  },
+  {
+   "claim": "Little advertising",
+   "source": "https://insider.finology.in/business/how-zudio-is-winning-indian-fashion-market",
+   "quote": "Minimal advertising spend: Let word-of-mouth do the magic."
+  },
+  {
+   "claim": "No ads with stars",
+   "source": "https://www.businesstoday.in/visualstories/news/fashion-for-a-pizzas-price-how-zudio-built-545-stores-without-an-app-or-a-celeb-face-236038-23-05-2025",
+   "quote": "No big ads. No Bollywood faces."
+  },
+  {
+   "claim": "Plain shops",
+   "source": "https://insider.finology.in/business/how-zudio-is-winning-indian-fashion-market",
+   "quote": "Minimalist Stores, Maximum Impact: No fancy décor, no elaborate displays."
+  },
+  {
+   "claim": "Not online, as of April 2026",
+   "source": "https://www.markhub24.com/post/how-zudio-turned-a-star-bazaar-apparel-counter-into-india-s-rs-7-000-crore-fast-fashion-phenomenon-w",
+   "quote": "Zudio stayed exclusively offline, avoiding return costs, delivery expenses, and supply chain complexity."
+  },
+  {
+   "claim": "No delivery or returns",
+   "source": "https://insider.finology.in/business/how-zudio-is-winning-indian-fashion-market",
+   "quote": "No delivery costs. No returns. No endless discounts online."
+  }
+ ]
+}

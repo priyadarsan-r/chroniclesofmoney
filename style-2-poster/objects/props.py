@@ -317,6 +317,50 @@ def p_atm(u):
         for j in range(3):box(.13,.04,.09,k,.01,loc=(-.5+i*.18,1.965,.68+j*.13))
     box(.5,.05,.06,k,.01,loc=(.45,1.965,.75));box(1.2,.12,.05,k,.02,loc=(0,1.4,.61));box(.95,.02,.55,n,.004,loc=(0,1.4,.84),rot=(8,0,0));box(1.96,.14,1.26,m,.02,loc=(0,.07,0))
     return (-.45,.25,1)
+def p_papad(u):
+    random.seed(4);m=mat(.74,.7,0,.35,7);s=mat(.05,.8);b=mat(.5,.6,rgb=A);o=[]
+    def disc(r,seed,specks=0):
+        rnd=random.Random(seed);ph=[rnd.uniform(0,6.28) for _ in range(4)];R,N=22,96
+        h=lambda q,a:(q/r)**2*(.05*math.sin(3*a+ph[0])+.035*math.sin(5*a+ph[1]))+.02*math.sin(4*q+ph[2])*math.cos(2*a+ph[3])
+        v=[(0,0,h(0,0))];f=[]
+        for i in range(1,R+1):
+            for j in range(N):a=2*math.pi*j/N;q=r*i/R*(1+.012*math.sin(7*a+ph[2])*(i/R));v.append((q*math.cos(a),q*math.sin(a),h(q,a)))
+        for j in range(N):
+            f.append((0,1+j,1+(j+1)%N))
+            for i in range(R-1):x=1+i*N;f.append((x+j,x+N+j,x+N+(j+1)%N,x+(j+1)%N))
+        me=bpy.data.meshes.new('d');me.from_pydata(v,[],f);me.shade_smooth();d=link(bpy.data.objects.new('d',me),m);k=d.modifiers.new('s','SOLIDIFY');k.thickness=.045;g=[d]
+        for _ in range(specks):
+            a=rnd.uniform(0,6.28);q=r*.93*math.sqrt(rnd.random());w=rnd.uniform(.014,.03);g.append(lathe([(w,-.02),(w,.02)],s,seg=8,loc=(q*math.cos(a),q*math.sin(a),h(q,a)+.005),rot=(90,0,0)))
+        return g
+    for i in range(9):group(disc(1.45,i,60 if i==8 else 0),loc=(random.uniform(-.05,.05),i*.1,-.9+random.uniform(-.05,.05)),rot=(-90,random.uniform(0,90),0))
+    group(disc(1.45,20,130),loc=(.35,1.42,1.0),rot=(-16,10,0))
+    return (-.2,.32,1)
+def p_shirt(u):
+    w=mat(.84,.85,0,.12,5);a=mat(.5,.6,rgb=A);k=mat(.06,.8)
+    half=[(.34,1.5),(.78,1.36),(1.62,.72),(1.22,.2),(.86,.5),(.84,-1.5)];neck=[(.34*math.cos(t),1.5-.3*math.sin(t)) for t in [math.pi*i/14 for i in range(15)]]
+    P=half[1:]+[(-x,y) for x,y in half[:0:-1]]+[(x,y) for x,y in neck[::-1]]
+    cu=bpy.data.curves.new('c','CURVE');cu.dimensions='2D';cu.fill_mode='BOTH';sp=cu.splines.new('POLY');sp.points.add(len(P)-1)
+    for q,(x,y) in zip(sp.points,P):q.co=(x,y,0,1)
+    sp.use_cyclic_u=True;cu.extrude=.03;cu.bevel_depth=.05;cu.bevel_resolution=4;o=[link(bpy.data.objects.new('c',cu),w)]
+    o+=[rod((x1,y1,.09),(x2,y2,.09),.035,a) for (x1,y1),(x2,y2) in zip(neck,neck[1:])]
+    o+=[rod((q*1.56,.77,.085),(q*1.19,.3,.085),.03,a) for q in(-1,1)]+[rod((-.8,-1.42,.085),(.8,-1.42,.085),.012,k)]
+    o+=[lathe([(.56,0),(.56,.012),(.001,.012)],a,loc=(0,.1,.08),rot=(90,0,0)),text('₹',.8,.006,mat(.93,.6),loc=(0,.1,.1),bev=.002)]
+    group(o,rot=(-4,-22,4));return (0,.05,1)
+def p_bangle(u):
+    g=mat(.72,.2,1);r=mat(.5,.15,rgb=A,coat=1)
+    def ring(R,t,y):  # open in the middle, a lathe would close it
+        N,K=160,20;v=[((R+t*math.cos(q))*math.cos(a),y+t*math.sin(q),(R+t*math.cos(q))*math.sin(a)) for a in [2*math.pi*i/N for i in range(N)] for q in [2*math.pi*j/K for j in range(K)]]
+        me=bpy.data.meshes.new('o');me.from_pydata(v,[],[(i*K+j,i*K+(j+1)%K,(i+1)%N*K+(j+1)%K,(i+1)%N*K+j) for i in range(N) for j in range(K)]);me.shade_smooth();return link(bpy.data.objects.new('o',me),g)
+    def one(n):
+        o=[ring(1.2,.1,0),ring(1.2,.05,.15),ring(1.2,.05,-.15)]
+        for i in range(n):
+            a=2*math.pi*i/n;gem=i%4==0;w=.1 if gem else .055;o.append(lathe([(.001,-w),(w*.7,-w*.7),(w,0),(w*.7,w*.7),(.001,w)],r if gem else g,seg=20,loc=(1.31*math.cos(a),0,1.31*math.sin(a))))
+        return o
+    group(one(40),loc=(-.5,0,0),rot=(62,0,18));group(one(40),loc=(.75,-.15,.55),rot=(48,0,-24));return (0,.1,1)
+def p_sale(u):
+    pap=mat(.9,.6);k=mat(.03,.7);a=mat(.5,.5,rgb=A);met=mat(.7,.25,1)
+    o=[rrect(1.6,2.1,.12,.02,pap),box(1.6,.78,.05,a,.01,loc=(0,-.5,.012)),text('SALE',.56,.006,mat(.95,.6),loc=(0,-.5,.045),bev=.002),text('MRP',.5,.006,k,loc=(0,.3,.036),bev=.002),box(1.2,.05,.02,a,0,loc=(0,.3,.06),rot=(0,0,12)),torus(.09,.028,met,loc=(0,.84,0),rot=(90,0,0)),lathe([(.075,-.034),(.075,.034)],mat(.02,.9),loc=(0,.84,0),rot=(90,0,0))]
+    group(o,rot=(4,-18,4));st=mat(.12,.8);L=[(-.04,.84,.07),(.02,1.1,.05),(.1,1.4,0),(.04,1.75,-.05)];[rod(L[i],L[i+1],.014,st) for i in range(3)];return (0,0,1)
 def render(name,u,out,ref=None):
     fresh();d=Vector(globals()['p_'+name](u)).normalized();S.render.engine='CYCLES';cy=S.cycles;cy.samples=SPP;cy.use_denoising=True;cy.denoiser='OPENIMAGEDENOISE';cy.max_bounces=6;S.render.film_transparent=True;cy.film_transparent_glass=True;S.render.threads_mode='FIXED';S.render.threads=int(os.environ.get('T','4'));S.view_settings.view_transform='AgX';S.view_settings.look='AgX - High Contrast'
     w=bpy.data.worlds.new('w');S.world=w;w.use_nodes=True;w.node_tree.nodes['Background'].inputs[0].default_value=(.5,.5,.5,1);w.node_tree.nodes['Background'].inputs[1].default_value=.75

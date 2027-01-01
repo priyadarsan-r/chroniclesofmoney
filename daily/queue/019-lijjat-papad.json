@@ -1,0 +1,282 @@
+{
+ "title": "Seven women, ₹80, and one papad brand",
+ "actor": "Charon",
+ "header": "Lijjat",
+ "footnote": "Sales for 2019, members for 2021. Sources: Wikipedia, The Better India, Al Jazeera",
+ "facts": [
+  {
+   "figure": "₹80",
+   "source": "https://en.wikipedia.org/wiki/Shri_Mahila_Griha_Udyog_Lijjat_Papad",
+   "quote": "The women borrowed Rs 80 from Chhaganlal Karamsi Parekh."
+  },
+  {
+   "figure": "₹1,600 crore",
+   "source": "https://en.wikipedia.org/wiki/Shri_Mahila_Griha_Udyog_Lijjat_Papad",
+   "quote": "it had an annual turnover of more than Rs.1600 crore (over $224 million) in 2019."
+  },
+  {
+   "figure": "1959",
+   "source": "https://www.thebetterindia.com/232694/make-in-india-manufacturing-favourite-brands-90s-lijjat-papad-women-empowerment-history-inspiring-gop94",
+   "quote": "The annual sales came up to Rs 6,000, a big amount back in 1959."
+  },
+  {
+   "figure": "45,000",
+   "source": "https://en.wikipedia.org/wiki/Shri_Mahila_Griha_Udyog_Lijjat_Papad",
+   "quote": "It provides employment to 45,000 (in 2021) women across the country."
+  }
+ ],
+ "scenes": [
+  {
+   "say": "Seven women borrowed [₹80|eighty rupees] to make papad. Guess how big it got.",
+   "mood": "secretive",
+   "posters": [
+    {
+     "lines": [
+      "*Seven women* borrowed",
+      "*₹80* to make *papad.*"
+     ],
+     "art": "papad",
+     "secret": {
+      "show": "₹1,600 crore",
+      "at": "₹1,600"
+     },
+     "bg": "paper"
+    },
+    {
+     "lines": [
+      "*Guess* how big",
+      "it *got.*"
+     ],
+     "hold": true
+    }
+   ],
+   "loop": true
+  },
+  {
+   "say": "One shop? One factory? Think bigger.",
+   "mood": "playful",
+   "posters": [
+    {
+     "lines": [
+      "*One shop?*"
+     ],
+     "strike": 0,
+     "hold": true
+    },
+    {
+     "lines": [
+      "*One factory?*"
+     ],
+     "strike": 0,
+     "hold": true
+    },
+    {
+     "lines": [
+      "*Think bigger.*"
+     ],
+     "hold": true
+    }
+   ],
+   "loop": true
+  },
+  {
+   "say": "More than [₹1,600|one thousand, six hundred] crore of sales in a year!",
+   "mood": "shocked",
+   "posters": [
+    {
+     "lines": [
+      "More than",
+      "*₹1,600 crore*"
+     ],
+     "hold": true,
+     "answer": true
+    },
+    {
+     "lines": [
+      "of *sales*",
+      "in a *year!*"
+     ],
+     "hold": true
+    }
+   ],
+   "key": true
+  },
+  {
+   "say": "This is Lijjat. On its first day, in [1959|nineteen fifty nine], they sold just one kilo.",
+   "mood": "warm",
+   "posters": [
+    {
+     "lines": [
+      "This is",
+      "*Lijjat.*"
+     ],
+     "art": "papad",
+     "bg": "accent"
+    },
+    {
+     "lines": [
+      "On its *first day,* in 1959,",
+      "they sold just",
+      "*one kilo.*"
+     ],
+     "art": "scale",
+     "bg": "black"
+    }
+   ]
+  },
+  {
+   "say": "So who is the rich owner today? A family? A big company? Neither!",
+   "mood": "curious",
+   "posters": [
+    {
+     "lines": [
+      "So *who* is the",
+      "*rich owner* today?"
+     ],
+     "art": "question",
+     "bg": "paper"
+    },
+    {
+     "lines": [
+      "A *family?*"
+     ],
+     "strike": 0,
+     "hold": true
+    },
+    {
+     "lines": [
+      "A *big company?*"
+     ],
+     "strike": 0,
+     "hold": true
+    },
+    {
+     "lines": [
+      "*Neither!*"
+     ],
+     "hold": true
+    }
+   ],
+   "loop": true
+  },
+  {
+   "say": "The women who make the papad are the co-owners!",
+   "mood": "surprised",
+   "posters": [
+    {
+     "lines": [
+      "The *women* who make",
+      "the papad are",
+      "the *co-owners!*"
+     ],
+     "art": "papad",
+     "bg": "accent"
+    }
+   ],
+   "key": true
+  },
+  {
+   "say": "And there are about [45,000|forty five thousand] of them! So how do you pay so many owners?",
+   "mood": "curious",
+   "posters": [
+    {
+     "lines": [
+      "And there are about",
+      "*45,000*",
+      "of them!"
+     ],
+     "fx": "rain",
+     "bg": "black"
+    },
+    {
+     "lines": [
+      "So *how* do you pay",
+      "so *many owners?*"
+     ],
+     "art": "stacks",
+     "bg": "paper"
+    }
+   ],
+   "loop": true
+  },
+  {
+   "say": "Members are paid for the papad they roll. And each branch shares its profit... and its loss.",
+   "mood": "clear",
+   "posters": [
+    {
+     "lines": [
+      "Members are *paid* for",
+      "the papad *they roll.*"
+     ],
+     "art": "papad",
+     "bg": "accent"
+    },
+    {
+     "lines": [
+      "And each branch",
+      "*shares* its *profit...*"
+     ],
+     "art": "note",
+     "bg": "black"
+    },
+    {
+     "lines": [
+      "and its *loss.*"
+     ],
+     "hold": true
+    }
+   ],
+   "key": true
+  },
+  {
+   "say": "So what would you choose? Steady pay, or a share?",
+   "mood": "playful",
+   "posters": [
+    {
+     "lines": [
+      "So *what* would",
+      "*you* choose?"
+     ],
+     "art": "papad",
+     "bg": "paper"
+    },
+    {
+     "lines": [
+      "*Steady pay,*",
+      "or a *share?*"
+     ],
+     "art": "question",
+     "bg": "accent"
+    }
+   ],
+   "gap": 0.9
+  }
+ ],
+ "notes": [
+  {
+   "claim": "Seven women",
+   "source": "https://en.wikipedia.org/wiki/Shri_Mahila_Griha_Udyog_Lijjat_Papad",
+   "quote": "Lijjat was started by seven Gujarati women from Mumbai."
+  },
+  {
+   "claim": "First day",
+   "source": "https://www.thebetterindia.com/232694/make-in-india-manufacturing-favourite-brands-90s-lijjat-papad-women-empowerment-history-inspiring-gop94",
+   "quote": "Jaswantiben says that they sold one kilo on the first day and earned eight annas."
+  },
+  {
+   "claim": "Co-owners",
+   "source": "https://en.wikipedia.org/wiki/Shri_Mahila_Griha_Udyog_Lijjat_Papad",
+   "quote": "The members are co-owners and fondly referred to as \"sisters\"."
+  },
+  {
+   "claim": "Profit and loss",
+   "source": "https://en.wikipedia.org/wiki/Shri_Mahila_Griha_Udyog_Lijjat_Papad",
+   "quote": "Profits and losses are shared equally among the members of a given branch."
+  },
+  {
+   "claim": "Paid by the work",
+   "source": "https://www.aljazeera.com/features/2013/10/1/from-1-to-200m-an-indian-success-story",
+   "quote": "Once inducted, a member is paid Rs 30 to roll 1kg of dough into"
+  }
+ ]
+}

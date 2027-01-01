@@ -1,0 +1,283 @@
+{
+ "title": "Is that 70% off real? A new rule helps you check",
+ "actor": "Kore",
+ "header": "Online sales",
+ "footnote": "Shirt prices are an example. Rule from 1 January 2027. Sources: PIB, Fibre2Fashion",
+ "use_by": "2027-02-28",
+ "facts": [
+  {
+   "figure": "₹2,000",
+   "calc": "2000"
+  },
+  {
+   "figure": "₹600",
+   "calc": "600"
+  },
+  {
+   "figure": "₹650",
+   "calc": "650"
+  },
+  {
+   "figure": "70%",
+   "calc": "(2000-600)/2000*100"
+  },
+  {
+   "figure": "₹50",
+   "calc": "650-600"
+  },
+  {
+   "figure": "8%",
+   "calc": "(650-600)/650*100"
+  },
+  {
+   "figure": "30 days",
+   "source": "https://www.fibre2fashion.com/news/e-commerce-industry/india-s-e-commerce-rules-tighten-price-listing-norms-from-january-1-316227-newsdetails.htm",
+   "quote": "Platforms must show the reduced and prior price, defined as the lowest offer in the previous 30 days."
+  }
+ ],
+ "scenes": [
+  {
+   "say": "An online shirt says [70%|seventy percent] off! But how much did you really save?",
+   "mood": "playful",
+   "posters": [
+    {
+     "lines": [
+      "An *online shirt* says",
+      "*70% off!*"
+     ],
+     "art": "shirt",
+     "bg": "paper"
+    },
+    {
+     "lines": [
+      "But how much did",
+      "you *really* save?"
+     ],
+     "hold": true
+    }
+   ],
+   "loop": true
+  },
+  {
+   "say": "Say the tag was [₹2,000|two thousand rupees]. You pay [₹600|six hundred]. Great deal, right?",
+   "mood": "excited",
+   "posters": [
+    {
+     "lines": [
+      "Say the tag was",
+      "*₹2,000.*"
+     ],
+     "bars": [
+      {
+       "label": "On the tag",
+       "show": "₹2,000",
+       "at": "₹2,000"
+      },
+      {
+       "label": "You pay",
+       "show": "₹600",
+       "at": "₹600"
+      }
+     ],
+     "bg": "black"
+    },
+    {
+     "lines": [
+      "You pay *₹600.*",
+      "*Great* deal, right?"
+     ],
+     "hold": true
+    }
+   ]
+  },
+  {
+   "say": "Now ask one more thing. What did it cost last week?",
+   "mood": "secretive",
+   "posters": [
+    {
+     "lines": [
+      "Now *ask*",
+      "*one more* thing."
+     ],
+     "art": "lens",
+     "bg": "accent"
+    },
+    {
+     "lines": [
+      "What did it cost",
+      "*last week?*"
+     ],
+     "art": "sale",
+     "secret": {
+      "show": "₹650",
+      "at": "₹650"
+     },
+     "bg": "paper"
+    }
+   ],
+   "loop": true
+  },
+  {
+   "say": "Suppose it was [₹650|six hundred fifty]! Then you saved just [₹50|fifty rupees]. That is about [8%|eight percent], not [70%|seventy]!",
+   "mood": "shocked",
+   "posters": [
+    {
+     "lines": [
+      "Suppose it was",
+      "*₹650!*"
+     ],
+     "hold": true,
+     "answer": true
+    },
+    {
+     "lines": [
+      "Then you saved",
+      "just *₹50.*"
+     ],
+     "art": "note",
+     "bg": "black"
+    },
+    {
+     "lines": [
+      "That is about *8%,*",
+      "not *70%!*"
+     ],
+     "bars": [
+      {
+       "label": "Real cut",
+       "show": "8%",
+       "at": "8%"
+      },
+      {
+       "label": "On the tag",
+       "show": "70%",
+       "at": "70%"
+      }
+     ],
+     "bg": "paper"
+    }
+   ]
+  },
+  {
+   "say": "So how do you find last week's price? A new rule began on the first of January.",
+   "mood": "curious",
+   "posters": [
+    {
+     "lines": [
+      "So *how* do you find",
+      "*last week's* price?"
+     ],
+     "art": "question",
+     "bg": "accent"
+    },
+    {
+     "lines": [
+      "A *new rule* began on",
+      "the *first of January.*"
+     ],
+     "art": "stamp",
+     "bg": "black"
+    }
+   ],
+   "loop": true
+  },
+  {
+   "say": "When an online store announces a price cut, it must also show the prior price.",
+   "mood": "clear",
+   "posters": [
+    {
+     "lines": [
+      "When an *online store*",
+      "announces a *price cut,*"
+     ],
+     "art": "sale",
+     "bg": "paper"
+    },
+    {
+     "lines": [
+      "it must also show",
+      "the *prior price.*"
+     ],
+     "hold": true
+    }
+   ],
+   "key": true
+  },
+  {
+   "say": "That means the lowest price of the last [30|thirty] days!",
+   "mood": "surprised",
+   "posters": [
+    {
+     "lines": [
+      "That means the",
+      "*lowest* price of the",
+      "last *30 days!*"
+     ],
+     "art": "cart",
+     "bg": "accent"
+    }
+   ],
+   "key": true
+  },
+  {
+   "say": "But careful. The big [MRP|M R P] can still be there too. So compare with the prior price.",
+   "mood": "serious",
+   "posters": [
+    {
+     "lines": [
+      "But *careful.*",
+      "The big *MRP* can",
+      "still be there too."
+     ],
+     "art": "sale",
+     "bg": "black"
+    },
+    {
+     "lines": [
+      "So *compare* with",
+      "the *prior price.*"
+     ],
+     "art": "scale",
+     "bg": "paper"
+    }
+   ],
+   "loop": true,
+   "key": true
+  },
+  {
+   "say": "Have you ever fallen for a big discount like this? Yes, or no?",
+   "mood": "playful",
+   "posters": [
+    {
+     "lines": [
+      "Have *you* ever fallen",
+      "for a *big discount*",
+      "like this?"
+     ],
+     "art": "shirt",
+     "bg": "accent"
+    },
+    {
+     "lines": [
+      "*Yes,* or *no?*"
+     ],
+     "art": "question",
+     "bg": "paper"
+    }
+   ],
+   "gap": 0.9
+  }
+ ],
+ "notes": [
+  {
+   "claim": "Start date and meaning of prior price",
+   "source": "https://www.livelaw.in/pdf_upload/2026/09/15/press-release-press-information-bureau-700276.pdf",
+   "quote": "The Consumer Protection (E-Commerce) (Amendment) Rules, 2026 shall come into force from January 1, 2027."
+  },
+  {
+   "claim": "MRP can still be shown",
+   "source": "https://hauls.in/blog/new-ecommerce-rules-india-2027",
+   "quote": "The page lists, in its own words, that the rule does not stop sites from showing MRP (paraphrase)."
+  }
+ ]
+}

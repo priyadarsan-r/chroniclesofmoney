@@ -1,0 +1,282 @@
+{
+ "title": "Same gold, same weight. Why is one bill ₹30,000 higher?",
+ "actor": "Kore",
+ "header": "Gold jewellery",
+ "footnote": "10 grams of 22 karat gold at 3 December 2026 rates. Source: Upstox",
+ "use_by": "2027-02-28",
+ "facts": [
+  {
+   "figure": "₹30,000",
+   "calc": "157600-127293"
+  },
+  {
+   "figure": "₹1,17,700",
+   "calc": "11770*10"
+  },
+  {
+   "figure": "5%",
+   "source": "https://upstox.com/news/personal-finance/commodities/gold-jewellery-prices-rebound-on-december-3-2026-check-final-22-k-and-18-k-cost-with-5-to-30-making-charges-and-gst/article-204434/",
+   "quote": "making charges usually remain between 5% and 30% of the gold value."
+  },
+  {
+   "figure": "30%",
+   "source": "https://upstox.com/news/personal-finance/commodities/gold-jewellery-prices-rebound-on-december-3-2026-check-final-22-k-and-18-k-cost-with-5-to-30-making-charges-and-gst/article-204434/",
+   "quote": "making charges usually remain between 5% and 30% of the gold value."
+  },
+  {
+   "figure": "₹1,27,293",
+   "source": "https://upstox.com/news/personal-finance/commodities/gold-jewellery-prices-rebound-on-december-3-2026-check-final-22-k-and-18-k-cost-with-5-to-30-making-charges-and-gst/article-204434/",
+   "quote": "22K at 5% Making Charge + 3% GST | ₹1,24,264 | ₹1,27,293"
+  },
+  {
+   "figure": "₹1,57,600",
+   "source": "https://upstox.com/news/personal-finance/commodities/gold-jewellery-prices-rebound-on-december-3-2026-check-final-22-k-and-18-k-cost-with-5-to-30-making-charges-and-gst/article-204434/",
+   "quote": "22K at 30% Making Charge + 3% GST | ₹1,53,851 | ₹1,57,600"
+  },
+  {
+   "figure": "3%",
+   "source": "https://upstox.com/news/personal-finance/commodities/gold-jewellery-prices-rebound-on-december-3-2026-check-final-22-k-and-18-k-cost-with-5-to-30-making-charges-and-gst/article-204434/",
+   "quote": "a 3% Goods and Services Tax (GST) on the combined amount of gold and labour."
+  }
+ ],
+ "scenes": [
+  {
+   "say": "Two gold bangles. Same gold, same weight. But one costs [₹30,000|thirty thousand rupees] more!",
+   "mood": "shocked",
+   "posters": [
+    {
+     "lines": [
+      "*Two gold* bangles.",
+      "*Same* gold, *same* weight."
+     ],
+     "art": "bangle",
+     "bg": "black"
+    },
+    {
+     "lines": [
+      "But one costs",
+      "*₹30,000*",
+      "*more!*"
+     ],
+     "hold": true
+    }
+   ]
+  },
+  {
+   "say": "So what are you paying extra for? Look inside the bill.",
+   "mood": "curious",
+   "posters": [
+    {
+     "lines": [
+      "So *what* are you",
+      "paying *extra* for?"
+     ],
+     "art": "question",
+     "bg": "accent"
+    },
+    {
+     "lines": [
+      "Look *inside*",
+      "the *bill.*"
+     ],
+     "art": "lens",
+     "bg": "black"
+    }
+   ],
+   "loop": true
+  },
+  {
+   "say": "First, the gold alone. It cost about [₹1,17,700|one lakh, seventeen thousand, seven hundred rupees] in early December.",
+   "mood": "clear",
+   "posters": [
+    {
+     "lines": [
+      "First, the *gold* alone."
+     ],
+     "art": "gold",
+     "bg": "paper"
+    },
+    {
+     "lines": [
+      "It cost about",
+      "*₹1,17,700*",
+      "in early December."
+     ],
+     "hold": true
+    }
+   ]
+  },
+  {
+   "say": "That part is the same in both. The gap is in the next line.",
+   "mood": "secretive",
+   "posters": [
+    {
+     "lines": [
+      "That part is the",
+      "*same* in *both.*"
+     ],
+     "art": "scale",
+     "bg": "black"
+    },
+    {
+     "lines": [
+      "The *gap* is in",
+      "the *next line.*"
+     ],
+     "art": "bangle",
+     "bg": "accent"
+    }
+   ],
+   "loop": true
+  },
+  {
+   "say": "The making charge is usually from [5%|five percent] of the gold's value... up to [30%|thirty]!",
+   "mood": "surprised",
+   "posters": [
+    {
+     "lines": [
+      "The",
+      "*making charge*"
+     ],
+     "hold": true
+    },
+    {
+     "lines": [
+      "is usually from *5%* of",
+      "the *gold's value...*"
+     ],
+     "bars": [
+      {
+       "label": "Low",
+       "show": "5%",
+       "at": "5%"
+      },
+      {
+       "label": "High",
+       "show": "30%",
+       "at": "30%"
+      }
+     ],
+     "bg": "paper"
+    },
+    {
+     "lines": [
+      "up to *30%!*"
+     ],
+     "hold": true
+    }
+   ],
+   "key": true
+  },
+  {
+   "say": "And there is tax on top. The [3%|three percent] [GST|G S T] is on the gold and the making charge.",
+   "mood": "annoyed",
+   "posters": [
+    {
+     "lines": [
+      "And there is",
+      "*tax* on top."
+     ],
+     "art": "sign",
+     "bg": "black"
+    },
+    {
+     "lines": [
+      "The *3% GST* is on",
+      "the *gold* and",
+      "the *making charge.*"
+     ],
+     "art": "bangle",
+     "bg": "accent"
+    }
+   ],
+   "loop": true,
+   "key": true
+  },
+  {
+   "say": "So one bill is [₹1,27,293|one lakh, twenty seven thousand]. The other? [₹1,57,600|One lakh, fifty seven thousand]!",
+   "mood": "shocked",
+   "posters": [
+    {
+     "lines": [
+      "So one bill is",
+      "*₹1,27,293.*"
+     ],
+     "bars": [
+      {
+       "label": "5% making",
+       "show": "₹1,27,293",
+       "at": "₹1,27,293"
+      },
+      {
+       "label": "30% making",
+       "show": "₹1,57,600",
+       "at": "₹1,57,600"
+      }
+     ],
+     "bg": "paper"
+    },
+    {
+     "lines": [
+      "The *other?*",
+      "*₹1,57,600!*"
+     ],
+     "hold": true
+    }
+   ],
+   "key": true,
+   "loop": true
+  },
+  {
+   "say": "So before you pay, ask the jeweller for the making charge, in percent.",
+   "mood": "warm",
+   "posters": [
+    {
+     "lines": [
+      "So *before* you pay,",
+      "*ask* the *jeweller*"
+     ],
+     "art": "store",
+     "bg": "black"
+    },
+    {
+     "lines": [
+      "for the *making charge,*",
+      "in *percent.*"
+     ],
+     "hold": true
+    }
+   ],
+   "key": true
+  },
+  {
+   "say": "Do you know what you paid last time? Yes, or no?",
+   "mood": "playful",
+   "posters": [
+    {
+     "lines": [
+      "Do *you* know what",
+      "you paid *last time?*"
+     ],
+     "art": "bangle",
+     "bg": "accent"
+    },
+    {
+     "lines": [
+      "*Yes,* or *no?*"
+     ],
+     "art": "question",
+     "bg": "paper"
+    }
+   ],
+   "gap": 0.9
+  }
+ ],
+ "notes": [
+  {
+   "claim": "22 karat rate",
+   "source": "https://upstox.com/news/personal-finance/commodities/gold-jewellery-prices-rebound-on-december-3-2026-check-final-22-k-and-18-k-cost-with-5-to-30-making-charges-and-gst/article-204434/",
+   "quote": "the price of 22 karat gold gained ₹280 to reach ₹11,770 per gram"
+  }
+ ]
+}
