@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Makes the next reel in daily/queue and posts it. usage: run.py [--dry] [--only NAME] [--out FOLDER]
---dry makes the video and caption but never posts, and leaves the queue as it is."""
+--dry makes the video and caption but never posts, and leaves the queue as it is.
+daily/style.txt picks the look: 3 is style-3-motion, 2 is the older style-2-poster. Style 2 also steps in by itself if style 3 fails."""
 import argparse, datetime as dt, json, shutil, subprocess, sys
 from pathlib import Path
 import publish
@@ -11,8 +12,20 @@ HERE = Path(__file__).resolve().parent; STUDIO = HERE.parent / "style-2-poster";
 IST = dt.timezone(dt.timedelta(hours=5, minutes=30))
 
 
-def step(name, *a):
-    subprocess.run([sys.executable, str(STUDIO / "scripts" / name), *map(str, a)], check=True, cwd=STUDIO)
+STYLE3 = HERE.parent / "style-3-motion"
+
+
+def step(name, *a, studio=STUDIO):
+    subprocess.run([sys.executable, str(studio / "scripts" / name), *map(str, a)], check=True, cwd=studio)
+
+
+def render(folder):
+    if (HERE / "style.txt").read_text().strip() == "3":
+        try:
+            step("render.py", folder, studio=STYLE3); print("made in style 3"); return
+        except (subprocess.CalledProcessError, OSError) as e:
+            print(f"::warning title=Style 3 failed, style 2 is used::{e}")
+    step("render.py", folder); print("made in style 2")
 
 
 def make(src):
@@ -25,7 +38,7 @@ def make(src):
     step("voice.py", folder)
     dur = json.loads((folder / "build/timeline.json").read_text("utf8"))["dur"]
     if not 12 <= dur <= 60: raise ScriptError(f"the reel is {dur:.0f} s long, it should be 12 to 60")
-    step("render.py", folder)
+    render(folder)
     return item, text, folder / f"{folder.name}.mp4", folder / "cover.jpg"
 
 
