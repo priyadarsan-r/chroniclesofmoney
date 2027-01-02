@@ -1,0 +1,11 @@
+voice: Gemini, Charon
+sa        secretive    0.12 to   5.14
+sb        playful      5.14 to   9.04
+sc        surprised    9.04 to  14.72
+sd        curious     14.72 to  18.84
+se        excited     18.84 to  24.91
+sf        shocked     24.91 to  30.82
+sg        curious     30.82 to  35.43
+sh        surprised   35.43 to  42.30
+si        playful     42.30 to  46.34
+length 46.3667 s
