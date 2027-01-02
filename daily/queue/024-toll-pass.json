@@ -1,0 +1,274 @@
+{
+ "title": "Is the yearly toll pass worth it for you?",
+ "actor": "Kore",
+ "header": "Toll pass",
+ "footnote": "Price until March 2027. ₹75 is an example toll. Sources: Free Press Journal, Vikaspedia",
+ "use_by": "2027-03-31",
+ "facts": [
+  {
+   "figure": "₹3,075",
+   "source": "https://www.freepressjournal.in/business/fastag-annual-pass-fee-raised-for-fy27-nhai-increases-price-to-3075-from-april-1",
+   "quote": "The price has been raised from Rs 3,000 to Rs 3,075."
+  },
+  {
+   "figure": "200",
+   "source": "https://www.freepressjournal.in/business/fastag-annual-pass-fee-raised-for-fy27-nhai-increases-price-to-3075-from-april-1",
+   "quote": "Once activated, the pass allows up to 200 toll crossings within one year."
+  },
+  {
+   "figure": "₹15",
+   "calc": "3075/200"
+  },
+  {
+   "figure": "₹75",
+   "calc": "75"
+  },
+  {
+   "figure": "41",
+   "calc": "3075/75"
+  }
+ ],
+ "scenes": [
+  {
+   "say": "A toll for about [₹15|fifteen rupees]? There is a pass for that... but look closer.",
+   "mood": "secretive",
+   "posters": [
+    {
+     "lines": [
+      "A *toll* for about",
+      "*₹15?*"
+     ],
+     "art": "toll",
+     "bg": "paper"
+    },
+    {
+     "lines": [
+      "There is a *pass*",
+      "for that..."
+     ],
+     "hold": true
+    },
+    {
+     "lines": [
+      "but *look closer.*"
+     ],
+     "art": "lens",
+     "bg": "black"
+    }
+   ],
+   "loop": true
+  },
+  {
+   "say": "The [FASTag|fast tag] annual pass costs [₹3,075|three thousand, seventy five rupees]. You get up to [200|two hundred] crossings in a year.",
+   "mood": "clear",
+   "posters": [
+    {
+     "lines": [
+      "The *FASTag* annual",
+      "pass costs",
+      "*₹3,075.*"
+     ],
+     "art": "toll",
+     "bg": "accent"
+    },
+    {
+     "lines": [
+      "You get *up to 200*",
+      "*crossings* in a *year.*"
+     ],
+     "hold": true
+    }
+   ],
+   "key": true
+  },
+  {
+   "say": "Use them all, and each one costs about [₹15|fifteen rupees]. But what counts as one?",
+   "mood": "curious",
+   "posters": [
+    {
+     "lines": [
+      "Use them *all,* and",
+      "each one costs about",
+      "*₹15.*"
+     ],
+     "art": "stacks",
+     "bg": "black"
+    },
+    {
+     "lines": [
+      "But *what* counts",
+      "as *one?*"
+     ],
+     "art": "question",
+     "bg": "paper"
+    }
+   ],
+   "loop": true
+  },
+  {
+   "say": "At a normal toll plaza, going is one. Coming back is another!",
+   "mood": "surprised",
+   "posters": [
+    {
+     "lines": [
+      "At a normal toll plaza,",
+      "*going* is *one.*"
+     ],
+     "art": "toll",
+     "bg": "accent"
+    },
+    {
+     "lines": [
+      "*Coming back*",
+      "is *another!*"
+     ],
+     "hold": true
+    }
+   ],
+   "key": true
+  },
+  {
+   "say": "And on a state highway? The pass does not count there. You pay the usual toll.",
+   "mood": "annoyed",
+   "posters": [
+    {
+     "lines": [
+      "And on a",
+      "*state highway?*"
+     ],
+     "art": "toll",
+     "bg": "paper"
+    },
+    {
+     "lines": [
+      "The pass does",
+      "*not count* there."
+     ],
+     "hold": true
+    },
+    {
+     "lines": [
+      "You pay the",
+      "*usual toll.*"
+     ],
+     "art": "note",
+     "bg": "black"
+    }
+   ],
+   "loop": true,
+   "key": true
+  },
+  {
+   "say": "So when do you get your money back? Say each crossing costs you [₹75|seventy five rupees].",
+   "mood": "curious",
+   "posters": [
+    {
+     "lines": [
+      "So *when* do you get",
+      "your *money back?*"
+     ],
+     "art": "question",
+     "bg": "accent"
+    },
+    {
+     "lines": [
+      "Say *each crossing*",
+      "costs you",
+      "*₹75.*"
+     ],
+     "art": "toll",
+     "secret": {
+      "show": "41",
+      "at": "41"
+     },
+     "bg": "paper"
+    }
+   ],
+   "loop": true
+  },
+  {
+   "say": "At [₹75|seventy five] each, you need [41|forty one] crossings just to break even!",
+   "mood": "shocked",
+   "posters": [
+    {
+     "lines": [
+      "At *₹75* each,",
+      "you need"
+     ],
+     "hold": true
+    },
+    {
+     "lines": [
+      "*41*"
+     ],
+     "answer": true,
+     "hold": true
+    },
+    {
+     "lines": [
+      "*crossings* just to",
+      "*break even!*"
+     ],
+     "hold": true
+    }
+   ],
+   "key": true
+  },
+  {
+   "say": "So do this sum with your own toll. Do you cross more than [41|forty one] in a year, or less?",
+   "mood": "playful",
+   "posters": [
+    {
+     "lines": [
+      "So do this *sum* with",
+      "your *own toll.*"
+     ],
+     "art": "toll",
+     "bg": "black"
+    },
+    {
+     "lines": [
+      "Do *you* cross",
+      "more than *41* in a *year,*"
+     ],
+     "art": "question",
+     "bg": "accent"
+    },
+    {
+     "lines": [
+      "or *less?*"
+     ],
+     "hold": true
+    }
+   ],
+   "gap": 0.9
+  }
+ ],
+ "notes": [
+  {
+   "claim": "Ends at 200 crossings or one year",
+   "source": "https://www.freepressjournal.in/business/fastag-annual-pass-fee-raised-for-fy27-nhai-increases-price-to-3075-from-april-1",
+   "quote": "If either the 200 crossings are completed or the one-year validity ends,"
+  },
+  {
+   "claim": "Private vehicles only",
+   "source": "https://www.freepressjournal.in/business/fastag-annual-pass-fee-raised-for-fy27-nhai-increases-price-to-3075-from-april-1",
+   "quote": "The FASTag Annual Pass is meant for non-commercial private vehicles such as cars, jeeps and vans"
+  },
+  {
+   "claim": "Return counts again",
+   "source": "https://en.vikaspedia.in/viewcontent/e-governance/digital-payment/fastag-annual-pass-user-guide-and-faqs",
+   "quote": "Each crossing of fee plaza counts as one trip. A round trip (to and fro) counts as two trips."
+  },
+  {
+   "claim": "Only national highways and expressways",
+   "source": "https://en.vikaspedia.in/viewcontent/e-governance/digital-payment/fastag-annual-pass-user-guide-and-faqs",
+   "quote": "It is valid only at National Highway (NH) and National Expressway (NE) fee plazas."
+  },
+  {
+   "claim": "₹75 is an example, and is labelled so on screen",
+   "source": "https://www.freepressjournal.in/business/fastag-annual-pass-fee-raised-for-fy27-nhai-increases-price-to-3075-from-april-1",
+   "quote": "The price has been raised from Rs 3,000 to Rs 3,075."
+  }
+ ]
+}

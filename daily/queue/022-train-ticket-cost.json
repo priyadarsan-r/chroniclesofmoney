@@ -1,0 +1,279 @@
+{
+ "title": "What your train ticket really pays for",
+ "actor": "Charon",
+ "header": "Train tickets",
+ "footnote": "Average for all passengers, year to March 2025. Sources: Ministry of Railways, PRS",
+ "use_by": "2027-03-31",
+ "facts": [
+  {
+   "figure": "₹100",
+   "source": "https://pib.gov.in/PressReleasePage.aspx?PRID=2356589",
+   "quote": "for every ₹100 incurred towards the cost of providing railway services, passengers pay approximately ₹57."
+  },
+  {
+   "figure": "₹57",
+   "source": "https://pib.gov.in/PressReleasePage.aspx?PRID=2356589",
+   "quote": "for every ₹100 incurred towards the cost of providing railway services, passengers pay approximately ₹57."
+  },
+  {
+   "figure": "₹43",
+   "calc": "100-57"
+  },
+  {
+   "figure": "₹60,239 crore",
+   "source": "https://pib.gov.in/PressReleasePage.aspx?PRID=2356589",
+   "quote": "provided a subsidy of ₹60,239 crore on passenger tickets during Financial Year 2024-25"
+  }
+ ],
+ "scenes": [
+  {
+   "say": "Say your train trip costs the railway [₹100|one hundred rupees]. Guess how much your ticket pays.",
+   "mood": "secretive",
+   "posters": [
+    {
+     "lines": [
+      "Say your *train trip*",
+      "costs the railway",
+      "*₹100.*"
+     ],
+     "art": "train",
+     "secret": {
+      "show": "₹57",
+      "at": "₹57"
+     },
+     "bg": "paper"
+    },
+    {
+     "lines": [
+      "*Guess* how much",
+      "your *ticket* pays."
+     ],
+     "hold": true
+    }
+   ],
+   "loop": true
+  },
+  {
+   "say": "All of it? Eighty? Go lower.",
+   "mood": "playful",
+   "posters": [
+    {
+     "lines": [
+      "*All of it?*"
+     ],
+     "strike": 0,
+     "hold": true
+    },
+    {
+     "lines": [
+      "*Eighty?*"
+     ],
+     "strike": 0,
+     "hold": true
+    },
+    {
+     "lines": [
+      "*Go lower.*"
+     ],
+     "hold": true
+    }
+   ],
+   "loop": true
+  },
+  {
+   "say": "About [₹57|fifty seven rupees]! That is the railway ministry's own average.",
+   "mood": "surprised",
+   "posters": [
+    {
+     "lines": [
+      "About",
+      "*₹57!*"
+     ],
+     "answer": true,
+     "hold": true
+    },
+    {
+     "lines": [
+      "That is the",
+      "*railway ministry's*",
+      "own *average.*"
+     ],
+     "hold": true
+    }
+   ],
+   "key": true
+  },
+  {
+   "say": "So [₹43|forty three rupees] is missing. Who fills the gap?",
+   "mood": "curious",
+   "posters": [
+    {
+     "lines": [
+      "So",
+      "*₹43*",
+      "is *missing.*"
+     ],
+     "art": "stacks",
+     "bg": "black"
+    },
+    {
+     "lines": [
+      "*Who* fills",
+      "the *gap?*"
+     ],
+     "art": "question",
+     "bg": "accent"
+    }
+   ],
+   "loop": true
+  },
+  {
+   "say": "Look at the trains with no passengers... Goods trains! Their income helps keep your fare low.",
+   "mood": "excited",
+   "posters": [
+    {
+     "lines": [
+      "Look at the trains",
+      "with *no passengers...*"
+     ],
+     "art": "lens",
+     "bg": "paper"
+    },
+    {
+     "lines": [
+      "*Goods trains!*"
+     ],
+     "art": "train",
+     "bg": "black"
+    },
+    {
+     "lines": [
+      "Their *income* helps",
+      "keep *your fare* low."
+     ],
+     "hold": true
+    }
+   ],
+   "key": true
+  },
+  {
+   "say": "And how big is this gap in a year? [₹60,239|Sixty thousand, two hundred thirty nine] crore!",
+   "mood": "shocked",
+   "posters": [
+    {
+     "lines": [
+      "And *how big* is",
+      "this gap *in a year?*"
+     ],
+     "art": "note",
+     "secret": {
+      "show": "₹60,239 crore",
+      "at": "₹60,239"
+     },
+     "bg": "accent"
+    },
+    {
+     "lines": [
+      "*₹60,239 crore!*"
+     ],
+     "answer": true,
+     "hold": true
+    }
+   ],
+   "key": true,
+   "loop": true
+  },
+  {
+   "say": "So does every coach lose money? Auditors looked at four years.",
+   "mood": "curious",
+   "posters": [
+    {
+     "lines": [
+      "So does *every coach*",
+      "*lose* money?"
+     ],
+     "art": "train",
+     "bg": "paper"
+    },
+    {
+     "lines": [
+      "*Auditors* looked",
+      "at *four years.*"
+     ],
+     "art": "lens",
+     "bg": "black"
+    }
+   ],
+   "loop": true
+  },
+  {
+   "say": "Only one class ever earned more than it cost. [AC|A C] three tier... and only in two of those years!",
+   "mood": "surprised",
+   "posters": [
+    {
+     "lines": [
+      "Only *one class* ever",
+      "earned *more*",
+      "than it *cost.*"
+     ],
+     "art": "scale",
+     "bg": "accent"
+    },
+    {
+     "lines": [
+      "*AC three tier...*"
+     ],
+     "art": "train",
+     "bg": "black"
+    },
+    {
+     "lines": [
+      "and only in *two*",
+      "of those *years!*"
+     ],
+     "hold": true
+    }
+   ],
+   "key": true
+  },
+  {
+   "say": "So should your ticket stay this cheap? Yes, or no?",
+   "mood": "playful",
+   "posters": [
+    {
+     "lines": [
+      "So should *your ticket*",
+      "stay *this cheap?*"
+     ],
+     "art": "train",
+     "bg": "paper"
+    },
+    {
+     "lines": [
+      "*Yes,* or *no?*"
+     ],
+     "art": "question",
+     "bg": "accent"
+    }
+   ],
+   "gap": 0.9
+  }
+ ],
+ "notes": [
+  {
+   "claim": "Average share paid",
+   "source": "https://pib.gov.in/PressReleasePage.aspx?PRID=2356589",
+   "quote": "This amounts to an average concession of 43% for every passenger travelling on Indian Railways."
+  },
+  {
+   "claim": "Goods trains keep fares low",
+   "source": "https://prsindia.org/budgets/parliament/demand-for-grants-2026-27-analysis-railways",
+   "quote": "Railways has been able to maintain affordable passenger fares for the public primarily due to freight income."
+  },
+  {
+   "claim": "Only AC 3 tier, in two of four years (CAG data, 2019-20 to 2022-23)",
+   "source": "https://prsindia.org/budgets/parliament/demand-for-grants-2026-27-analysis-railways",
+   "quote": "Except AC 3 tier in 2019-20 and 2022-23, all other classes of passenger services have observed losses in all four years"
+  }
+ ]
+}

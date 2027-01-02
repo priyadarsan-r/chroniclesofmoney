@@ -1,0 +1,306 @@
+{
+ "title": "The ₹3.50 washing powder that took on a giant",
+ "actor": "Charon",
+ "header": "Washing powder",
+ "footnote": "Sources: Wikipedia, YourStory, The Strategy Story, Indian Television",
+ "facts": [
+  {
+   "figure": "₹13",
+   "source": "https://en.wikipedia.org/wiki/Nirma",
+   "quote": "The new yellow powder was priced at ₹3.50 per kg, at a time when HUL's Surf was priced at ₹13."
+  },
+  {
+   "figure": "₹3.50",
+   "source": "https://en.wikipedia.org/wiki/Nirma",
+   "quote": "The new yellow powder was priced at ₹3.50 per kg, at a time when HUL's Surf was priced at ₹13."
+  },
+  {
+   "figure": "1988",
+   "source": "https://thestrategystory.com/2020/07/01/how-nirmas-business-strategy-made-the-brand-sabki-pasand/",
+   "quote": "By 1988, Nirma had close to 60% Market share"
+  },
+  {
+   "figure": "60%",
+   "source": "https://indiantelevision.com/mam/throwback-thursday-how-nirma-became-sab-ki-pasand",
+   "quote": "had 60 per cent of the total detergent market share in the country."
+  }
+ ],
+ "scenes": [
+  {
+   "say": "Surf cost [₹13|thirteen rupees] a kilo. A lab technician sold his own powder for [₹3.50|three rupees fifty]!",
+   "mood": "surprised",
+   "posters": [
+    {
+     "lines": [
+      "*Surf* cost",
+      "*₹13* a kilo."
+     ],
+     "bars": [
+      {
+       "label": "Surf",
+       "show": "₹13",
+       "at": "₹13"
+      },
+      {
+       "label": "His powder",
+       "show": "₹3.50",
+       "at": "₹3.50"
+      }
+     ],
+     "bg": "paper"
+    },
+    {
+     "lines": [
+      "A *lab technician* sold",
+      "his *own powder*",
+      "for *₹3.50!*"
+     ],
+     "hold": true
+    }
+   ]
+  },
+  {
+   "say": "He sold it from his bicycle, on the way to work. Can you guess the brand?",
+   "mood": "curious",
+   "posters": [
+    {
+     "lines": [
+      "He sold it from his",
+      "*bicycle,* on the",
+      "way to *work.*"
+     ],
+     "art": "soap",
+     "bg": "black",
+     "secret": {
+      "show": "Nirma",
+      "at": "Nirma"
+     }
+    },
+    {
+     "lines": [
+      "Can *you* guess",
+      "the *brand?*"
+     ],
+     "hold": true
+    }
+   ],
+   "loop": true
+  },
+  {
+   "say": "He named it after his daughter, Nirupama. It is... Nirma!",
+   "mood": "warm",
+   "posters": [
+    {
+     "lines": [
+      "He named it after",
+      "his *daughter,*",
+      "*Nirupama.*"
+     ],
+     "hold": true
+    },
+    {
+     "lines": [
+      "It is... *Nirma!*"
+     ],
+     "answer": true,
+     "hold": true
+    }
+   ],
+   "key": true
+  },
+  {
+   "say": "But a low price was not enough. Shops sold it all... and still paid him late.",
+   "mood": "serious",
+   "posters": [
+    {
+     "lines": [
+      "But a *low price*",
+      "was *not enough.*"
+     ],
+     "art": "soap",
+     "bg": "accent"
+    },
+    {
+     "lines": [
+      "Shops *sold it all...*"
+     ],
+     "art": "store",
+     "bg": "paper"
+    },
+    {
+     "lines": [
+      "and still",
+      "paid him *late.*"
+     ],
+     "hold": true
+    }
+   ],
+   "loop": true
+  },
+  {
+   "say": "So he did something strange. He took his powder out of the shops!",
+   "mood": "shocked",
+   "posters": [
+    {
+     "lines": [
+      "So he did",
+      "something *strange.*"
+     ],
+     "art": "question",
+     "bg": "black"
+    },
+    {
+     "lines": [
+      "He *took* his powder",
+      "*out* of the shops!"
+     ],
+     "art": "store",
+     "bg": "accent"
+    }
+   ],
+   "loop": true,
+   "key": true
+  },
+  {
+   "say": "Then came the big ad, with that famous jingle. People rushed to buy it... and found nothing.",
+   "mood": "secretive",
+   "posters": [
+    {
+     "lines": [
+      "Then came the *big ad,*",
+      "with that *famous jingle.*"
+     ],
+     "art": "soap",
+     "bg": "paper"
+    },
+    {
+     "lines": [
+      "People *rushed*",
+      "to buy it..."
+     ],
+     "art": "cart",
+     "bg": "black"
+    },
+    {
+     "lines": [
+      "and found",
+      "*nothing.*"
+     ],
+     "hold": true
+    }
+   ],
+   "loop": true
+  },
+  {
+   "say": "Now the shops were ready to pay cash first!",
+   "mood": "excited",
+   "posters": [
+    {
+     "lines": [
+      "Now the *shops* were",
+      "ready to *pay*",
+      "*cash first!*"
+     ],
+     "art": "note",
+     "bg": "accent"
+    }
+   ],
+   "key": true
+  },
+  {
+   "say": "And how far did it go? By [1988|nineteen eighty eight], it had about [60%|sixty percent] of the market!",
+   "mood": "shocked",
+   "posters": [
+    {
+     "lines": [
+      "And *how far*",
+      "did it *go?*"
+     ],
+     "art": "soap",
+     "bg": "paper",
+     "secret": {
+      "show": "60%",
+      "at": "60%"
+     }
+    },
+    {
+     "lines": [
+      "By *1988,*",
+      "it had *about*"
+     ],
+     "hold": true
+    },
+    {
+     "lines": [
+      "*60%*",
+      "of the *market!*"
+     ],
+     "answer": true,
+     "hold": true
+    }
+   ],
+   "key": true,
+   "loop": true
+  },
+  {
+   "say": "So what won it for Nirma? The price, or the jingle?",
+   "mood": "playful",
+   "posters": [
+    {
+     "lines": [
+      "So *what* won it",
+      "for *Nirma?*"
+     ],
+     "art": "soap",
+     "bg": "accent"
+    },
+    {
+     "lines": [
+      "The *price,*",
+      "or the *jingle?*"
+     ],
+     "art": "question",
+     "bg": "paper"
+    }
+   ],
+   "gap": 0.9
+  }
+ ],
+ "notes": [
+  {
+   "claim": "Lab technician, started it alone",
+   "source": "https://en.wikipedia.org/wiki/Nirma",
+   "quote": "It was founded in 1969 by Karsanbhai Patel, a laboratory technician, as a one-man operation."
+  },
+  {
+   "claim": "Bicycle",
+   "source": "https://en.wikipedia.org/wiki/Nirma",
+   "quote": "He was able to sell about 15-20 packets a day on his way to the office on bicycle, some 15 km away."
+  },
+  {
+   "claim": "Daughter",
+   "source": "https://en.wikipedia.org/wiki/Nirma",
+   "quote": "Patel named the powder Nirma, after his daughter Nirupama."
+  },
+  {
+   "claim": "Shops paid late",
+   "source": "https://thestrategystory.com/2020/07/01/how-nirmas-business-strategy-made-the-brand-sabki-pasand/",
+   "quote": "retailers were not regularly paying Nirma even when the entire Nirma stock was sold out."
+  },
+  {
+   "claim": "Took the stock back, then the ad",
+   "source": "https://thestrategystory.com/2020/07/01/how-nirmas-business-strategy-made-the-brand-sabki-pasand/",
+   "quote": "His team cleared the entire stock from the market and launched its iconic marketing campaign"
+  },
+  {
+   "claim": "Found nothing",
+   "source": "https://yourstory.com/2016/08/karsanbhai-patel-nirma",
+   "quote": "Customers flocked to stores, only to return empty-handed."
+  },
+  {
+   "claim": "Cash first",
+   "source": "https://thestrategystory.com/2020/07/01/how-nirmas-business-strategy-made-the-brand-sabki-pasand/",
+   "quote": "Now retailers were ready to pay in cash upfront just to have the product."
+  }
+ ]
+}

@@ -1,0 +1,287 @@
+{
+ "title": "One famous name, two family companies",
+ "actor": "Charon",
+ "header": "Snacks",
+ "footnote": "Merger and stake sale as reported in 2025. Sources: Outlook Business, Wikipedia",
+ "facts": [
+  {
+   "figure": "1937",
+   "source": "https://www.outlookbusiness.com/magazine/from-a-family-snack-business-to-global-ambition-haldiram-is-writing-its-own-destiny",
+   "quote": "Haldiram was a modest sweet shop founded in Bikaner in 1937 by Ganga Bhishen Agarwal, fondly known as Haldiram."
+  },
+  {
+   "figure": "56%",
+   "source": "https://www.outlookbusiness.com/magazine/from-a-family-snack-business-to-global-ambition-haldiram-is-writing-its-own-destiny",
+   "quote": "the merged entity in which the Delhi family holds 56% and the Nagpur family 44%"
+  },
+  {
+   "figure": "44%",
+   "source": "https://www.outlookbusiness.com/magazine/from-a-family-snack-business-to-global-ambition-haldiram-is-writing-its-own-destiny",
+   "quote": "the merged entity in which the Delhi family holds 56% and the Nagpur family 44%"
+  },
+  {
+   "figure": "$1 billion",
+   "source": "https://www.outlookbusiness.com/corporate/haldirams-10-billion-valuation-what-it-reveals-about-indias-snack-market",
+   "quote": "agreed to sell 10% of its stake to Singapore's sovereign fund Temasek for $1 billion on March 11"
+  },
+  {
+   "figure": "₹88,000 crore",
+   "source": "https://www.outlookbusiness.com/magazine/from-a-family-snack-business-to-global-ambition-haldiram-is-writing-its-own-destiny",
+   "quote": "At a valuation of about ₹88,000 crore ($10bn)"
+  }
+ ],
+ "scenes": [
+  {
+   "say": "In [1937|nineteen thirty seven], a small sweet shop opened in Bikaner. You know its name.",
+   "mood": "secretive",
+   "posters": [
+    {
+     "lines": [
+      "In *1937,* a small",
+      "*sweet shop* opened",
+      "in *Bikaner.*"
+     ],
+     "art": "store",
+     "secret": {
+      "show": "Haldiram",
+      "at": "Haldiram"
+     },
+     "bg": "paper"
+    },
+    {
+     "lines": [
+      "*You* know",
+      "its *name.*"
+     ],
+     "hold": true
+    }
+   ],
+   "loop": true
+  },
+  {
+   "say": "It is Haldiram! But which Haldiram did you eat? There was more than one.",
+   "mood": "playful",
+   "posters": [
+    {
+     "lines": [
+      "It is",
+      "*Haldiram!*"
+     ],
+     "answer": true,
+     "hold": true
+    },
+    {
+     "lines": [
+      "But *which* Haldiram",
+      "did *you* eat?"
+     ],
+     "art": "snack",
+     "bg": "accent"
+    },
+    {
+     "lines": [
+      "There was *more*",
+      "than *one.*"
+     ],
+     "hold": true
+    }
+   ],
+   "loop": true
+  },
+  {
+   "say": "After family fights, the sons got separate areas. Delhi ran one business. Nagpur ran another.",
+   "mood": "serious",
+   "posters": [
+    {
+     "lines": [
+      "After *family fights,*",
+      "the sons got",
+      "*separate areas.*"
+     ],
+     "art": "scale",
+     "bg": "black"
+    },
+    {
+     "lines": [
+      "*Delhi* ran",
+      "one business."
+     ],
+     "art": "snack",
+     "bg": "paper"
+    },
+    {
+     "lines": [
+      "*Nagpur* ran",
+      "another."
+     ],
+     "hold": true
+    }
+   ],
+   "key": true
+  },
+  {
+   "say": "One famous name, two companies! So who owns it now?",
+   "mood": "curious",
+   "posters": [
+    {
+     "lines": [
+      "One famous *name,*",
+      "*two companies!*"
+     ],
+     "art": "snack",
+     "bg": "accent"
+    },
+    {
+     "lines": [
+      "So *who* owns",
+      "it *now?*"
+     ],
+     "art": "question",
+     "bg": "black"
+    }
+   ],
+   "loop": true
+  },
+  {
+   "say": "The two joined their packet snacks. Delhi's family took [56%|fifty six percent], and Nagpur's took [44%|forty four].",
+   "mood": "clear",
+   "posters": [
+    {
+     "lines": [
+      "The two *joined* their",
+      "*packet snacks.*"
+     ],
+     "art": "snack",
+     "bg": "black"
+    },
+    {
+     "lines": [
+      "Delhi's family took *56%,*",
+      "and Nagpur's took *44%.*"
+     ],
+     "bars": [
+      {
+       "label": "Delhi family",
+       "show": "56%",
+       "at": "56%"
+      },
+      {
+       "label": "Nagpur family",
+       "show": "44%",
+       "at": "44%"
+      }
+     ],
+     "bg": "paper"
+    }
+   ],
+   "key": true
+  },
+  {
+   "say": "Then Temasek, a Singapore fund, bought a small slice. Guess the price.",
+   "mood": "secretive",
+   "posters": [
+    {
+     "lines": [
+      "Then *Temasek,*",
+      "a *Singapore* fund,",
+      "bought a *small slice.*"
+     ],
+     "art": "note",
+     "secret": {
+      "show": "$1 billion",
+      "at": "billion"
+     },
+     "bg": "black"
+    },
+    {
+     "lines": [
+      "*Guess*",
+      "the *price.*"
+     ],
+     "hold": true
+    }
+   ],
+   "loop": true
+  },
+  {
+   "say": "A billion dollars! It valued the snacks at about [₹88,000|eighty eight thousand] crore.",
+   "mood": "shocked",
+   "posters": [
+    {
+     "lines": [
+      "*A billion dollars!*"
+     ],
+     "answer": true,
+     "hold": true
+    },
+    {
+     "lines": [
+      "It *valued* the",
+      "snacks at about",
+      "*₹88,000 crore.*"
+     ],
+     "art": "snack",
+     "bg": "accent"
+    }
+   ],
+   "key": true
+  },
+  {
+   "say": "All that, from one shop in Bikaner! So which one did you grow up with? Delhi, or Nagpur?",
+   "mood": "warm",
+   "posters": [
+    {
+     "lines": [
+      "All that, from *one shop*",
+      "in *Bikaner!*"
+     ],
+     "art": "store",
+     "bg": "paper"
+    },
+    {
+     "lines": [
+      "So *which one* did",
+      "you *grow up* with?"
+     ],
+     "art": "snack",
+     "bg": "black"
+    },
+    {
+     "lines": [
+      "*Delhi,* or",
+      "*Nagpur?*"
+     ],
+     "hold": true
+    }
+   ],
+   "gap": 0.9
+  }
+ ],
+ "notes": [
+  {
+   "claim": "Family fights",
+   "source": "https://www.outlookbusiness.com/magazine/from-a-family-snack-business-to-global-ambition-haldiram-is-writing-its-own-destiny",
+   "quote": "internal rifts and legal disputes"
+  },
+  {
+   "claim": "Separate areas",
+   "source": "https://www.outlookbusiness.com/magazine/from-a-family-snack-business-to-global-ambition-haldiram-is-writing-its-own-destiny",
+   "quote": "clearly defined territories for sons involved in the business"
+  },
+  {
+   "claim": "Two businesses",
+   "source": "https://www.outlookbusiness.com/magazine/from-a-family-snack-business-to-global-ambition-haldiram-is-writing-its-own-destiny",
+   "quote": "The Delhi and Nagpur branches have so far operated independently."
+  },
+  {
+   "claim": "Two companies",
+   "source": "https://en.wikipedia.org/wiki/Haldiram%27s",
+   "quote": "Delhi-based Haldiram Snacks and Nagpur-based Haldiram Foods International"
+  },
+  {
+   "claim": "Small slice: reports say 9% or 10%",
+   "source": "https://www.outlookbusiness.com/magazine/from-a-family-snack-business-to-global-ambition-haldiram-is-writing-its-own-destiny",
+   "quote": "Singapore's state-backed investment firm Temasek acquired a 9% stake in Haldiram Snacks Food earlier this year"
+  }
+ ]
+}

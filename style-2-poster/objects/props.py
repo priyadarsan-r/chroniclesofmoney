@@ -361,6 +361,47 @@ def p_sale(u):
     pap=mat(.9,.6);k=mat(.03,.7);a=mat(.5,.5,rgb=A);met=mat(.7,.25,1)
     o=[rrect(1.6,2.1,.12,.02,pap),box(1.6,.78,.05,a,.01,loc=(0,-.5,.012)),text('SALE',.56,.006,mat(.95,.6),loc=(0,-.5,.045),bev=.002),text('MRP',.5,.006,k,loc=(0,.3,.036),bev=.002),box(1.2,.05,.02,a,0,loc=(0,.3,.06),rot=(0,0,12)),torus(.09,.028,met,loc=(0,.84,0),rot=(90,0,0)),lathe([(.075,-.034),(.075,.034)],mat(.02,.9),loc=(0,.84,0),rot=(90,0,0))]
     group(o,rot=(4,-18,4));st=mat(.12,.8);L=[(-.04,.84,.07),(.02,1.1,.05),(.1,1.4,0),(.04,1.75,-.05)];[rod(L[i],L[i+1],.014,st) for i in range(3)];return (0,0,1)
+def pouch(W,H,w,top,bot,label,ink):
+    """A filled plastic or paper packet: puffed in the middle, flat crimped seals above and below."""
+    N,K=40,48;v=[];f=[]
+    for side in(1,-1):
+        for i in range(K+1):
+            for j in range(N+1):
+                x,y=2*j/N-1,2*i/K-1;t=max(0,1-abs(y)**4)*max(0,1-abs(x)**3);wr=.012*math.sin(9*x+3*y)*math.sin(5*y)*t
+                v.append((x*W/2*(1-.03*(1-y*y)),y*H/2,side*(.006+.36*t**.6+wr)))
+    M=(N+1)*(K+1)
+    for q in(0,1):
+        for i in range(K):
+            for j in range(N):a=q*M+i*(N+1)+j;b=(a,a+1,a+N+2,a+N+1);f.append(b if q==0 else b[::-1])
+    me=bpy.data.meshes.new('p');me.from_pydata(v,[],f);me.shade_smooth();o=link(bpy.data.objects.new('p',me),None);me.materials.append(w);me.materials.append(top);me.materials.append(bot)
+    for p in me.polygons:y=sum(me.vertices[i].co.y for i in p.vertices)/4;p.material_index=1 if y>H*.3 else 2 if y<-H*.27 else 0
+    g=[o]
+    for s in(-1,1):
+        g.append(box(W,.2,.03,top if s>0 else bot,.005,loc=(0,s*(H/2+.06),0)))
+        for i in range(4):g.append(box(W*.99,.012,.045,mat(.6,.5),0,loc=(0,s*(H/2+.0)+s*i*.045,0)))
+    for t,size,y,m in label:g.append(text(t,size,.004,m or ink,loc=(0,y,.372),bev=0))
+    return g
+def p_snack(u):
+    w=mat(.86,.3,coat=.5);a=mat(.5,.35,rgb=A,coat=.5);d=mat(.03,.6)
+    group(pouch(2.3,3.1,w,a,a,[('BHUJIA',.5,.28,None),('NAMKEEN',.25,-.14,None)],d),rot=(-4,-20,5));return (0,.06,1)
+def p_soap(u):
+    w=mat(.88,.35,coat=.4);a=mat(.5,.35,rgb=A,coat=.4);k=mat(.05,.3,coat=.4);d=mat(.03,.6)
+    group(pouch(2.2,3.0,w,a,k,[('WASHING',.4,.34,None),('POWDER',.4,-.06,None),('1 KG',.24,-.46,None)],d),rot=(-4,20,-4));return (0,.06,1)
+def p_toll(u):
+    w=mat(.86,.35,coat=.4);a=mat(.5,.4,rgb=A,coat=.4);k=mat(.04,.15,coat=1);m=mat(.45,.35,1);g=mat(.3,.8);n=mat(.95,.6)
+    box(6.2,.1,3.4,g,.02,loc=(0,-.05,0));[box(.7,.012,.09,n,0,loc=(-2.4+i*1.2,.008,1.45)) for i in range(5)]
+    box(.95,1.9,.95,w,.05,loc=(1.75,.95,-1.05));box(.97,.6,.6,k,.02,loc=(1.75,1.3,-1.05));box(.7,.6,.97,k,.02,loc=(1.75,1.3,-1.05));box(1.35,.16,1.35,a,.03,loc=(1.75,1.98,-1.05))
+    box(1.3,.5,.1,k,.03,loc=(1.75,2.36,-.5));text('TOLL',.36,.01,n,loc=(1.75,2.35,-.44),bev=0)
+    box(.26,1.05,.26,m,.03,loc=(1.0,.52,-.3))
+    for i in range(7):box(.17,.17,.42,a if i%2==0 else n,.01,loc=(1.0,.98,.1+i*.42-.15))
+    P=[(-1.15,.28),(1.15,.28),(1.2,.62),(1.1,.8),(.55,.88),(.2,1.32),(-.72,1.34),(-1.08,.9),(-1.18,.78)]
+    X=-1.2;o=prism(P,-.5,.5,w);o.location=(X,0,.55);q=o.modifiers.new('v','BEVEL');q.width=.05;q.segments=3
+    G=[(.42,.9),(.13,1.25),(-.66,1.27),(-.92,.92)];o=prism(G,-.515,.515,k);o.location=(X,0,.55);box(.05,.4,1.04,w,0,loc=(X-.25,1.08,.55))
+    o=prism([(.6,.89),(.25,1.31),(.21,1.27),(.53,.89)],-.42,.42,k);o.location=(X+.02,.01,.55)
+    box(2.3,.07,1.03,a,.01,loc=(X,.5,.55))
+    for x in(-.7,.72):
+        for z in(-.5,.5):lathe([(.001,-.09),(.25,-.09),(.28,-.05),(.28,.05),(.25,.09),(.001,.09)],mat(.03,.7),loc=(X+x,.28,.55+z),rot=(90,0,0));lathe([(.001,-.1),(.15,-.1),(.15,.1),(.001,.1)],m,loc=(X+x,.28,.55+z),rot=(90,0,0))
+    return (.38,.42,1)
 def render(name,u,out,ref=None):
     fresh();d=Vector(globals()['p_'+name](u)).normalized();S.render.engine='CYCLES';cy=S.cycles;cy.samples=SPP;cy.use_denoising=True;cy.denoiser='OPENIMAGEDENOISE';cy.max_bounces=6;S.render.film_transparent=True;cy.film_transparent_glass=True;S.render.threads_mode='FIXED';S.render.threads=int(os.environ.get('T','4'));S.view_settings.view_transform='AgX';S.view_settings.look='AgX - High Contrast'
     w=bpy.data.worlds.new('w');S.world=w;w.use_nodes=True;w.node_tree.nodes['Background'].inputs[0].default_value=(.5,.5,.5,1);w.node_tree.nodes['Background'].inputs[1].default_value=.75
